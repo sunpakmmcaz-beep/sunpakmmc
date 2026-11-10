@@ -61,7 +61,7 @@ export const products: ProductItem[] = [
   {
     id: "double-wall-kraft-cup",
     category: "coffee-cups",
-    imageUrl: "/images/products/double-wall-cup.jpg",
+    imageUrl: "/images/products/double-wall-white.jpg",
     illustration: "double-wall-cup",
     accentTone: "navy",
     customLogo: true,
@@ -90,7 +90,7 @@ export const products: ProductItem[] = [
   {
     id: "ripple-wall-cup",
     category: "coffee-cups",
-    imageUrl: "/images/products/ripple-cup.jpg",
+    imageUrl: "/images/products/ripple-wall-white.jpg",
     illustration: "ripple-cup",
     accentTone: "kraft",
     customLogo: true,
@@ -143,7 +143,7 @@ export const products: ProductItem[] = [
   {
     id: "kraft-burger-box",
     category: "cardboard-boxes",
-    imageUrl: "/images/products/burger-box.jpg",
+    imageUrl: "/images/products/burger-box-white.jpg",
     illustration: "burger-box",
     accentTone: "kraft",
     customLogo: true,
@@ -172,7 +172,7 @@ export const products: ProductItem[] = [
   {
     id: "french-fries-box",
     category: "cardboard-boxes",
-    imageUrl: "/images/products/french-fries.jpg",
+    imageUrl: "/images/products/french-fries-white.jpg",
     illustration: "fries-box",
     accentTone: "white",
     customLogo: true,
@@ -225,7 +225,7 @@ export const products: ProductItem[] = [
   {
     id: "kraft-bag-flat-takeaway",
     category: "kraft-bags",
-    imageUrl: "/images/products/kraft-bag-flat.jpg",
+    imageUrl: "/images/products/kraft-bag-flat-white.jpg",
     illustration: "kraft-bag-flat",
     accentTone: "white",
     customLogo: true,
@@ -278,7 +278,7 @@ export const products: ProductItem[] = [
   {
     id: "paper-cold-cocktail-cup",
     category: "cocktail-cups",
-    imageUrl: "/images/products/paper-cold-cup.jpg",
+    imageUrl: "/images/products/paper-cold-cup-white.jpg",
     illustration: "cocktail-paper-cup",
     accentTone: "white",
     customLogo: true,
@@ -302,7 +302,7 @@ export const products: ProductItem[] = [
   {
     id: "cardboard-cup-holder",
     category: "accessories",
-    imageUrl: "/images/products/cup-holder.jpg",
+    imageUrl: "/images/products/cup-holder-white.jpg",
     illustration: "cup-holder",
     accentTone: "kraft",
     customLogo: false,
@@ -326,7 +326,7 @@ export const products: ProductItem[] = [
   {
     id: "cup-lids-and-sleeves",
     category: "accessories",
-    imageUrl: "/images/products/cup-lids.jpg",
+    imageUrl: "/images/products/cup-lids-white.jpg",
     illustration: "cup-lids",
     accentTone: "navy",
     customLogo: true,

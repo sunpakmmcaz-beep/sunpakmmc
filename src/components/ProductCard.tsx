@@ -35,7 +35,7 @@ export function ProductCard({ product }: ProductCardProps) {
       {/* Real Product Photography Container - Clickable Link */}
       <Link
         href={`/products/${product.id}`}
-        className="block relative h-60 w-full overflow-hidden bg-[#FAF8F5] border-b border-[#EAE2D5] focus:outline-none shrink-0"
+        className="block relative h-60 w-full overflow-hidden bg-white border-b border-[#EAE2D5] focus:outline-none shrink-0"
       >
         {/* Badges Overlay */}
         <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
@@ -55,7 +55,7 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
         </div>
 
-        {/* Product Photo */}
+        {/* Product Photo on Pure White Background */}
         <div className="relative w-full h-full group-hover:scale-106 transition-transform duration-500">
           {!imageError ? (
             <Image
@@ -63,20 +63,18 @@ export function ProductCard({ product }: ProductCardProps) {
               alt={title}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              className="object-cover"
+              className="object-contain p-2.5"
               onError={() => setImageError(true)}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-[#FAF8F5] p-6">
+            <div className="w-full h-full flex items-center justify-center bg-white p-6">
               <span className="text-xs font-bold text-[#C88D25]">{title}</span>
             </div>
           )}
-          {/* Subtle gradient vignette at bottom */}
-          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
         </div>
 
         {/* View Details Hover Overlay Button */}
-        <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
+        <div className="absolute inset-0 bg-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
           <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/95 text-[#2B3A4E] text-xs font-bold shadow-lg backdrop-blur-xs border border-[#EAE2D5] group-hover:scale-100 scale-90 transition-transform">
             <span>{t.productDetail.viewDetails}</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#E5A83B]" />

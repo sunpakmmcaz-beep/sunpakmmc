@@ -116,7 +116,7 @@ export function ProductDetailView({
                   )}
                 </div>
 
-                {/* Main Product Image */}
+                {/* Main Product Image on Pure White Background */}
                 {!imageError ? (
                   <div className="relative w-full h-full group-hover:scale-105 transition-transform duration-500">
                     <Image
@@ -125,7 +125,7 @@ export function ProductDetailView({
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 600px"
-                      className="object-cover"
+                      className="object-contain p-4 sm:p-6"
                       onError={() => setImageError(true)}
                     />
                   </div>
