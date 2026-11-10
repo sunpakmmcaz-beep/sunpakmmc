@@ -15,7 +15,7 @@ import {
   LayoutGrid,
 } from "lucide-react";
 
-const CATEGORY_ORDER: { id: CategoryId; icon: React.ComponentType<{ className?: string }> }[] = [
+const CATEGORIES: { id: CategoryId; icon: React.ComponentType<{ className?: string }> }[] = [
   { id: "all", icon: LayoutGrid },
   { id: "coffee-cups", icon: Coffee },
   { id: "cardboard-boxes", icon: Box },
@@ -26,24 +26,24 @@ const CATEGORY_ORDER: { id: CategoryId; icon: React.ComponentType<{ className?: 
 
 export function ProductCatalog() {
   const { language, t } = useLanguage();
-  const [activeCategory, setActiveCategory] = useState<CategoryId>("all");
+  const [selectedCategory, setSelectedCategory] = useState<CategoryId>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredProducts = useMemo(() => {
     return products.filter((item) => {
       const matchesCategory =
-        activeCategory === "all" || item.category === activeCategory;
+        selectedCategory === "all" || item.category === selectedCategory;
       if (!matchesCategory) return false;
 
       if (!searchQuery.trim()) return true;
-      const q = searchQuery.toLowerCase();
+      const q = searchQuery.toLowerCase().trim();
       return (
         item.title[language].toLowerCase().includes(q) ||
         item.description[language].toLowerCase().includes(q) ||
         item.sizes.some((s) => s.toLowerCase().includes(q))
       );
     });
-  }, [activeCategory, searchQuery, language]);
+  }, [selectedCategory, searchQuery, language]);
 
   return (
     <section id="products" className="py-20 bg-white border-b border-[#E5D7C4]">
@@ -61,7 +61,7 @@ export function ProductCatalog() {
           </p>
         </div>
 
-        {/* Filter Navigation Bar without side buttons, all elements visible cleanly */}
+        {/* Filter Navigation Bar */}
         <div className="space-y-5 mb-10">
           {/* Responsive multi-row wrap: all category badges visible without any scrolling */}
           <div
@@ -69,8 +69,8 @@ export function ProductCatalog() {
             aria-label="Product Categories"
             className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-5xl mx-auto"
           >
-            {CATEGORY_ORDER.map(({ id, icon: Icon }) => {
-              const isActive = activeCategory === id;
+            {CATEGORIES.map(({ id, icon: Icon }) => {
+              const isSelected = selectedCategory === id;
               const count =
                 id === "all"
                   ? products.length
@@ -80,24 +80,26 @@ export function ProductCatalog() {
                 <button
                   key={id}
                   role="tab"
-                  aria-selected={isActive}
+                  aria-selected={isSelected}
                   type="button"
-                  onClick={() => setActiveCategory(id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
-                    isActive
-                      ? "bg-[#0F2547] text-white border-[#0F2547] shadow-md scale-[1.02]"
-                      : "bg-[#FAF6F0] text-[#5B3E24] border-[#E2D2BE] hover:bg-[#F2E7D8] hover:border-[#8C5E35] hover:shadow-xs"
+                  onClick={() => {
+                    setSelectedCategory(id);
+                  }}
+                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border select-none ${
+                    isSelected
+                      ? "bg-[#0F2547] text-white border-[#0F2547] shadow-md scale-[1.03] ring-2 ring-[#0F2547]/20"
+                      : "bg-[#FAF6F0] text-[#5B3E24] border-[#E2D2BE] hover:bg-[#F2E7D8] hover:border-[#8C5E35] active:scale-95"
                   }`}
                 >
                   <Icon
-                    className={`w-4 h-4 shrink-0 ${
-                      isActive ? "text-[#DFBE99]" : "text-[#8C5E35]"
+                    className={`w-4 h-4 shrink-0 pointer-events-none ${
+                      isSelected ? "text-[#DFBE99]" : "text-[#8C5E35]"
                     }`}
                   />
-                  <span>{t.catalog.categories[id]}</span>
+                  <span className="pointer-events-none">{t.catalog.categories[id]}</span>
                   <span
-                    className={`text-[11px] px-1.5 py-0.5 rounded-full font-extrabold ${
-                      isActive
+                    className={`text-[11px] px-1.5 py-0.5 rounded-full font-extrabold pointer-events-none ${
+                      isSelected
                         ? "bg-white/20 text-white"
                         : "bg-[#E9DCCB] text-[#5B3E24]"
                     }`}
