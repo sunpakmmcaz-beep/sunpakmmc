@@ -56,13 +56,13 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FAF8F5] to-[#F3EBDD] py-14 lg:py-20 border-b border-[#EAE2D5]"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FAF8F5] to-[#F3EBDD] py-8 sm:py-12 lg:py-20 border-b border-[#EAE2D5]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8 lg:gap-8 items-center">
           
-          {/* Left Column: Headline, Subheadline, CTAs and Stats */}
-          <div className="lg:col-span-6 space-y-6 text-left">
+          {/* Left Column: Headline, Subheadline, CTAs and Stats (2nd on mobile, 1st on desktop) */}
+          <div className="order-2 lg:order-1 lg:col-span-6 space-y-6 text-left w-full">
             <ScrollReveal delay={50} direction="up" distance={15}>
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-bold tracking-wider uppercase">
                 {t.hero.badge}
@@ -144,9 +144,9 @@ export function Hero() {
             </ScrollReveal>
           </div>
 
-          {/* Right Column: Clean Grid of Product Photos on Seamless White Background */}
-          <div className="lg:col-span-6">
-            <div className="grid grid-cols-2 gap-4 sm:gap-5">
+          {/* Right Column: Clean Grid of Product Photos (1st on mobile, 2nd on desktop) */}
+          <div className="order-1 lg:order-2 lg:col-span-6 w-full">
+            <div className="grid grid-cols-2 gap-3.5 sm:gap-5">
               {HERO_ITEMS.map((item, idx) => (
                 <ScrollReveal
                   key={item.id}
