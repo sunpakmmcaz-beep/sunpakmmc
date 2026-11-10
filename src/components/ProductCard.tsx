@@ -31,11 +31,11 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="group bg-white rounded-2xl border border-[#EAE2D5] hover:border-[#E5A83B] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden relative">
+    <div className="group bg-white rounded-2xl border border-[#EAE2D5] hover:border-[#E5A83B] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden relative">
       {/* Real Product Photography Container - Clickable Link */}
       <Link
         href={`/products/${product.id}`}
-        className="block relative h-60 w-full overflow-hidden bg-[#FAF8F5] border-b border-[#EAE2D5] focus:outline-none"
+        className="block relative h-60 w-full overflow-hidden bg-[#FAF8F5] border-b border-[#EAE2D5] focus:outline-none shrink-0"
       >
         {/* Badges Overlay */}
         <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
@@ -90,29 +90,29 @@ export function ProductCard({ product }: ProductCardProps) {
       </Link>
 
       {/* Card Body */}
-      <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
+      <div className="p-5 flex-1 flex flex-col justify-between">
         <Link href={`/products/${product.id}`} className="space-y-2 block focus:outline-none">
-          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#C88D25]">
+          <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#C88D25] min-h-[1.25rem]">
             <Layers className="w-3.5 h-3.5 shrink-0" />
-            <span>{material}</span>
+            <span className="truncate">{material}</span>
           </div>
 
-          <h3 className="text-lg font-extrabold text-[#2B3A4E] group-hover:text-[#C88D25] transition-colors leading-snug">
+          <h3 className="text-base sm:text-lg font-extrabold text-[#2B3A4E] group-hover:text-[#C88D25] transition-colors leading-snug line-clamp-2 min-h-[3rem]">
             {title}
           </h3>
 
-          <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 line-clamp-2 leading-relaxed min-h-[2.5rem]">
             {description}
           </p>
         </Link>
 
-        {/* Size / Volume Selector */}
-        <div className="space-y-3 pt-2 border-t border-slate-100">
+        {/* Size / Volume Selector & Bottom CTA */}
+        <div className="space-y-3 pt-3 border-t border-slate-100 mt-4">
           <div>
             <span className="block text-xs font-bold text-slate-700 mb-2">
               {t.catalog.sizeLabel}
             </span>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5 min-h-[58px] items-start content-start">
               {product.sizes.map((size) => {
                 const isSelected = selectedSize === size;
                 return (

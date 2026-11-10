@@ -414,13 +414,14 @@ export function ProductDetailView({
               </div>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
               {relatedProducts.map((relProduct, idx) => (
                 <ScrollReveal
                   key={relProduct.id}
                   delay={idx * 80}
                   direction="up"
                   distance={20}
+                  className="h-full flex flex-col"
                 >
                   <ProductCard product={relProduct} />
                 </ScrollReveal>

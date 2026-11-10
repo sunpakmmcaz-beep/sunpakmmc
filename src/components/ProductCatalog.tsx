@@ -135,13 +135,14 @@ export function ProductCatalog() {
         </ScrollReveal>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
           {filteredProducts.map((product, idx) => (
             <ScrollReveal
               key={product.id}
               delay={(idx % 4) * 75}
               direction="up"
               distance={25}
+              className="h-full flex flex-col"
             >
               <ProductCard product={product} />
             </ScrollReveal>
