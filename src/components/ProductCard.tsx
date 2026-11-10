@@ -148,9 +148,9 @@ export function ProductCard({ product }: ProductCardProps) {
           <button
             type="button"
             onClick={handleOrder}
-            className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2B3A4E] hover:bg-[#25D366] hover:text-white text-white font-black sm:font-bold text-base sm:text-sm py-3.5 sm:py-3 px-4 rounded-2xl sm:rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-[0.99] group/btn"
+            className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2B3A4E] hover:bg-[#1FA65D] hover:text-white text-white font-black sm:font-bold text-base sm:text-sm py-3.5 sm:py-3 px-4 rounded-2xl sm:rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-[0.99] group/btn"
           >
-            <WhatsAppIcon className="w-5 h-5 sm:w-4 sm:h-4 fill-current text-[#25D366] group-hover/btn:text-white transition-colors" />
+            <WhatsAppIcon className="w-5 h-5 sm:w-4 sm:h-4 fill-current text-[#1FA65D] group-hover/btn:text-white transition-colors" />
             <span>
               {t.catalog.orderBtn} ({selectedSize})
             </span>

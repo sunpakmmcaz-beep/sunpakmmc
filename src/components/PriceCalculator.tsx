@@ -401,7 +401,7 @@ export function PriceCalculator() {
               <button
                 type="button"
                 onClick={handleWhatsappSubmit}
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-black text-base sm:text-base py-4 sm:py-3.5 px-4 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99] group/btn text-center"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-black text-base sm:text-base py-4 sm:py-3.5 px-4 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99] group/btn text-center"
               >
                 <WhatsAppIcon className="w-5 h-5 fill-current shrink-0" />
                 <span className="whitespace-nowrap tracking-wide">{titles.orderWhatsappBtn}</span>

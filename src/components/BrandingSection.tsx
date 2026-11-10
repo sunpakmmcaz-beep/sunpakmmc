@@ -209,16 +209,16 @@ export function BrandingSection() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-base font-bold px-7 py-4 rounded-xl shadow-lg transition-all hover:scale-102 active:scale-98"
+                className="inline-flex items-center justify-center gap-2.5 bg-[#1FA65D] hover:bg-[#178C4D] text-white text-base font-bold px-7 py-4 rounded-xl shadow-lg transition-all hover:scale-102 active:scale-98"
               >
                 <WhatsAppIcon className="w-5 h-5 fill-current" />
                 <span>{ctaText.btn}</span>
               </a>
               <a
                 href="tel:+994507951787"
-                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-[#E5A83B] border border-[#E5A83B]/40 text-sm font-bold px-5 py-4 rounded-xl transition-all"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-[#E5A83B] border border-[#E5A83B]/40 text-base font-extrabold px-5 py-4 rounded-xl transition-all"
               >
-                <Phone className="w-4 h-4 text-[#E5A83B]" />
+                <Phone className="w-4.5 h-4.5 text-[#E5A83B]" />
                 <span>+994 50 795 17 87</span>
               </a>
             </div>

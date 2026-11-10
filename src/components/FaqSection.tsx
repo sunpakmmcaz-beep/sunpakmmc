@@ -116,7 +116,7 @@ export function FaqSection() {
               href="https://wa.me/994507951787?text=Salam%20SUNPAK%20MMC!%20Sual%C4%B1m%20var:"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-md shrink-0 active:scale-[0.99]"
+              className="inline-flex items-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-md shrink-0 active:scale-[0.99]"
             >
               <WhatsAppIcon className="w-4 h-4 fill-current" />
               <span>{titles.askWhatsapp}</span>

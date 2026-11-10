@@ -157,7 +157,7 @@ export function ContactsSection() {
                 href="https://wa.me/994507951787"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base py-3.5 px-5 rounded-xl shadow-md transition-all active:scale-[0.99]"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-base py-3.5 px-5 rounded-xl shadow-md transition-all active:scale-[0.99]"
               >
                 <WhatsAppIcon className="w-5 h-5 fill-current" />
                 <span>WhatsApp</span>
@@ -165,9 +165,9 @@ export function ContactsSection() {
 
               <a
                 href="tel:+994554823264"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#E5A83B] font-bold text-sm py-3 px-5 rounded-xl border border-white/15 transition-all"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#E5A83B] font-extrabold text-base py-3.5 px-5 rounded-xl border border-white/15 transition-all"
               >
-                <Phone className="w-4 h-4" />
+                <Phone className="w-4.5 h-4.5" />
                 <span>{t.contacts.callNowBtn}: +994 55 482 32 64</span>
               </a>
             </div>
@@ -303,9 +303,9 @@ export function ContactsSection() {
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2B3A4E] hover:bg-[#25D366] hover:text-white text-white font-bold text-sm sm:text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99] group"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2B3A4E] hover:bg-[#1FA65D] hover:text-white text-white font-bold text-sm sm:text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99] group"
               >
-                <WhatsAppIcon className="w-5 h-5 fill-current text-[#25D366] group-hover:text-white transition-colors" />
+                <WhatsAppIcon className="w-5 h-5 fill-current text-[#1FA65D] group-hover:text-white transition-colors" />
                 <span>{t.contacts.form.submitWhatsappBtn}</span>
               </button>
             </form>

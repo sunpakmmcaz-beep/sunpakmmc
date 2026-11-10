@@ -127,7 +127,7 @@ export function Footer() {
                   href="https://wa.me/994507951787"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all active:scale-[0.99]"
+                  className="inline-flex items-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all active:scale-[0.99]"
                 >
                   <WhatsAppIcon className="w-4 h-4 fill-current" />
                   <span>WhatsApp</span>
@@ -153,7 +153,7 @@ export function Footer() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp Order"
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all border-2 border-white active:scale-95"
+        className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all border-2 border-white active:scale-95"
       >
         <WhatsAppIcon className="w-5 h-5 fill-current" />
         <span className="hidden sm:inline">WhatsApp</span>
