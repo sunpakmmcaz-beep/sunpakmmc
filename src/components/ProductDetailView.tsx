@@ -210,8 +210,9 @@ export function ProductDetailView({
           {/* Right Column (Desktop) / Lifted to Top on Mobile (Immediately Following Photo) */}
           <div className="lg:col-span-6 space-y-7">
             <ScrollReveal delay={80} direction="up" distance={25}>
-              <div className="space-y-4">
-                <div className="flex items-center gap-2">
+              <div className="flex flex-col gap-3.5 sm:gap-4">
+                {/* Yellow Category & Material Badges: 2nd on mobile, 1st on desktop */}
+                <div className="order-2 lg:order-1 flex flex-wrap items-center gap-2">
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-xs font-extrabold uppercase tracking-wide">
                     {categoryName}
                   </span>
@@ -221,11 +222,13 @@ export function ProductDetailView({
                   </div>
                 </div>
 
-                <h1 className="text-2xl sm:text-4xl font-black text-[#2B3A4E] tracking-tight leading-tight">
+                {/* Product Title: 1st on mobile, 2nd on desktop */}
+                <h1 className="order-1 lg:order-2 text-2xl sm:text-4xl font-black text-[#2B3A4E] tracking-tight leading-tight">
                   {title}
                 </h1>
 
-                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                {/* Description: 3rd on both */}
+                <p className="order-3 text-sm sm:text-base text-slate-700 leading-relaxed">
                   {description}
                 </p>
               </div>
@@ -265,35 +268,35 @@ export function ProductDetailView({
               </div>
             </ScrollReveal>
 
-            {/* Specifications Card */}
+            {/* Specifications Card (Enlarged readable text on mobile, compact on desktop) */}
             <ScrollReveal delay={220} direction="up" distance={25}>
-              <div className="bg-white p-6 rounded-2xl border border-[#EAE2D5] shadow-xs space-y-4">
-                <h3 className="text-sm font-extrabold text-[#2B3A4E] uppercase tracking-wider border-b border-[#EAE2D5] pb-2.5">
+              <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#EAE2D5] shadow-xs space-y-4">
+                <h3 className="text-base sm:text-sm font-black text-[#2B3A4E] uppercase tracking-wider border-b border-[#EAE2D5] pb-2.5">
                   {t.productDetail.specsTitle}
                 </h3>
 
-                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-3.5">
                   <div>
-                    <dt className="text-slate-500 font-medium">
+                    <dt className="text-sm sm:text-xs text-slate-500 font-semibold">
                       {t.productDetail.materialLabel}
                     </dt>
-                    <dd className="font-extrabold text-[#2B3A4E] mt-0.5">{material}</dd>
+                    <dd className="font-extrabold text-[#2B3A4E] text-base sm:text-sm mt-0.5">{material}</dd>
                   </div>
 
                   <div>
-                    <dt className="text-slate-500 font-medium">
+                    <dt className="text-sm sm:text-xs text-slate-500 font-semibold">
                       {t.productDetail.minOrderLabel}
                     </dt>
-                    <dd className="font-extrabold text-[#2B3A4E] mt-0.5">
+                    <dd className="font-extrabold text-[#2B3A4E] text-base sm:text-sm mt-0.5">
                       {t.productDetail.minOrderValue}
                     </dd>
                   </div>
 
                   <div>
-                    <dt className="text-slate-500 font-medium">
+                    <dt className="text-sm sm:text-xs text-slate-500 font-semibold">
                       {t.productDetail.customLogoLabel}
                     </dt>
-                    <dd className="font-extrabold text-[#C88D25] mt-0.5">
+                    <dd className="font-extrabold text-[#C88D25] text-base sm:text-sm mt-0.5">
                       {product.customLogo
                         ? t.productDetail.customLogoAvailable
                         : t.productDetail.customLogoNotAvailable}
@@ -301,19 +304,19 @@ export function ProductDetailView({
                   </div>
 
                   <div>
-                    <dt className="text-slate-500 font-medium">
+                    <dt className="text-sm sm:text-xs text-slate-500 font-semibold">
                       {t.productDetail.producerLabel}
                     </dt>
-                    <dd className="font-extrabold text-[#2B3A4E] mt-0.5">
+                    <dd className="font-extrabold text-[#2B3A4E] text-base sm:text-sm mt-0.5">
                       {t.productDetail.producerValue}
                     </dd>
                   </div>
 
                   <div className="sm:col-span-2 pt-1 border-t border-slate-100">
-                    <dt className="text-slate-500 font-medium">
+                    <dt className="text-sm sm:text-xs text-slate-500 font-semibold">
                       {t.productDetail.deliveryLabel}
                     </dt>
-                    <dd className="font-extrabold text-emerald-700 mt-0.5">
+                    <dd className="font-extrabold text-emerald-700 text-base sm:text-sm mt-0.5">
                       {t.productDetail.deliveryValue}
                     </dd>
                   </div>
