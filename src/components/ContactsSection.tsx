@@ -1,22 +1,42 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { MapPin, Phone, Clock, MessageCircle, Send } from "lucide-react";
+import { CategoryId } from "@/i18n/translations";
+import { MapPin, Phone, Clock, MessageCircle, Send, ChevronDown, Check } from "lucide-react";
 
 export function ContactsSection() {
   const { t } = useLanguage();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [category, setCategory] = useState("coffee-cups");
+  const [category, setCategory] = useState<CategoryId>("coffee-cups");
   const [quantity, setQuantity] = useState("");
   const [notes, setNotes] = useState("");
+  const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsCategoryDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const categoryOptions: CategoryId[] = [
+    "coffee-cups",
+    "cardboard-boxes",
+    "kraft-bags",
+    "cocktail-cups",
+    "accessories",
+  ];
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const categoryLabel =
-      t.catalog.categories[category as keyof typeof t.catalog.categories] ||
-      category;
+    const categoryLabel = t.catalog.categories[category];
     const message = [
       `Salam SUNPAK MMC! Saytdan yeni sifariş sorğusu:`,
       `• Müştəri / Şirkət: ${name || "-"}`,
@@ -170,7 +190,7 @@ export function ContactsSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t.contacts.form.namePlaceholder}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35] focus:bg-white transition-all font-medium"
                   />
                 </div>
 
@@ -184,37 +204,64 @@ export function ContactsSection() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder={t.contacts.form.phonePlaceholder}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35] focus:bg-white transition-all font-medium"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
+                {/* Custom Branded Category Dropdown */}
+                <div className="relative" ref={dropdownRef}>
                   <label className="block text-xs font-bold text-[#0F2547] mb-1.5">
                     {t.contacts.form.productTypeLabel}
                   </label>
-                  <select
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm font-semibold text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35]"
+
+                  <button
+                    type="button"
+                    onClick={() => setIsCategoryDropdownOpen(!isCategoryDropdownOpen)}
+                    className={`w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border text-left flex items-center justify-between text-sm font-semibold transition-all cursor-pointer ${
+                      isCategoryDropdownOpen
+                        ? "border-[#8C5E35] ring-2 ring-[#8C5E35]/20 bg-white"
+                        : "border-[#D8C2A6] hover:border-[#8C5E35]"
+                    }`}
                   >
-                    <option value="coffee-cups">
-                      {t.catalog.categories["coffee-cups"]}
-                    </option>
-                    <option value="cardboard-boxes">
-                      {t.catalog.categories["cardboard-boxes"]}
-                    </option>
-                    <option value="kraft-bags">
-                      {t.catalog.categories["kraft-bags"]}
-                    </option>
-                    <option value="cocktail-cups">
-                      {t.catalog.categories["cocktail-cups"]}
-                    </option>
-                    <option value="accessories">
-                      {t.catalog.categories["accessories"]}
-                    </option>
-                  </select>
+                    <span className="text-[#0F2547] truncate">
+                      {t.catalog.categories[category]}
+                    </span>
+                    <ChevronDown
+                      className={`w-4 h-4 text-[#8C5E35] shrink-0 transition-transform duration-200 ${
+                        isCategoryDropdownOpen ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {isCategoryDropdownOpen && (
+                    <div className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-[#FAF6F0] border-2 border-[#C49A6C] rounded-2xl shadow-xl p-1.5 space-y-1 backdrop-blur-md animate-in fade-in slide-in-from-top-1">
+                      {categoryOptions.map((catId) => {
+                        const isSelected = catId === category;
+                        return (
+                          <button
+                            key={catId}
+                            type="button"
+                            onClick={() => {
+                              setCategory(catId);
+                              setIsCategoryDropdownOpen(false);
+                            }}
+                            className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between transition-all cursor-pointer ${
+                              isSelected
+                                ? "bg-[#0F2547] text-white shadow-xs"
+                                : "text-[#5B3E24] hover:bg-[#F2E7D8] hover:text-[#0F2547]"
+                            }`}
+                          >
+                            <span>{t.catalog.categories[catId]}</span>
+                            {isSelected && (
+                              <Check className="w-4 h-4 text-[#DFBE99] stroke-[2.5]" />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
                 </div>
 
                 <div>
@@ -226,7 +273,7 @@ export function ContactsSection() {
                     value={quantity}
                     onChange={(e) => setQuantity(e.target.value)}
                     placeholder={t.contacts.form.quantityPlaceholder}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35]"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35] focus:bg-white transition-all font-medium"
                   />
                 </div>
               </div>
@@ -240,15 +287,15 @@ export function ContactsSection() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={t.contacts.form.notesPlaceholder}
-                  className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35]"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35] focus:bg-white transition-all font-medium"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#0F2547] hover:bg-[#8C5E35] text-white font-bold text-sm sm:text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#0F2547] hover:bg-[#8C5E35] text-white font-bold text-sm sm:text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99]"
               >
-                <Send className="w-4 h-4" />
+                <Send className="w-4 h-4 text-[#DFBE99]" />
                 <span>{t.contacts.form.submitWhatsappBtn}</span>
               </button>
             </form>
@@ -258,4 +305,3 @@ export function ContactsSection() {
     </section>
   );
 }
-
