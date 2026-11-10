@@ -18,11 +18,11 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { href: "#home", label: t.header.nav.home },
-    { href: "#products", label: t.header.nav.products },
-    { href: "#about", label: t.header.nav.about },
-    { href: "#branding", label: t.header.nav.branding },
-    { href: "#contacts", label: t.header.nav.contacts },
+    { href: "/#home", label: t.header.nav.home },
+    { href: "/#products", label: t.header.nav.products },
+    { href: "/#about", label: t.header.nav.about },
+    { href: "/#branding", label: t.header.nav.branding },
+    { href: "/#contacts", label: t.header.nav.contacts },
   ];
 
   const whatsappUrl = `https://wa.me/994507951787?text=${encodeURIComponent(
@@ -60,7 +60,7 @@ export function Header() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
         {/* Brand Logo */}
         <a
-          href="#home"
+          href="/#home"
           className="flex items-center group focus:outline-none"
         >
           <div className="relative h-12 sm:h-14 w-auto flex items-center">

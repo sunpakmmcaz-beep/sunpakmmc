@@ -348,3 +348,11 @@ export const products: ProductItem[] = [
     },
   },
 ];
+
+export function getProductById(id: string): ProductItem | undefined {
+  return products.find((p) => p.id === id);
+}
+
+export function getAllProductIds(): string[] {
+  return products.map((p) => p.id);
+}

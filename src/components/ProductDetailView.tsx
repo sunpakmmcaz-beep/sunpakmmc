@@ -1,0 +1,419 @@
+"use client";
+
+import React, { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { ProductItem } from "@/data/products";
+import { useLanguage } from "@/context/LanguageContext";
+import {
+  ArrowLeft,
+  CheckCircle2,
+  Sparkles,
+  Layers,
+  ShieldCheck,
+  Truck,
+  Factory,
+  Recycle,
+  Phone,
+  ChevronRight,
+  PackageCheck,
+} from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { ProductCard } from "@/components/ProductCard";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
+
+interface ProductDetailViewProps {
+  product: ProductItem;
+  relatedProducts: ProductItem[];
+}
+
+export function ProductDetailView({
+  product,
+  relatedProducts,
+}: ProductDetailViewProps) {
+  const { language, t } = useLanguage();
+  const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || "");
+  const [imageError, setImageError] = useState(false);
+
+  const title = product.title[language] || product.title.az;
+  const description = product.description[language] || product.description.az;
+  const material = product.materialInfo[language] || product.materialInfo.az;
+  const badge = product.featuredBadge?.[language] || product.featuredBadge?.az;
+  const categoryName = t.catalog.categories[product.category] || product.category;
+
+  const whatsappMessage = `${t.catalog.whatsappOrderPrefix}\n• ${title}\n• ${t.productDetail.selectedSizePrefix}: ${selectedSize}`;
+  const whatsappUrl = `https://wa.me/994507951787?text=${encodeURIComponent(
+    whatsappMessage
+  )}`;
+
+  const logoInquiryMessage = `Salam SUNPAK MMC! Mən "${title}" məhsulunun üzərinə öz şirkətimin loqosunun çap edilməsi barədə məlumat və qiymət təklifi almaq istəyirəm.`;
+  const logoInquiryUrl = `https://wa.me/994507951787?text=${encodeURIComponent(
+    logoInquiryMessage
+  )}`;
+
+  return (
+    <div className="py-8 sm:py-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Breadcrumb Navigation & Back Link */}
+        <ScrollReveal direction="up" distance={15}>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EAE2D5]">
+            <nav className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium overflow-x-auto">
+              <Link
+                href="/#home"
+                className="hover:text-[#C88D25] transition-colors shrink-0"
+              >
+                {t.header.nav.home}
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+              <Link
+                href="/#products"
+                className="hover:text-[#C88D25] transition-colors shrink-0"
+              >
+                {t.header.nav.products}
+              </Link>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+              <span className="text-[#C88D25] font-semibold shrink-0">
+                {categoryName}
+              </span>
+              <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+              <span className="text-[#2B3A4E] font-bold truncate max-w-xs sm:max-w-md">
+                {title}
+              </span>
+            </nav>
+
+            <Link
+              href="/#products"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#2B3A4E] hover:text-[#C88D25] transition-colors shrink-0"
+            >
+              <ArrowLeft className="w-4 h-4 text-[#E5A83B]" />
+              <span>{t.productDetail.backToCatalog}</span>
+            </Link>
+          </div>
+        </ScrollReveal>
+
+        {/* Main Product Presentation (2 Columns) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          
+          {/* Left Column: Product Photography & Guarantees */}
+          <div className="lg:col-span-6 space-y-6">
+            <ScrollReveal direction="up" distance={25}>
+              <div className="relative aspect-4/3 w-full rounded-3xl overflow-hidden bg-white border-2 border-[#EAE2D5] shadow-lg group">
+                {/* Badges Overlay */}
+                <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2 pointer-events-none">
+                  {badge ? (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black bg-[#2B3A4E] text-[#E5A83B] shadow-md">
+                      {badge}
+                    </span>
+                  ) : (
+                    <span />
+                  )}
+
+                  {product.customLogo && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black bg-white/95 text-[#C88D25] border border-[#E5A83B]/40 shadow-sm backdrop-blur-xs">
+                      <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
+                      {t.catalog.customLogoAvailable}
+                    </span>
+                  )}
+                </div>
+
+                {/* Main Product Image */}
+                {!imageError ? (
+                  <div className="relative w-full h-full group-hover:scale-105 transition-transform duration-500">
+                    <Image
+                      src={product.imageUrl}
+                      alt={title}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 600px"
+                      className="object-cover"
+                      onError={() => setImageError(true)}
+                    />
+                  </div>
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-[#FAF8F5] p-8 text-center">
+                    <span className="text-sm font-bold text-[#C88D25]">{title}</span>
+                  </div>
+                )}
+
+                {/* In Stock Badge */}
+                <div className="absolute bottom-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/95 backdrop-blur-xs border border-[#EAE2D5] text-xs font-bold text-emerald-700 shadow-sm">
+                  <PackageCheck className="w-4 h-4 text-emerald-600" />
+                  <span>{t.productDetail.inStockBadge}</span>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Factory Trust & Guarantee Highlights */}
+            <ScrollReveal delay={120} direction="up" distance={20}>
+              <div className="grid grid-cols-2 gap-3.5 pt-2">
+                <div className="bg-white p-4 rounded-2xl border border-[#EAE2D5] shadow-xs flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#FAF3E3] text-[#C88D25] flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold text-[#2B3A4E]">Food-Grade</div>
+                    <div className="text-[11px] text-slate-500">Qida təhlükəsiz PE qat</div>
+                  </div>
+                </div>
+
+                <div className="bg-white p-4 rounded-2xl border border-[#EAE2D5] shadow-xs flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] text-[#2B3A4E] flex items-center justify-center shrink-0">
+                    <Recycle className="w-5 h-5 text-emerald-600" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold text-[#2B3A4E]">100% Eko</div>
+                    <div className="text-[11px] text-slate-500">Təkrar emala yararlı</div>
+                  </div>
+                </div>
+
+                <div className="bg-white p-4 rounded-2xl border border-[#EAE2D5] shadow-xs flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] text-[#2B3A4E] flex items-center justify-center shrink-0">
+                    <Factory className="w-5 h-5 text-[#E5A83B]" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold text-[#2B3A4E]">Birbaşa Fabrik</div>
+                    <div className="text-[11px] text-slate-500">İstehsalçı qiymətləri</div>
+                  </div>
+                </div>
+
+                <div className="bg-white p-4 rounded-2xl border border-[#EAE2D5] shadow-xs flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-[#FAF3E3] text-[#C88D25] flex items-center justify-center shrink-0">
+                    <Truck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-extrabold text-[#2B3A4E]">24 Saat</div>
+                    <div className="text-[11px] text-slate-500">Bakı daxili çatdırılma</div>
+                  </div>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* Right Column: Title, Specs, Size Selector & Order CTAs */}
+          <div className="lg:col-span-6 space-y-7">
+            <ScrollReveal delay={80} direction="up" distance={25}>
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-xs font-extrabold uppercase tracking-wide">
+                    {categoryName}
+                  </span>
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#C88D25]">
+                    <Layers className="w-4 h-4" />
+                    <span>{material}</span>
+                  </div>
+                </div>
+
+                <h1 className="text-2xl sm:text-4xl font-black text-[#2B3A4E] tracking-tight leading-tight">
+                  {title}
+                </h1>
+
+                <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
+                  {description}
+                </p>
+              </div>
+            </ScrollReveal>
+
+            {/* Interactive Size / Volume Selector */}
+            <ScrollReveal delay={160} direction="up" distance={25}>
+              <div className="bg-white p-6 rounded-2xl border-2 border-[#EAE2D5] shadow-xs space-y-3.5">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-extrabold text-[#2B3A4E] uppercase tracking-wider">
+                    {t.catalog.sizeLabel}:
+                  </span>
+                  <span className="text-xs font-black text-[#C88D25] px-2 py-0.5 rounded-md bg-[#FAF3E3] border border-[#E5A83B]/30">
+                    {selectedSize}
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-2.5">
+                  {product.sizes.map((size) => {
+                    const isSelected = selectedSize === size;
+                    return (
+                      <button
+                        key={size}
+                        type="button"
+                        onClick={() => setSelectedSize(size)}
+                        className={`px-4 py-2.5 rounded-xl text-sm font-extrabold transition-all cursor-pointer border ${
+                          isSelected
+                            ? "bg-[#2B3A4E] text-[#E5A83B] border-[#2B3A4E] shadow-md ring-2 ring-[#E5A83B]/40 scale-[1.02]"
+                            : "bg-[#FAF8F5] text-[#2B3A4E] border-[#EAE2D5] hover:border-[#E5A83B] hover:bg-[#FAF3E3]"
+                        }`}
+                      >
+                        {size}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Specifications Card */}
+            <ScrollReveal delay={220} direction="up" distance={25}>
+              <div className="bg-white p-6 rounded-2xl border border-[#EAE2D5] shadow-xs space-y-4">
+                <h3 className="text-sm font-extrabold text-[#2B3A4E] uppercase tracking-wider border-b border-[#EAE2D5] pb-2.5">
+                  {t.productDetail.specsTitle}
+                </h3>
+
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs sm:text-sm">
+                  <div>
+                    <dt className="text-slate-500 font-medium">
+                      {t.productDetail.materialLabel}
+                    </dt>
+                    <dd className="font-extrabold text-[#2B3A4E] mt-0.5">{material}</dd>
+                  </div>
+
+                  <div>
+                    <dt className="text-slate-500 font-medium">
+                      {t.productDetail.minOrderLabel}
+                    </dt>
+                    <dd className="font-extrabold text-[#2B3A4E] mt-0.5">
+                      {t.productDetail.minOrderValue}
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt className="text-slate-500 font-medium">
+                      {t.productDetail.customLogoLabel}
+                    </dt>
+                    <dd className="font-extrabold text-[#C88D25] mt-0.5">
+                      {product.customLogo
+                        ? t.productDetail.customLogoAvailable
+                        : t.productDetail.customLogoNotAvailable}
+                    </dd>
+                  </div>
+
+                  <div>
+                    <dt className="text-slate-500 font-medium">
+                      {t.productDetail.producerLabel}
+                    </dt>
+                    <dd className="font-extrabold text-[#2B3A4E] mt-0.5">
+                      {t.productDetail.producerValue}
+                    </dd>
+                  </div>
+
+                  <div className="sm:col-span-2 pt-1 border-t border-slate-100">
+                    <dt className="text-slate-500 font-medium">
+                      {t.productDetail.deliveryLabel}
+                    </dt>
+                    <dd className="font-extrabold text-emerald-700 mt-0.5">
+                      {t.productDetail.deliveryValue}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+            </ScrollReveal>
+
+            {/* Direct Action Buttons */}
+            <ScrollReveal delay={280} direction="up" distance={25}>
+              <div className="space-y-3">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-[0.99]"
+                >
+                  <WhatsAppIcon className="w-6 h-6 fill-current" />
+                  <span>
+                    {t.productDetail.orderWhatsapp} ({selectedSize})
+                  </span>
+                </a>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <a
+                    href="tel:+994507951787"
+                    className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FAF8F5] text-[#2B3A4E] border border-[#EAE2D5] font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-xs transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-[#E5A83B]" />
+                    <span>+994 50 795 17 87</span>
+                  </a>
+
+                  <a
+                    href="tel:+994554823264"
+                    className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FAF8F5] text-[#2B3A4E] border border-[#EAE2D5] font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-xs transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-[#E5A83B]" />
+                    <span>+994 55 482 32 64</span>
+                  </a>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            {/* Custom Logo Consultation Callout */}
+            {product.customLogo && (
+              <ScrollReveal delay={340} direction="up" distance={25}>
+                <div className="bg-[#2B3A4E] text-white p-6 rounded-2xl border-2 border-[#E5A83B] shadow-md space-y-3">
+                  <div className="flex items-center gap-2 text-[#E5A83B] text-xs font-bold uppercase tracking-wider">
+                    <Sparkles className="w-4 h-4" />
+                    <span>SUNPAK • Fərdi Brendinq</span>
+                  </div>
+
+                  <h4 className="text-base sm:text-lg font-extrabold">
+                    {t.productDetail.brandingConsultationTitle}
+                  </h4>
+
+                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    {t.productDetail.brandingConsultationDesc}
+                  </p>
+
+                  <div className="pt-1">
+                    <a
+                      href={logoInquiryUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-[#E5A83B] hover:bg-[#C88D25] text-[#1E2B3A] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all shadow-xs"
+                    >
+                      <WhatsAppIcon className="w-4 h-4 fill-current text-[#1E2B3A]" />
+                      <span>Loqo göndər & Qiymət al</span>
+                    </a>
+                  </div>
+                </div>
+              </ScrollReveal>
+            )}
+
+          </div>
+
+        </div>
+
+        {/* Related Products Section */}
+        {relatedProducts.length > 0 && (
+          <div className="pt-16 border-t border-[#EAE2D5] space-y-8">
+            <ScrollReveal direction="up" distance={20}>
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="text-2xl sm:text-3xl font-extrabold text-[#2B3A4E]">
+                    {t.productDetail.relatedTitle}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 mt-1">
+                    Eyni kateqoriyadan və ya əlaqəli qablaşdırma məhsulları
+                  </p>
+                </div>
+
+                <Link
+                  href="/#products"
+                  className="hidden sm:inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#C88D25] hover:text-[#2B3A4E] transition-colors"
+                >
+                  <span>{t.productDetail.backToCatalog}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+              {relatedProducts.map((relProduct, idx) => (
+                <ScrollReveal
+                  key={relProduct.id}
+                  delay={idx * 80}
+                  direction="up"
+                  distance={20}
+                >
+                  <ProductCard product={relProduct} />
+                </ScrollReveal>
+              ))}
+            </div>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+}

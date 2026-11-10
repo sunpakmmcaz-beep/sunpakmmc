@@ -166,6 +166,28 @@ export interface TranslationContent {
     rights: string;
     madeInBaku: string;
   };
+  productDetail: {
+    backToCatalog: string;
+    viewDetails: string;
+    specsTitle: string;
+    materialLabel: string;
+    minOrderLabel: string;
+    minOrderValue: string;
+    customLogoLabel: string;
+    customLogoAvailable: string;
+    customLogoNotAvailable: string;
+    producerLabel: string;
+    producerValue: string;
+    deliveryLabel: string;
+    deliveryValue: string;
+    orderWhatsapp: string;
+    callDirect: string;
+    relatedTitle: string;
+    brandingConsultationTitle: string;
+    brandingConsultationDesc: string;
+    inStockBadge: string;
+    selectedSizePrefix: string;
+  };
 }
 
 export const translations: Record<Language, TranslationContent> = {
@@ -355,6 +377,28 @@ export const translations: Record<Language, TranslationContent> = {
       rights: "Bütün hüquqlar qorunur.",
       madeInBaku: "Bakı, Azərbaycan — Yüksək Keyfiyyətli Yerli İstehsal",
     },
+    productDetail: {
+      backToCatalog: "Bütün məhsullara qayıt",
+      viewDetails: "Məhsula baxış",
+      specsTitle: "Texniki Göstəricilər və Xüsusiyyətlər",
+      materialLabel: "Xammal və Material",
+      minOrderLabel: "Sifariş Həcmi",
+      minOrderValue: "Topdan və pərakəndə satış mümkündür",
+      customLogoLabel: "Loqo Çapı",
+      customLogoAvailable: "Fərdi loqo və dizayn çapı mövcuddur",
+      customLogoNotAvailable: "Standart fabri̇k dizaynı",
+      producerLabel: "İstehsalçı Zavod",
+      producerValue: "SUNPAK MMC — Bakı, Azərbaycan",
+      deliveryLabel: "Çatdırılma",
+      deliveryValue: "Bakı daxili 24 saat ərzində sürətli çatdırılma",
+      orderWhatsapp: "WhatsApp ilə Sifariş Et",
+      callDirect: "Zəng et",
+      relatedTitle: "Digər Qablaşdırma Məhsullarımız",
+      brandingConsultationTitle: "Öz brendinizin loqotipi ilə istəyirsiniz?",
+      brandingConsultationDesc: "Loqotipinizi WhatsApp-la bizə göndərin, dizaynerlərimiz qablaşdırma üzərində pulsuz 3D vizual maketini hazırlayıb sizə təqdim etsin.",
+      inStockBadge: "Anbarda mövcuddur",
+      selectedSizePrefix: "Seçilmiş ölçü",
+    },
   },
   en: {
     meta: {
@@ -542,6 +586,28 @@ export const translations: Record<Language, TranslationContent> = {
       rights: "All rights reserved.",
       madeInBaku: "Baku, Azerbaijan — Premium Local Manufacturing",
     },
+    productDetail: {
+      backToCatalog: "Back to Products",
+      viewDetails: "View details",
+      specsTitle: "Technical Specifications & Details",
+      materialLabel: "Raw Material",
+      minOrderLabel: "Order Volumes",
+      minOrderValue: "Available for both wholesale and retail orders",
+      customLogoLabel: "Custom Logo Printing",
+      customLogoAvailable: "Custom logo printing & full-color branding available",
+      customLogoNotAvailable: "Standard factory plain design",
+      producerLabel: "Manufacturing Plant",
+      producerValue: "SUNPAK MMC — Baku, Azerbaijan",
+      deliveryLabel: "Delivery",
+      deliveryValue: "Fast 24-hour delivery across Baku & warehouse pickup",
+      orderWhatsapp: "Order on WhatsApp",
+      callDirect: "Call Factory",
+      relatedTitle: "Related Packaging Products",
+      brandingConsultationTitle: "Want this product with your custom logo?",
+      brandingConsultationDesc: "Send your logo file via WhatsApp. Our design team will prepare a free 3D mockup visual for your packaging within 1 hour.",
+      inStockBadge: "In Stock",
+      selectedSizePrefix: "Selected size",
+    },
   },
   ru: {
     meta: {
@@ -728,6 +794,28 @@ export const translations: Record<Language, TranslationContent> = {
       contactTitle: "Контактная информация",
       rights: "Все права защищены.",
       madeInBaku: "Баку, Азербайджан — Качественное Местное Производство",
+    },
+    productDetail: {
+      backToCatalog: "Вернуться ко всем товарам",
+      viewDetails: "Подробнее",
+      specsTitle: "Технические характеристики и параметры",
+      materialLabel: "Сырье и материал",
+      minOrderLabel: "Объем заказа",
+      minOrderValue: "Доступно оптом и в розницу со склада",
+      customLogoLabel: "Печать логотипа",
+      customLogoAvailable: "Нанесение индивидуального логотипа и полноцветная печать",
+      customLogoNotAvailable: "Стандартное фабричное исполнение",
+      producerLabel: "Завод-производитель",
+      producerValue: "SUNPAK MMC — Баку, Азербайджан",
+      deliveryLabel: "Доставка",
+      deliveryValue: "Быстрая доставка по Баку в течение 24 часов или самовывоз",
+      orderWhatsapp: "Заказать в WhatsApp",
+      callDirect: "Позвонить",
+      relatedTitle: "Другая упаковочная продукция",
+      brandingConsultationTitle: "Хотите заказать этот товар со своим логотипом?",
+      brandingConsultationDesc: "Отправьте ваш логотип нам в WhatsApp — наши дизайнеры бесплатно подготовят реалистичный 3D-макет вашей фирменной упаковки.",
+      inStockBadge: "В наличии на складе",
+      selectedSizePrefix: "Выбранный размер",
     },
   },
 };
