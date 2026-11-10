@@ -187,6 +187,16 @@ export interface TranslationContent {
     brandingConsultationDesc: string;
     inStockBadge: string;
     selectedSizePrefix: string;
+    highlights: {
+      foodGradeTitle: string;
+      foodGradeDesc: string;
+      ecoTitle: string;
+      ecoDesc: string;
+      factoryTitle: string;
+      factoryDesc: string;
+      deliveryTitle: string;
+      deliveryDesc: string;
+    };
   };
 }
 
@@ -398,6 +408,16 @@ export const translations: Record<Language, TranslationContent> = {
       brandingConsultationDesc: "Loqotipinizi WhatsApp-la bizə göndərin, dizaynerlərimiz qablaşdırma üzərində pulsuz 3D vizual maketini hazırlayıb sizə təqdim etsin.",
       inStockBadge: "Anbarda mövcuddur",
       selectedSizePrefix: "Seçilmiş ölçü",
+      highlights: {
+        foodGradeTitle: "Food-Grade",
+        foodGradeDesc: "Qida təhlükəsiz PE örtük",
+        ecoTitle: "100% Eko",
+        ecoDesc: "Təkrar emala yararlı kağız",
+        factoryTitle: "Birbaşa Fabrik",
+        factoryDesc: "İstehsalçı topdan qiymətləri",
+        deliveryTitle: "24 Saat",
+        deliveryDesc: "Bakı daxili sürətli çatdırılma",
+      },
     },
   },
   en: {
@@ -607,6 +627,16 @@ export const translations: Record<Language, TranslationContent> = {
       brandingConsultationDesc: "Send your logo file via WhatsApp. Our design team will prepare a free 3D mockup visual for your packaging within 1 hour.",
       inStockBadge: "In Stock",
       selectedSizePrefix: "Selected size",
+      highlights: {
+        foodGradeTitle: "Food-Grade",
+        foodGradeDesc: "Certified food-safe lining",
+        ecoTitle: "100% Eco",
+        ecoDesc: "Fully recyclable material",
+        factoryTitle: "Direct Factory",
+        factoryDesc: "Wholesale manufacturer prices",
+        deliveryTitle: "24 Hours",
+        deliveryDesc: "Fast delivery across Baku",
+      },
     },
   },
   ru: {
@@ -816,6 +846,16 @@ export const translations: Record<Language, TranslationContent> = {
       brandingConsultationDesc: "Отправьте ваш логотип нам в WhatsApp — наши дизайнеры бесплатно подготовят реалистичный 3D-макет вашей фирменной упаковки.",
       inStockBadge: "В наличии на складе",
       selectedSizePrefix: "Выбранный размер",
+      highlights: {
+        foodGradeTitle: "Food-Grade",
+        foodGradeDesc: "Сертифицированный пищевой слой",
+        ecoTitle: "100% Эко",
+        ecoDesc: "Перерабатываемый картон",
+        factoryTitle: "Прямой производитель",
+        factoryDesc: "Оптовые фабричные цены",
+        deliveryTitle: "24 Часа",
+        deliveryDesc: "Быстрая доставка по Баку",
+      },
     },
   },
 };

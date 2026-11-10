@@ -145,44 +145,60 @@ export function ProductDetailView({
 
             {/* Factory Trust & Guarantee Highlights */}
             <ScrollReveal delay={120} direction="up" distance={20}>
-              <div className="grid grid-cols-2 gap-3.5 pt-2">
-                <div className="bg-white p-4 rounded-2xl border border-[#EAE2D5] shadow-xs flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF3E3] text-[#C88D25] flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-5 h-5" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+                <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
+                  <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#FAF3E3] border border-[#E5A83B]/30 text-[#C88D25] flex items-center justify-center shrink-0">
+                    <ShieldCheck className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
                   </div>
                   <div>
-                    <div className="text-xs font-extrabold text-[#2B3A4E]">Food-Grade</div>
-                    <div className="text-[11px] text-slate-500">Qida təhlükəsiz PE qat</div>
+                    <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
+                      {t.productDetail.highlights.foodGradeTitle}
+                    </div>
+                    <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
+                      {t.productDetail.highlights.foodGradeDesc}
+                    </div>
                   </div>
                 </div>
 
-                <div className="bg-white p-4 rounded-2xl border border-[#EAE2D5] shadow-xs flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] text-[#2B3A4E] flex items-center justify-center shrink-0">
-                    <Recycle className="w-5 h-5 text-emerald-600" />
+                <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
+                  <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                    <Recycle className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
                   </div>
                   <div>
-                    <div className="text-xs font-extrabold text-[#2B3A4E]">100% Eko</div>
-                    <div className="text-[11px] text-slate-500">Təkrar emala yararlı</div>
+                    <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
+                      {t.productDetail.highlights.ecoTitle}
+                    </div>
+                    <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
+                      {t.productDetail.highlights.ecoDesc}
+                    </div>
                   </div>
                 </div>
 
-                <div className="bg-white p-4 rounded-2xl border border-[#EAE2D5] shadow-xs flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF8F5] text-[#2B3A4E] flex items-center justify-center shrink-0">
-                    <Factory className="w-5 h-5 text-[#E5A83B]" />
+                <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
+                  <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#2B3A4E] text-[#E5A83B] flex items-center justify-center shrink-0 shadow-sm">
+                    <Factory className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
                   </div>
                   <div>
-                    <div className="text-xs font-extrabold text-[#2B3A4E]">Birbaşa Fabrik</div>
-                    <div className="text-[11px] text-slate-500">İstehsalçı qiymətləri</div>
+                    <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
+                      {t.productDetail.highlights.factoryTitle}
+                    </div>
+                    <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
+                      {t.productDetail.highlights.factoryDesc}
+                    </div>
                   </div>
                 </div>
 
-                <div className="bg-white p-4 rounded-2xl border border-[#EAE2D5] shadow-xs flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#FAF3E3] text-[#C88D25] flex items-center justify-center shrink-0">
-                    <Truck className="w-5 h-5" />
+                <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
+                  <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#FAF3E3] border border-[#E5A83B]/30 text-[#C88D25] flex items-center justify-center shrink-0">
+                    <Truck className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
                   </div>
                   <div>
-                    <div className="text-xs font-extrabold text-[#2B3A4E]">24 Saat</div>
-                    <div className="text-[11px] text-slate-500">Bakı daxili çatdırılma</div>
+                    <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
+                      {t.productDetail.highlights.deliveryTitle}
+                    </div>
+                    <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
+                      {t.productDetail.highlights.deliveryDesc}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -417,3 +433,4 @@ export function ProductDetailView({
     </div>
   );
 }
+
