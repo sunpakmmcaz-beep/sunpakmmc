@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { Language } from "@/i18n/translations";
-import { MessageCircle, Menu, X, Phone } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 const LANGUAGES: { code: Language; label: string }[] = [
   { code: "az", label: "AZ" },
@@ -119,10 +120,10 @@ export function Header() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.99]"
+            className="hidden sm:inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.99]"
           >
-            <MessageCircle className="w-4 h-4 fill-white/20" />
-            <span>{t.header.whatsappCta}</span>
+            <WhatsAppIcon className="w-4 h-4 fill-current" />
+            <span>WhatsApp</span>
           </a>
 
           {/* Mobile Menu Toggle */}
@@ -158,10 +159,10 @@ export function Header() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white text-sm font-bold px-4 py-3 rounded-xl shadow-sm"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-sm font-bold px-4 py-3 rounded-xl shadow-sm active:scale-[0.99]"
             >
-              <MessageCircle className="w-4 h-4" />
-              <span>{t.header.whatsappCta} (+994 50 795 17 87)</span>
+              <WhatsAppIcon className="w-4 h-4 fill-current" />
+              <span>WhatsApp</span>
             </a>
             <div className="flex items-center justify-between text-xs text-slate-600 px-1 pt-1">
               <a href="tel:+994507951787" className="font-bold text-[#2B3A4E] hover:text-[#C88D25]">

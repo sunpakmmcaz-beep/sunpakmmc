@@ -3,7 +3,8 @@
 import React, { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { faqs } from "@/data/faqs";
-import { ChevronDown, HelpCircle, MessageCircle } from "lucide-react";
+import { ChevronDown, HelpCircle } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export function FaqSection() {
   const { language } = useLanguage();
@@ -97,17 +98,17 @@ export function FaqSection() {
         </div>
 
         {/* Bottom prompt */}
-        <div className="mt-10 p-6 rounded-2xl bg-[#0F2547] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="text-center sm:text-left text-sm sm:text-base text-[#DFBE99] font-semibold">
+        <div className="mt-10 p-6 rounded-2xl bg-[#2B3A4E] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-center sm:text-left text-sm sm:text-base text-slate-200 font-semibold">
             {titles.moreQuestions}
           </div>
           <a
             href="https://wa.me/994507951787?text=Salam%20SUNPAK%20MMC!%20Sual%C4%B1m%20var:"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-md shrink-0"
+            className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-md shrink-0 active:scale-[0.99]"
           >
-            <MessageCircle className="w-4 h-4" />
+            <WhatsAppIcon className="w-4 h-4 fill-current" />
             <span>{titles.askWhatsapp}</span>
           </a>
         </div>

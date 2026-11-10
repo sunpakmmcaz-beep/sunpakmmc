@@ -2,7 +2,8 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { Calculator, MessageCircle, Check, Info, ChevronDown } from "lucide-react";
+import { Calculator, Check, Info, ChevronDown } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 interface ProductRate {
   id: string;
@@ -396,9 +397,9 @@ export function PriceCalculator() {
             <button
               type="button"
               onClick={handleWhatsappSubmit}
-              className="w-full inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-md transition-all cursor-pointer active:scale-[0.99]"
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-md transition-all cursor-pointer active:scale-[0.99]"
             >
-              <MessageCircle className="w-4 h-4" />
+              <WhatsAppIcon className="w-4 h-4 fill-current" />
               <span>{titles.orderWhatsappBtn}</span>
             </button>
           </div>

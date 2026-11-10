@@ -185,7 +185,7 @@ export const translations: Record<Language, TranslationContent> = {
         branding: "Brendinq / Loqo Çapı",
         contacts: "Əlaqə",
       },
-      whatsappCta: "WhatsApp-da sifariş",
+      whatsappCta: "WhatsApp",
     },
     hero: {
       badge: "BİRBAŞA İSTEHSALÇIDAN • BAKI, AZƏRBAYCAN",
@@ -329,7 +329,7 @@ export const translations: Record<Language, TranslationContent> = {
       phoneLabel: "Telefon nömrələrimiz",
       workingHoursLabel: "İş saatları",
       workingHoursValue: "Bazar ertəsi – Şənbə: 09:00 – 19:00",
-      whatsappDirectBtn: "WhatsApp ilə birbaşa yazın",
+      whatsappDirectBtn: "WhatsApp",
       callNowBtn: "İndi zəng et",
       form: {
         title: "Sürətli Sifariş və Qiymət Sorğusu",
@@ -372,7 +372,7 @@ export const translations: Record<Language, TranslationContent> = {
         branding: "Branding / Custom Logo",
         contacts: "Contacts",
       },
-      whatsappCta: "Order on WhatsApp",
+      whatsappCta: "WhatsApp",
     },
     hero: {
       badge: "DIRECT FROM MANUFACTURER • BAKU, AZERBAIJAN",
@@ -516,7 +516,7 @@ export const translations: Record<Language, TranslationContent> = {
       phoneLabel: "Phone Numbers",
       workingHoursLabel: "Working Hours",
       workingHoursValue: "Monday – Saturday: 09:00 – 19:00",
-      whatsappDirectBtn: "Message on WhatsApp",
+      whatsappDirectBtn: "WhatsApp",
       callNowBtn: "Call Now",
       form: {
         title: "Quick Order & Custom Quote Request",
@@ -559,7 +559,7 @@ export const translations: Record<Language, TranslationContent> = {
         branding: "Брендинг / Печать лого",
         contacts: "Контакты",
       },
-      whatsappCta: "Заказать в WhatsApp",
+      whatsappCta: "WhatsApp",
     },
     hero: {
       badge: "НАПРЯМУЮ ОТ ПРОИЗВОДИТЕЛЯ • БАКУ, АЗЕРБАЙДЖАН",
@@ -703,7 +703,7 @@ export const translations: Record<Language, TranslationContent> = {
       phoneLabel: "Контактные телефоны",
       workingHoursLabel: "Режим работы",
       workingHoursValue: "Понедельник – Суббота: 09:00 – 19:00",
-      whatsappDirectBtn: "Написать в WhatsApp",
+      whatsappDirectBtn: "WhatsApp",
       callNowBtn: "Позвонить сейчас",
       form: {
         title: "Быстрый заказ и расчет стоимости",

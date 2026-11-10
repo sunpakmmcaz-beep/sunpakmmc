@@ -11,10 +11,10 @@ import {
   Leaf,
   Boxes,
   Sparkles,
-  MessageCircle,
   ArrowRight,
   Phone,
 } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export function BrandingSection() {
   const { t, language } = useLanguage();
@@ -191,9 +191,9 @@ export function BrandingSection() {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white text-base font-bold px-7 py-4 rounded-xl shadow-lg transition-all hover:scale-102 active:scale-98"
+              className="inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-base font-bold px-7 py-4 rounded-xl shadow-lg transition-all hover:scale-102 active:scale-98"
             >
-              <MessageCircle className="w-5 h-5" />
+              <WhatsAppIcon className="w-5 h-5 fill-current" />
               <span>{ctaText.btn}</span>
             </a>
             <a

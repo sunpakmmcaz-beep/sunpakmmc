@@ -3,7 +3,8 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { CategoryId } from "@/i18n/translations";
-import { MapPin, Phone, Clock, MessageCircle, Send, ChevronDown, Check } from "lucide-react";
+import { MapPin, Phone, Clock, ChevronDown, Check } from "lucide-react";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export function ContactsSection() {
   const { t } = useLanguage();
@@ -151,10 +152,10 @@ export function ContactsSection() {
                 href="https://wa.me/994507951787"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-sm py-3.5 px-5 rounded-xl shadow-md transition-all"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-bold text-base py-3.5 px-5 rounded-xl shadow-md transition-all active:scale-[0.99]"
               >
-                <MessageCircle className="w-5 h-5" />
-                <span>{t.contacts.whatsappDirectBtn} (+994 50 795 17 87)</span>
+                <WhatsAppIcon className="w-5 h-5 fill-current" />
+                <span>WhatsApp</span>
               </a>
 
               <a
@@ -293,9 +294,9 @@ export function ContactsSection() {
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#2B3A4E] hover:bg-[#E5A83B] hover:text-[#1E2B3A] text-white font-bold text-sm sm:text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99] group"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2B3A4E] hover:bg-[#25D366] hover:text-white text-white font-bold text-sm sm:text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99] group"
               >
-                <Send className="w-4 h-4 text-[#E5A83B] group-hover:text-[#1E2B3A]" />
+                <WhatsAppIcon className="w-5 h-5 fill-current text-[#25D366] group-hover:text-white transition-colors" />
                 <span>{t.contacts.form.submitWhatsappBtn}</span>
               </button>
             </form>
