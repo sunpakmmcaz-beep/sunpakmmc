@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { Calculator, Check, Info, ChevronDown } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 interface ProductRate {
   id: string;
@@ -218,21 +219,24 @@ export function PriceCalculator() {
     <section className="py-20 bg-gradient-to-b from-[#F3EBDD] to-[#FAF8F5] border-b border-[#EAE2D5]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
-            <Calculator className="w-3.5 h-3.5 text-[#E5A83B]" />
-            {titles.badge}
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
-            {titles.title}
-          </h2>
-          <p className="text-base text-slate-700 leading-relaxed">
-            {titles.subtitle}
-          </p>
-        </div>
+        <ScrollReveal direction="up" distance={24}>
+          <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
+              <Calculator className="w-3.5 h-3.5 text-[#E5A83B]" />
+              {titles.badge}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
+              {titles.title}
+            </h2>
+            <p className="text-base text-slate-700 leading-relaxed">
+              {titles.subtitle}
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* Main Calculator Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border-2 border-[#EAE2D5] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <ScrollReveal delay={150} direction="up" distance={30}>
+          <div className="bg-white rounded-3xl p-6 sm:p-10 border-2 border-[#EAE2D5] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Controls Column */}
           <div className="lg:col-span-7 space-y-6">
             {/* 1. Custom Styled Product Select Dropdown in Sunpak Theme */}
@@ -404,6 +408,7 @@ export function PriceCalculator() {
             </button>
           </div>
         </div>
+        </ScrollReveal>
       </div>
     </section>
   );

@@ -15,6 +15,7 @@ import {
   Phone,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function BrandingSection() {
   const { t, language } = useLanguage();
@@ -52,159 +53,177 @@ export function BrandingSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Heading */}
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
-            <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
-            {t.branding.sectionBadge}
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
-            {t.branding.title}
-          </h2>
-          <p className="text-base text-slate-700 leading-relaxed">
-            {t.branding.subtitle}
-          </p>
-        </div>
+        <ScrollReveal direction="up" distance={24}>
+          <div className="text-center max-w-3xl mx-auto space-y-3">
+            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
+              <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
+              {t.branding.sectionBadge}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
+              {t.branding.title}
+            </h2>
+            <p className="text-base text-slate-700 leading-relaxed">
+              {t.branding.subtitle}
+            </p>
+          </div>
+        </ScrollReveal>
 
         {/* 3-Step Process Cards */}
         <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {/* Step 1 */}
-          <div className="relative bg-white rounded-2xl p-7 border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all">
-            <div className="flex items-center justify-between mb-5">
-              <div className="w-13 h-13 rounded-2xl bg-[#FAF8F5] border border-[#E5A83B]/40 flex items-center justify-center text-[#C88D25]">
-                <MousePointerClick className="w-6 h-6" />
+          <ScrollReveal delay={100} direction="up" distance={24}>
+            <div className="relative bg-white rounded-2xl p-7 border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all h-full">
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-13 h-13 rounded-2xl bg-[#FAF8F5] border border-[#E5A83B]/40 flex items-center justify-center text-[#C88D25]">
+                  <MousePointerClick className="w-6 h-6" />
+                </div>
+                <span className="text-3xl font-black text-[#E8DFD1]">
+                  {t.branding.steps.step1.number}
+                </span>
               </div>
-              <span className="text-3xl font-black text-[#E8DFD1]">
-                {t.branding.steps.step1.number}
-              </span>
+              <h3 className="text-xl font-extrabold text-[#2B3A4E] mb-2">
+                {t.branding.steps.step1.title}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {t.branding.steps.step1.description}
+              </p>
+              <div className="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#2B3A4E] text-[#E5A83B] items-center justify-center shadow-md">
+                <ArrowRight className="w-4 h-4" />
+              </div>
             </div>
-            <h3 className="text-xl font-extrabold text-[#2B3A4E] mb-2">
-              {t.branding.steps.step1.title}
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {t.branding.steps.step1.description}
-            </p>
-            <div className="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#2B3A4E] text-[#E5A83B] items-center justify-center shadow-md">
-              <ArrowRight className="w-4 h-4" />
-            </div>
-          </div>
+          </ScrollReveal>
 
           {/* Step 2 */}
-          <div className="relative bg-white rounded-2xl p-7 border-2 border-[#E5A83B] shadow-md">
-            <div className="flex items-center justify-between mb-5">
-              <div className="w-13 h-13 rounded-2xl bg-[#2B3A4E] flex items-center justify-center text-[#E5A83B]">
-                <Upload className="w-6 h-6" />
+          <ScrollReveal delay={220} direction="up" distance={24}>
+            <div className="relative bg-white rounded-2xl p-7 border-2 border-[#E5A83B] shadow-md h-full">
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-13 h-13 rounded-2xl bg-[#2B3A4E] flex items-center justify-center text-[#E5A83B]">
+                  <Upload className="w-6 h-6" />
+                </div>
+                <span className="text-3xl font-black text-[#E5A83B]">
+                  {t.branding.steps.step2.number}
+                </span>
               </div>
-              <span className="text-3xl font-black text-[#E5A83B]">
-                {t.branding.steps.step2.number}
-              </span>
+              <h3 className="text-xl font-extrabold text-[#2B3A4E] mb-2">
+                {t.branding.steps.step2.title}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {t.branding.steps.step2.description}
+              </p>
+              <div className="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#2B3A4E] text-[#E5A83B] items-center justify-center shadow-md">
+                <ArrowRight className="w-4 h-4" />
+              </div>
             </div>
-            <h3 className="text-xl font-extrabold text-[#2B3A4E] mb-2">
-              {t.branding.steps.step2.title}
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {t.branding.steps.step2.description}
-            </p>
-            <div className="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#2B3A4E] text-[#E5A83B] items-center justify-center shadow-md">
-              <ArrowRight className="w-4 h-4" />
-            </div>
-          </div>
+          </ScrollReveal>
 
           {/* Step 3 */}
-          <div className="relative bg-white rounded-2xl p-7 border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all">
-            <div className="flex items-center justify-between mb-5">
-              <div className="w-13 h-13 rounded-2xl bg-[#FAF8F5] border border-[#E5A83B]/40 flex items-center justify-center text-[#C88D25]">
-                <Truck className="w-6 h-6" />
+          <ScrollReveal delay={340} direction="up" distance={24}>
+            <div className="relative bg-white rounded-2xl p-7 border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all h-full">
+              <div className="flex items-center justify-between mb-5">
+                <div className="w-13 h-13 rounded-2xl bg-[#FAF8F5] border border-[#E5A83B]/40 flex items-center justify-center text-[#C88D25]">
+                  <Truck className="w-6 h-6" />
+                </div>
+                <span className="text-3xl font-black text-[#E8DFD1]">
+                  {t.branding.steps.step3.number}
+                </span>
               </div>
-              <span className="text-3xl font-black text-[#E8DFD1]">
-                {t.branding.steps.step3.number}
-              </span>
+              <h3 className="text-xl font-extrabold text-[#2B3A4E] mb-2">
+                {t.branding.steps.step3.title}
+              </h3>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {t.branding.steps.step3.description}
+              </p>
             </div>
-            <h3 className="text-xl font-extrabold text-[#2B3A4E] mb-2">
-              {t.branding.steps.step3.title}
-            </h3>
-            <p className="text-sm text-slate-600 leading-relaxed">
-              {t.branding.steps.step3.description}
-            </p>
-          </div>
+          </ScrollReveal>
         </div>
 
         {/* 4 Factory Highlights */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="bg-[#2B3A4E] text-white rounded-2xl p-6 space-y-2.5 shadow-md border border-[#E5A83B]/40">
-            <Factory className="w-7 h-7 text-[#E5A83B]" />
-            <h4 className="text-base font-extrabold text-[#E5A83B]">
-              {t.branding.highlights.directPrice.title}
-            </h4>
-            <p className="text-xs text-slate-200 leading-relaxed">
-              {t.branding.highlights.directPrice.description}
-            </p>
-          </div>
+          <ScrollReveal delay={100} direction="up" distance={20}>
+            <div className="bg-[#2B3A4E] text-white rounded-2xl p-6 space-y-2.5 shadow-md border border-[#E5A83B]/40 h-full">
+              <Factory className="w-7 h-7 text-[#E5A83B]" />
+              <h4 className="text-base font-extrabold text-[#E5A83B]">
+                {t.branding.highlights.directPrice.title}
+              </h4>
+              <p className="text-xs text-slate-200 leading-relaxed">
+                {t.branding.highlights.directPrice.description}
+              </p>
+            </div>
+          </ScrollReveal>
 
-          <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all">
-            <ShieldCheck className="w-7 h-7 text-[#C88D25]" />
-            <h4 className="text-base font-extrabold text-[#2B3A4E]">
-              {t.branding.highlights.foodGrade.title}
-            </h4>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              {t.branding.highlights.foodGrade.description}
-            </p>
-          </div>
+          <ScrollReveal delay={180} direction="up" distance={20}>
+            <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all h-full">
+              <ShieldCheck className="w-7 h-7 text-[#C88D25]" />
+              <h4 className="text-base font-extrabold text-[#2B3A4E]">
+                {t.branding.highlights.foodGrade.title}
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t.branding.highlights.foodGrade.description}
+              </p>
+            </div>
+          </ScrollReveal>
 
-          <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all">
-            <Leaf className="w-7 h-7 text-emerald-700" />
-            <h4 className="text-base font-extrabold text-[#2B3A4E]">
-              {t.branding.highlights.ecoFriendly.title}
-            </h4>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              {t.branding.highlights.ecoFriendly.description}
-            </p>
-          </div>
+          <ScrollReveal delay={260} direction="up" distance={20}>
+            <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all h-full">
+              <Leaf className="w-7 h-7 text-emerald-700" />
+              <h4 className="text-base font-extrabold text-[#2B3A4E]">
+                {t.branding.highlights.ecoFriendly.title}
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t.branding.highlights.ecoFriendly.description}
+              </p>
+            </div>
+          </ScrollReveal>
 
-          <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all">
-            <Boxes className="w-7 h-7 text-[#2B3A4E]" />
-            <h4 className="text-base font-extrabold text-[#2B3A4E]">
-              {t.branding.highlights.flexibleVolume.title}
-            </h4>
-            <p className="text-xs text-slate-600 leading-relaxed">
-              {t.branding.highlights.flexibleVolume.description}
-            </p>
-          </div>
+          <ScrollReveal delay={340} direction="up" distance={20}>
+            <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all h-full">
+              <Boxes className="w-7 h-7 text-[#2B3A4E]" />
+              <h4 className="text-base font-extrabold text-[#2B3A4E]">
+                {t.branding.highlights.flexibleVolume.title}
+              </h4>
+              <p className="text-xs text-slate-600 leading-relaxed">
+                {t.branding.highlights.flexibleVolume.description}
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
 
         {/* Clean Direct CTA Banner */}
-        <div className="bg-gradient-to-r from-[#2B3A4E] via-[#374C66] to-[#2B3A4E] rounded-3xl p-8 sm:p-10 text-white shadow-xl border-2 border-[#E5A83B] flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="space-y-2 text-center md:text-left max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#E5A83B] text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
-              <span>SUNPAK • Loqo Çap Xidməti</span>
+        <ScrollReveal delay={150} direction="up" distance={24}>
+          <div className="bg-gradient-to-r from-[#2B3A4E] via-[#374C66] to-[#2B3A4E] rounded-3xl p-8 sm:p-10 text-white shadow-xl border-2 border-[#E5A83B] flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="space-y-2 text-center md:text-left max-w-xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#E5A83B] text-xs font-bold uppercase tracking-wider">
+                <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
+                <span>SUNPAK • Loqo Çap Xidməti</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
+                {ctaText.title}
+              </h3>
+              <p className="text-sm text-slate-200 leading-relaxed">
+                {ctaText.desc}
+              </p>
             </div>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
-              {ctaText.title}
-            </h3>
-            <p className="text-sm text-slate-200 leading-relaxed">
-              {ctaText.desc}
-            </p>
-          </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-base font-bold px-7 py-4 rounded-xl shadow-lg transition-all hover:scale-102 active:scale-98"
-            >
-              <WhatsAppIcon className="w-5 h-5 fill-current" />
-              <span>{ctaText.btn}</span>
-            </a>
-            <a
-              href="tel:+994507951787"
-              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-[#E5A83B] border border-[#E5A83B]/40 text-sm font-bold px-5 py-4 rounded-xl transition-all"
-            >
-              <Phone className="w-4 h-4 text-[#E5A83B]" />
-              <span>+994 50 795 17 87</span>
-            </a>
+            <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white text-base font-bold px-7 py-4 rounded-xl shadow-lg transition-all hover:scale-102 active:scale-98"
+              >
+                <WhatsAppIcon className="w-5 h-5 fill-current" />
+                <span>{ctaText.btn}</span>
+              </a>
+              <a
+                href="tel:+994507951787"
+                className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-[#E5A83B] border border-[#E5A83B]/40 text-sm font-bold px-5 py-4 rounded-xl transition-all"
+              >
+                <Phone className="w-4 h-4 text-[#E5A83B]" />
+                <span>+994 50 795 17 87</span>
+              </a>
+            </div>
           </div>
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

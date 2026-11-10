@@ -24,3 +24,4 @@ export function WhatsAppIcon({
     </svg>
   );
 }
+

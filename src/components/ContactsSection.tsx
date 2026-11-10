@@ -5,6 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { CategoryId } from "@/i18n/translations";
 import { MapPin, Phone, Clock, ChevronDown, Check } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function ContactsSection() {
   const { t } = useLanguage();
@@ -61,22 +62,26 @@ export function ContactsSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
-            {t.contacts.sectionBadge}
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
-            {t.contacts.title}
-          </h2>
-          <p className="text-base text-slate-700 leading-relaxed">
-            {t.contacts.subtitle}
-          </p>
-        </div>
+        <ScrollReveal direction="up" distance={24}>
+          <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
+              {t.contacts.sectionBadge}
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
+              {t.contacts.title}
+            </h2>
+            <p className="text-base text-slate-700 leading-relaxed">
+              {t.contacts.subtitle}
+            </p>
+          </div>
+        </ScrollReveal>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Column: Direct Contact Cards */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] text-white rounded-3xl p-7 sm:p-9 shadow-xl border-2 border-[#E5A83B] space-y-8">
-            <div className="space-y-6">
+          <div className="lg:col-span-5 h-full">
+            <ScrollReveal delay={100} direction="up" distance={24} className="h-full">
+              <div className="flex flex-col justify-between bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] text-white rounded-3xl p-7 sm:p-9 shadow-xl border-2 border-[#E5A83B] space-y-8 h-full">
+                <div className="space-y-6">
               <div>
                 <h3 className="text-2xl font-extrabold text-white">
                   {t.header.companyName}
@@ -167,17 +172,21 @@ export function ContactsSection() {
               </a>
             </div>
           </div>
+        </ScrollReveal>
+      </div>
 
           {/* Right Column: Quick WhatsApp Inquiry Form */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 border-2 border-[#EAE2D5] shadow-md">
-            <div className="mb-6">
-              <h3 className="text-2xl font-extrabold text-[#2B3A4E]">
-                {t.contacts.form.title}
-              </h3>
-              <p className="text-sm text-slate-600 mt-1">
-                {t.contacts.form.subtitle}
-              </p>
-            </div>
+          <div className="lg:col-span-7 h-full">
+            <ScrollReveal delay={180} direction="up" distance={24} className="h-full">
+              <div className="bg-white rounded-3xl p-7 sm:p-9 border-2 border-[#EAE2D5] shadow-md h-full">
+                <div className="mb-6">
+                  <h3 className="text-2xl font-extrabold text-[#2B3A4E]">
+                    {t.contacts.form.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 mt-1">
+                    {t.contacts.form.subtitle}
+                  </p>
+                </div>
 
             <form onSubmit={handleFormSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -301,6 +310,8 @@ export function ContactsSection() {
               </button>
             </form>
           </div>
+          </ScrollReveal>
+        </div>
         </div>
       </div>
     </section>
