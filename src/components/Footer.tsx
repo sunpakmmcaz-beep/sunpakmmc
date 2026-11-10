@@ -10,7 +10,7 @@ export function Footer() {
 
   return (
     <>
-      <footer className="bg-[#0A1931] text-slate-300 border-t-4 border-[#8C5E35]">
+      <footer className="bg-[#1E2B3A] text-slate-300 border-t-4 border-[#E5A83B]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {/* Col 1: Brand Info */}
@@ -24,7 +24,7 @@ export function Footer() {
                   className="h-12 w-auto object-contain"
                 />
               </a>
-              <div className="text-xs font-semibold text-[#DFBE99]">
+              <div className="text-xs font-semibold text-[#E5A83B]">
                 {t.header.companyTagline}
               </div>
               <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
@@ -34,32 +34,32 @@ export function Footer() {
 
             {/* Col 2: Quick Navigation */}
             <div>
-              <h4 className="text-sm font-extrabold text-[#DFBE99] uppercase tracking-wider mb-4">
+              <h4 className="text-sm font-extrabold text-[#E5A83B] uppercase tracking-wider mb-4">
                 {t.footer.quickLinks}
               </h4>
               <ul className="space-y-2.5 text-sm">
                 <li>
-                  <a href="#home" className="hover:text-white transition-colors">
+                  <a href="#home" className="hover:text-[#E5A83B] transition-colors">
                     {t.header.nav.home}
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-white transition-colors">
+                  <a href="#products" className="hover:text-[#E5A83B] transition-colors">
                     {t.header.nav.products}
                   </a>
                 </li>
                 <li>
-                  <a href="#about" className="hover:text-white transition-colors">
+                  <a href="#about" className="hover:text-[#E5A83B] transition-colors">
                     {t.header.nav.about}
                   </a>
                 </li>
                 <li>
-                  <a href="#branding" className="hover:text-white transition-colors">
+                  <a href="#branding" className="hover:text-[#E5A83B] transition-colors">
                     {t.header.nav.branding}
                   </a>
                 </li>
                 <li>
-                  <a href="#contacts" className="hover:text-white transition-colors">
+                  <a href="#contacts" className="hover:text-[#E5A83B] transition-colors">
                     {t.header.nav.contacts}
                   </a>
                 </li>
@@ -68,32 +68,32 @@ export function Footer() {
 
             {/* Col 3: Product Categories */}
             <div>
-              <h4 className="text-sm font-extrabold text-[#DFBE99] uppercase tracking-wider mb-4">
+              <h4 className="text-sm font-extrabold text-[#E5A83B] uppercase tracking-wider mb-4">
                 {t.footer.categoriesTitle}
               </h4>
               <ul className="space-y-2.5 text-sm">
                 <li>
-                  <a href="#products" className="hover:text-white transition-colors">
+                  <a href="#products" className="hover:text-[#E5A83B] transition-colors">
                     {t.catalog.categories["coffee-cups"]}
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-white transition-colors">
+                  <a href="#products" className="hover:text-[#E5A83B] transition-colors">
                     {t.catalog.categories["cardboard-boxes"]}
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-white transition-colors">
+                  <a href="#products" className="hover:text-[#E5A83B] transition-colors">
                     {t.catalog.categories["kraft-bags"]}
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-white transition-colors">
+                  <a href="#products" className="hover:text-[#E5A83B] transition-colors">
                     {t.catalog.categories["cocktail-cups"]}
                   </a>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-white transition-colors">
+                  <a href="#products" className="hover:text-[#E5A83B] transition-colors">
                     {t.catalog.categories["accessories"]}
                   </a>
                 </li>
@@ -102,22 +102,22 @@ export function Footer() {
 
             {/* Col 4: Contact Info */}
             <div className="space-y-3">
-              <h4 className="text-sm font-extrabold text-[#DFBE99] uppercase tracking-wider mb-4">
+              <h4 className="text-sm font-extrabold text-[#E5A83B] uppercase tracking-wider mb-4">
                 {t.footer.contactTitle}
               </h4>
               <div className="flex items-center gap-2.5 text-sm text-white">
-                <MapPin className="w-4 h-4 text-[#C49A6C] shrink-0" />
+                <MapPin className="w-4 h-4 text-[#E5A83B] shrink-0" />
                 <span>{t.contacts.locationValue}</span>
               </div>
               <div className="flex items-center gap-2.5 text-sm text-white">
-                <Phone className="w-4 h-4 text-[#C49A6C] shrink-0" />
-                <a href="tel:+994507951787" className="hover:text-[#DFBE99]">
+                <Phone className="w-4 h-4 text-[#E5A83B] shrink-0" />
+                <a href="tel:+994507951787" className="hover:text-[#E5A83B]">
                   +994 50 795 17 87
                 </a>
               </div>
               <div className="flex items-center gap-2.5 text-sm text-white">
-                <Phone className="w-4 h-4 text-[#C49A6C] shrink-0" />
-                <a href="tel:+994554823264" className="hover:text-[#DFBE99]">
+                <Phone className="w-4 h-4 text-[#E5A83B] shrink-0" />
+                <a href="tel:+994554823264" className="hover:text-[#E5A83B]">
                   +994 55 482 32 64
                 </a>
               </div>
@@ -129,7 +129,7 @@ export function Footer() {
                   className="inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>{t.header.whatsappCta}</span>
+                  <span>WhatsApp</span>
                 </a>
               </div>
             </div>
@@ -139,7 +139,7 @@ export function Footer() {
             <div>
               © {new Date().getFullYear()} SUNPAK MMC. {t.footer.rights}
             </div>
-            <div className="text-[#DFBE99] font-medium">
+            <div className="text-[#E5A83B] font-medium">
               {t.footer.madeInBaku}
             </div>
           </div>

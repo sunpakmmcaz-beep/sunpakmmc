@@ -48,16 +48,16 @@ export function BrandingSection() {
   return (
     <section
       id="branding"
-      className="py-20 bg-gradient-to-b from-[#FAF6F0] to-[#F2E8DA] border-b border-[#E2D2BE]"
+      className="py-20 bg-gradient-to-b from-[#FAF8F5] to-[#F3EBDD] border-b border-[#EAE2D5]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Heading */}
         <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0F2547] text-[#DFBE99] text-xs font-extrabold tracking-wider uppercase">
-            <Sparkles className="w-3.5 h-3.5 text-[#C49A6C]" />
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
+            <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
             {t.branding.sectionBadge}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F2547] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
             {t.branding.title}
           </h2>
           <p className="text-base text-slate-700 leading-relaxed">
@@ -68,58 +68,58 @@ export function BrandingSection() {
         {/* 3-Step Process Cards */}
         <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {/* Step 1 */}
-          <div className="relative bg-white rounded-2xl p-7 border-2 border-[#E2D2BE] shadow-xs hover:border-[#8C5E35] transition-all">
+          <div className="relative bg-white rounded-2xl p-7 border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all">
             <div className="flex items-center justify-between mb-5">
-              <div className="w-13 h-13 rounded-2xl bg-[#FAF4EC] border border-[#DFBE99] flex items-center justify-center text-[#8C5E35]">
+              <div className="w-13 h-13 rounded-2xl bg-[#FAF8F5] border border-[#E5A83B]/40 flex items-center justify-center text-[#C88D25]">
                 <MousePointerClick className="w-6 h-6" />
               </div>
-              <span className="text-3xl font-black text-[#E5D5C0]">
+              <span className="text-3xl font-black text-[#E8DFD1]">
                 {t.branding.steps.step1.number}
               </span>
             </div>
-            <h3 className="text-xl font-extrabold text-[#0F2547] mb-2">
+            <h3 className="text-xl font-extrabold text-[#2B3A4E] mb-2">
               {t.branding.steps.step1.title}
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               {t.branding.steps.step1.description}
             </p>
-            <div className="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#0F2547] text-[#DFBE99] items-center justify-center shadow-md">
+            <div className="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#2B3A4E] text-[#E5A83B] items-center justify-center shadow-md">
               <ArrowRight className="w-4 h-4" />
             </div>
           </div>
 
           {/* Step 2 */}
-          <div className="relative bg-white rounded-2xl p-7 border-2 border-[#8C5E35] shadow-md">
+          <div className="relative bg-white rounded-2xl p-7 border-2 border-[#E5A83B] shadow-md">
             <div className="flex items-center justify-between mb-5">
-              <div className="w-13 h-13 rounded-2xl bg-[#0F2547] flex items-center justify-center text-[#DFBE99]">
+              <div className="w-13 h-13 rounded-2xl bg-[#2B3A4E] flex items-center justify-center text-[#E5A83B]">
                 <Upload className="w-6 h-6" />
               </div>
-              <span className="text-3xl font-black text-[#C49A6C]">
+              <span className="text-3xl font-black text-[#E5A83B]">
                 {t.branding.steps.step2.number}
               </span>
             </div>
-            <h3 className="text-xl font-extrabold text-[#0F2547] mb-2">
+            <h3 className="text-xl font-extrabold text-[#2B3A4E] mb-2">
               {t.branding.steps.step2.title}
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
               {t.branding.steps.step2.description}
             </p>
-            <div className="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#0F2547] text-[#DFBE99] items-center justify-center shadow-md">
+            <div className="hidden md:flex absolute -right-5 top-1/2 -translate-y-1/2 z-10 w-8 h-8 rounded-full bg-[#2B3A4E] text-[#E5A83B] items-center justify-center shadow-md">
               <ArrowRight className="w-4 h-4" />
             </div>
           </div>
 
           {/* Step 3 */}
-          <div className="relative bg-white rounded-2xl p-7 border-2 border-[#E2D2BE] shadow-xs hover:border-[#8C5E35] transition-all">
+          <div className="relative bg-white rounded-2xl p-7 border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all">
             <div className="flex items-center justify-between mb-5">
-              <div className="w-13 h-13 rounded-2xl bg-[#FAF4EC] border border-[#DFBE99] flex items-center justify-center text-[#8C5E35]">
+              <div className="w-13 h-13 rounded-2xl bg-[#FAF8F5] border border-[#E5A83B]/40 flex items-center justify-center text-[#C88D25]">
                 <Truck className="w-6 h-6" />
               </div>
-              <span className="text-3xl font-black text-[#E5D5C0]">
+              <span className="text-3xl font-black text-[#E8DFD1]">
                 {t.branding.steps.step3.number}
               </span>
             </div>
-            <h3 className="text-xl font-extrabold text-[#0F2547] mb-2">
+            <h3 className="text-xl font-extrabold text-[#2B3A4E] mb-2">
               {t.branding.steps.step3.title}
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
@@ -130,9 +130,9 @@ export function BrandingSection() {
 
         {/* 4 Factory Highlights */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <div className="bg-[#0F2547] text-white rounded-2xl p-6 space-y-2.5 shadow-md">
-            <Factory className="w-7 h-7 text-[#DFBE99]" />
-            <h4 className="text-base font-extrabold text-[#DFBE99]">
+          <div className="bg-[#2B3A4E] text-white rounded-2xl p-6 space-y-2.5 shadow-md border border-[#E5A83B]/40">
+            <Factory className="w-7 h-7 text-[#E5A83B]" />
+            <h4 className="text-base font-extrabold text-[#E5A83B]">
               {t.branding.highlights.directPrice.title}
             </h4>
             <p className="text-xs text-slate-200 leading-relaxed">
@@ -140,9 +140,9 @@ export function BrandingSection() {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#DECBB2] shadow-xs">
-            <ShieldCheck className="w-7 h-7 text-[#8C5E35]" />
-            <h4 className="text-base font-extrabold text-[#0F2547]">
+          <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all">
+            <ShieldCheck className="w-7 h-7 text-[#C88D25]" />
+            <h4 className="text-base font-extrabold text-[#2B3A4E]">
               {t.branding.highlights.foodGrade.title}
             </h4>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -150,9 +150,9 @@ export function BrandingSection() {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#DECBB2] shadow-xs">
+          <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all">
             <Leaf className="w-7 h-7 text-emerald-700" />
-            <h4 className="text-base font-extrabold text-[#0F2547]">
+            <h4 className="text-base font-extrabold text-[#2B3A4E]">
               {t.branding.highlights.ecoFriendly.title}
             </h4>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -160,9 +160,9 @@ export function BrandingSection() {
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#DECBB2] shadow-xs">
-            <Boxes className="w-7 h-7 text-[#0F2547]" />
-            <h4 className="text-base font-extrabold text-[#0F2547]">
+          <div className="bg-white rounded-2xl p-6 space-y-2.5 border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all">
+            <Boxes className="w-7 h-7 text-[#2B3A4E]" />
+            <h4 className="text-base font-extrabold text-[#2B3A4E]">
               {t.branding.highlights.flexibleVolume.title}
             </h4>
             <p className="text-xs text-slate-600 leading-relaxed">
@@ -171,11 +171,11 @@ export function BrandingSection() {
           </div>
         </div>
 
-        {/* Clean Direct CTA Banner (replaces problematic simulator) */}
-        <div className="bg-gradient-to-r from-[#0F2547] via-[#163666] to-[#0F2547] rounded-3xl p-8 sm:p-10 text-white shadow-xl border-2 border-[#C49A6C] flex flex-col md:flex-row items-center justify-between gap-6">
+        {/* Clean Direct CTA Banner */}
+        <div className="bg-gradient-to-r from-[#2B3A4E] via-[#374C66] to-[#2B3A4E] rounded-3xl p-8 sm:p-10 text-white shadow-xl border-2 border-[#E5A83B] flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#DFBE99] text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#DFBE99]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#E5A83B] text-xs font-bold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
               <span>SUNPAK • Loqo Çap Xidməti</span>
             </div>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-white">
@@ -198,9 +198,9 @@ export function BrandingSection() {
             </a>
             <a
               href="tel:+994507951787"
-              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-[#DFBE99] border border-[#DFBE99]/40 text-sm font-bold px-5 py-4 rounded-xl transition-all"
+              className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-[#E5A83B] border border-[#E5A83B]/40 text-sm font-bold px-5 py-4 rounded-xl transition-all"
             >
-              <Phone className="w-4 h-4 text-[#DFBE99]" />
+              <Phone className="w-4 h-4 text-[#E5A83B]" />
               <span>+994 50 795 17 87</span>
             </a>
           </div>

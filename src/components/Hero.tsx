@@ -11,18 +11,18 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden bg-gradient-to-b from-[#FBF8F3] to-[#F5ECE0] py-14 lg:py-20 border-b border-[#E2D2BE]"
+      className="relative overflow-hidden bg-gradient-to-b from-[#FAF8F5] to-[#F3EBDD] py-14 lg:py-20 border-b border-[#EAE2D5]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
           
           {/* Left Column: Headline, Subheadline, CTAs and Stats */}
           <div className="lg:col-span-7 space-y-6 text-left">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0F2547] text-[#DFBE99] text-xs font-bold tracking-wider uppercase">
+            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-bold tracking-wider uppercase">
               {t.hero.badge}
             </span>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-5xl font-black text-[#0F2547] tracking-tight leading-[1.15]">
+            <h1 className="text-3xl sm:text-5xl lg:text-5xl font-black text-[#2B3A4E] tracking-tight leading-[1.15]">
               {t.hero.headline}
             </h1>
 
@@ -34,55 +34,55 @@ export function Hero() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-1">
               <a
                 href="#products"
-                className="inline-flex items-center justify-center gap-2.5 bg-[#0F2547] hover:bg-[#8C5E35] text-white font-bold text-sm sm:text-base px-7 py-4 rounded-xl shadow-md transition-all group"
+                className="inline-flex items-center justify-center gap-2.5 bg-[#2B3A4E] hover:bg-[#E5A83B] hover:text-[#1E2B3A] text-white font-bold text-sm sm:text-base px-7 py-4 rounded-xl shadow-md transition-all group"
               >
                 <span>{t.hero.viewProductsBtn}</span>
-                <ArrowRight className="w-4 h-4 text-[#DFBE99] group-hover:translate-x-1 transition-transform" />
+                <ArrowRight className="w-4 h-4 text-[#E5A83B] group-hover:text-[#1E2B3A] group-hover:translate-x-1 transition-transform" />
               </a>
 
               <a
                 href="#branding"
-                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FAF5EE] text-[#0F2547] border-2 border-[#8C5E35] font-bold text-sm sm:text-base px-6 py-4 rounded-xl transition-all shadow-xs"
+                className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FAF3E3] text-[#2B3A4E] border-2 border-[#E5A83B] font-bold text-sm sm:text-base px-6 py-4 rounded-xl transition-all shadow-xs"
               >
-                <Sparkles className="w-4 h-4 text-[#8C5E35]" />
+                <Sparkles className="w-4 h-4 text-[#E5A83B]" />
                 <span>{t.hero.orderLogoBtn}</span>
               </a>
             </div>
 
             {/* Stats Row */}
             <div className="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
-              <div className="bg-white/90 p-4 rounded-2xl border border-[#E5D5C0] shadow-xs">
-                <div className="text-2xl font-black text-[#0F2547]">
+              <div className="bg-white/95 p-4 rounded-2xl border border-[#EAE2D5] shadow-xs">
+                <div className="text-2xl font-black text-[#2B3A4E]">
                   {t.hero.stats.production.value}
                 </div>
-                <div className="text-xs font-semibold text-[#8C5E35] mt-0.5">
+                <div className="text-xs font-bold text-[#C88D25] mt-0.5">
                   {t.hero.stats.production.label}
                 </div>
               </div>
 
-              <div className="bg-white/90 p-4 rounded-2xl border border-[#E5D5C0] shadow-xs">
-                <div className="text-2xl font-black text-[#0F2547]">
+              <div className="bg-white/95 p-4 rounded-2xl border border-[#EAE2D5] shadow-xs">
+                <div className="text-2xl font-black text-[#2B3A4E]">
                   {t.hero.stats.clients.value}
                 </div>
-                <div className="text-xs font-semibold text-[#8C5E35] mt-0.5">
+                <div className="text-xs font-bold text-[#C88D25] mt-0.5">
                   {t.hero.stats.clients.label}
                 </div>
               </div>
 
-              <div className="bg-white/90 p-4 rounded-2xl border border-[#E5D5C0] shadow-xs">
-                <div className="text-2xl font-black text-[#0F2547]">
+              <div className="bg-white/95 p-4 rounded-2xl border border-[#EAE2D5] shadow-xs">
+                <div className="text-2xl font-black text-[#2B3A4E]">
                   {t.hero.stats.delivery.value}
                 </div>
-                <div className="text-xs font-semibold text-[#8C5E35] mt-0.5">
+                <div className="text-xs font-bold text-[#C88D25] mt-0.5">
                   {t.hero.stats.delivery.label}
                 </div>
               </div>
 
-              <div className="bg-white/90 p-4 rounded-2xl border border-[#E5D5C0] shadow-xs">
-                <div className="text-2xl font-black text-[#0F2547]">
+              <div className="bg-white/95 p-4 rounded-2xl border border-[#EAE2D5] shadow-xs">
+                <div className="text-2xl font-black text-[#2B3A4E]">
                   {t.hero.stats.quality.value}
                 </div>
-                <div className="text-xs font-semibold text-[#8C5E35] mt-0.5">
+                <div className="text-xs font-bold text-[#C88D25] mt-0.5">
                   {t.hero.stats.quality.label}
                 </div>
               </div>
@@ -93,7 +93,7 @@ export function Hero() {
           <div className="lg:col-span-5">
             <div className="grid grid-cols-2 gap-4">
               
-              <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#E2D2BE]/60">
+              <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#EAE2D5]">
                 <Image
                   src="/images/products/coffee-cup.jpg"
                   alt="Kofe Stəkanları"
@@ -108,7 +108,7 @@ export function Hero() {
                 </div>
               </div>
 
-              <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#E2D2BE]/60">
+              <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#EAE2D5]">
                 <Image
                   src="/images/products/pizza-box.jpg"
                   alt="Pizza & Burger Qutuları"
@@ -123,7 +123,7 @@ export function Hero() {
                 </div>
               </div>
 
-              <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#E2D2BE]/60">
+              <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#EAE2D5]">
                 <Image
                   src="/images/products/kraft-bag-twisted.jpg"
                   alt="Kraft Çantalar"
@@ -138,7 +138,7 @@ export function Hero() {
                 </div>
               </div>
 
-              <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#E2D2BE]/60">
+              <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#EAE2D5]">
                 <Image
                   src="/images/products/pet-cup.jpg"
                   alt="Kokteyl Stəkanları"

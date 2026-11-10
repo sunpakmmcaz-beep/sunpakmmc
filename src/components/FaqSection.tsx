@@ -37,14 +37,14 @@ export function FaqSection() {
   }[language];
 
   return (
-    <section className="py-20 bg-white border-b border-[#E5D7C4]">
+    <section className="py-20 bg-white border-b border-[#EAE2D5]">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-3 mb-12">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F7EFE4] text-[#8C5E35] border border-[#E2D2BE] text-xs font-extrabold tracking-wider uppercase">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-xs font-extrabold tracking-wider uppercase">
             <HelpCircle className="w-3.5 h-3.5" />
             {titles.badge}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F2547] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
             {titles.title}
           </h2>
           <p className="text-base text-slate-600 leading-relaxed">
@@ -63,8 +63,8 @@ export function FaqSection() {
                 key={index}
                 className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
                   isOpen
-                    ? "bg-[#FAF6F0] border-[#8C5E35] shadow-xs"
-                    : "bg-white border-[#E5D7C4] hover:border-[#8C5E35]"
+                    ? "bg-[#FAF8F5] border-[#E5A83B] shadow-xs"
+                    : "bg-white border-[#EAE2D5] hover:border-[#E5A83B]"
                 }`}
               >
                 <button
@@ -72,14 +72,14 @@ export function FaqSection() {
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   className="w-full flex items-center justify-between p-5 sm:p-6 text-left cursor-pointer gap-4"
                 >
-                  <span className="text-base sm:text-lg font-bold text-[#0F2547]">
+                  <span className="text-base sm:text-lg font-bold text-[#2B3A4E]">
                     {q}
                   </span>
                   <div
                     className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
                       isOpen
-                        ? "bg-[#0F2547] text-white rotate-180"
-                        : "bg-[#FAF4EC] text-[#8C5E35]"
+                        ? "bg-[#2B3A4E] text-[#E5A83B] rotate-180"
+                        : "bg-[#FAF8F5] text-[#2B3A4E] border border-[#EAE2D5]"
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />
@@ -87,7 +87,7 @@ export function FaqSection() {
                 </button>
 
                 {isOpen && (
-                  <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm sm:text-base text-slate-700 leading-relaxed border-t border-[#EFE5D8] pt-4">
+                  <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm sm:text-base text-slate-700 leading-relaxed border-t border-[#EAE2D5] pt-4">
                     {a}
                   </div>
                 )}

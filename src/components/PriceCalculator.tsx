@@ -214,15 +214,15 @@ export function PriceCalculator() {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-[#F2E8DA] to-[#FAF6F0] border-b border-[#E2D2BE]">
+    <section className="py-20 bg-gradient-to-b from-[#F3EBDD] to-[#FAF8F5] border-b border-[#EAE2D5]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0F2547] text-[#DFBE99] text-xs font-extrabold tracking-wider uppercase">
-            <Calculator className="w-3.5 h-3.5 text-[#C49A6C]" />
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
+            <Calculator className="w-3.5 h-3.5 text-[#E5A83B]" />
             {titles.badge}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F2547] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
             {titles.title}
           </h2>
           <p className="text-base text-slate-700 leading-relaxed">
@@ -231,12 +231,12 @@ export function PriceCalculator() {
         </div>
 
         {/* Main Calculator Card */}
-        <div className="bg-white rounded-3xl p-6 sm:p-10 border-2 border-[#D8C2A6] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border-2 border-[#EAE2D5] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Controls Column */}
           <div className="lg:col-span-7 space-y-6">
             {/* 1. Custom Styled Product Select Dropdown in Sunpak Theme */}
             <div className="relative" ref={dropdownRef}>
-              <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0F2547] mb-2">
+              <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2B3A4E] mb-2">
                 1. {titles.productLabel}
               </label>
 
@@ -244,18 +244,18 @@ export function PriceCalculator() {
               <button
                 type="button"
                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                className={`w-full px-4 py-3.5 rounded-xl bg-[#FAF6F0] border-2 text-left flex items-center justify-between transition-all cursor-pointer shadow-xs ${
+                className={`w-full px-4 py-3.5 rounded-xl bg-[#FAF8F5] border-2 text-left flex items-center justify-between transition-all cursor-pointer shadow-xs ${
                   isDropdownOpen
-                    ? "border-[#8C5E35] ring-2 ring-[#8C5E35]/20 bg-white"
-                    : "border-[#E2D2BE] hover:border-[#8C5E35]"
+                    ? "border-[#E5A83B] ring-2 ring-[#E5A83B]/20 bg-white"
+                    : "border-[#EAE2D5] hover:border-[#E5A83B]"
                 }`}
               >
-                <span className="text-sm font-extrabold text-[#0F2547]">
+                <span className="text-sm font-extrabold text-[#2B3A4E]">
                   {currentRate.name[language] || currentRate.name.az}
                 </span>
                 <div
-                  className={`w-7 h-7 rounded-lg bg-[#FAF4EC] border border-[#E5D5C0] flex items-center justify-center text-[#8C5E35] transition-transform duration-200 ${
-                    isDropdownOpen ? "rotate-180 bg-[#0F2547] text-[#DFBE99] border-[#0F2547]" : ""
+                  className={`w-7 h-7 rounded-lg bg-[#FAF8F5] border border-[#EAE2D5] flex items-center justify-center text-[#2B3A4E] transition-transform duration-200 ${
+                    isDropdownOpen ? "rotate-180 bg-[#2B3A4E] text-[#E5A83B] border-[#2B3A4E]" : ""
                   }`}
                 >
                   <ChevronDown className="w-4 h-4" />
@@ -264,7 +264,7 @@ export function PriceCalculator() {
 
               {/* Custom Animated Popup Menu in Sunpak Theme */}
               {isDropdownOpen && (
-                <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-[#FAF6F0] border-2 border-[#C49A6C] rounded-2xl shadow-2xl p-2 space-y-1 overflow-hidden backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-150">
+                <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-white border-2 border-[#E5A83B] rounded-2xl shadow-2xl p-2 space-y-1 overflow-hidden backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-150">
                   {RATES.map((rate) => {
                     const isSelected = rate.id === selectedProduct;
                     return (
@@ -274,13 +274,13 @@ export function PriceCalculator() {
                         onClick={() => handleSelectProduct(rate.id)}
                         className={`w-full text-left px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-[#0F2547] text-white shadow-sm"
-                            : "text-[#5B3E24] hover:bg-[#F2E7D8] hover:text-[#0F2547]"
+                            ? "bg-[#2B3A4E] text-[#E5A83B] shadow-sm"
+                            : "text-[#2B3A4E] hover:bg-[#FAF3E3] hover:text-[#C88D25]"
                         }`}
                       >
                         <span>{rate.name[language] || rate.name.az}</span>
                         {isSelected && (
-                          <div className="w-5 h-5 rounded-full bg-[#DFBE99] text-[#0F2547] flex items-center justify-center shrink-0">
+                          <div className="w-5 h-5 rounded-full bg-[#E5A83B] text-[#1E2B3A] flex items-center justify-center shrink-0">
                             <Check className="w-3.5 h-3.5 stroke-[3]" />
                           </div>
                         )}
@@ -294,10 +294,10 @@ export function PriceCalculator() {
             {/* 2. Quantity Slider & Input */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <label className="text-xs font-extrabold uppercase tracking-wider text-[#0F2547]">
+                <label className="text-xs font-extrabold uppercase tracking-wider text-[#2B3A4E]">
                   2. {titles.quantityLabel}
                 </label>
-                <span className="text-sm font-extrabold text-[#8C5E35] bg-[#FAF4EC] px-3 py-1 rounded-lg border border-[#E5D5C0]">
+                <span className="text-sm font-extrabold text-[#C88D25] bg-[#FAF3E3] px-3 py-1 rounded-lg border border-[#E5A83B]/40">
                   {quantity.toLocaleString()} {titles.pcs}
                 </span>
               </div>
@@ -308,7 +308,7 @@ export function PriceCalculator() {
                 step={500}
                 value={quantity}
                 onChange={(e) => setQuantity(Number(e.target.value))}
-                className="w-full h-2.5 bg-[#FAF6F0] rounded-lg appearance-none cursor-pointer accent-[#8C5E35] border border-[#E2D2BE]"
+                className="w-full h-2.5 bg-[#FAF8F5] rounded-lg appearance-none cursor-pointer accent-[#E5A83B] border border-[#EAE2D5]"
               />
               <div className="flex justify-between text-[11px] text-slate-500 font-semibold mt-1.5">
                 <span>Min: {currentRate.minQty}</span>
@@ -320,7 +320,7 @@ export function PriceCalculator() {
 
             {/* 3. Branding / Color Count */}
             <div>
-              <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0F2547] mb-2">
+              <label className="block text-xs font-extrabold uppercase tracking-wider text-[#2B3A4E] mb-2">
                 3. {titles.printTypeLabel}
               </label>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -336,8 +336,8 @@ export function PriceCalculator() {
                     onClick={() => setColorsCount(opt.value)}
                     className={`p-2.5 rounded-xl text-xs font-extrabold transition-all border cursor-pointer ${
                       colorsCount === opt.value
-                        ? "bg-[#0F2547] text-white border-[#0F2547] shadow-sm"
-                        : "bg-[#FAF6F0] text-[#6E4B2A] border-[#E2D2BE] hover:border-[#8C5E35]"
+                        ? "bg-[#2B3A4E] text-[#E5A83B] border-[#2B3A4E] shadow-sm"
+                        : "bg-[#FAF8F5] text-[#2B3A4E] border-[#EAE2D5] hover:border-[#E5A83B] hover:bg-[#FAF3E3]"
                     }`}
                   >
                     {opt.label}
@@ -348,10 +348,10 @@ export function PriceCalculator() {
           </div>
 
           {/* Result Summary Box */}
-          <div className="lg:col-span-5 bg-gradient-to-br from-[#0F2547] to-[#16355E] text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-lg border border-[#C49A6C]">
+          <div className="lg:col-span-5 bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-lg border-2 border-[#E5A83B]">
             <div className="space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-white/15">
-                <span className="text-xs font-bold text-[#DFBE99] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#E5A83B] uppercase tracking-wider">
                   Kalkulyasiya
                 </span>
                 {quantity >= 5000 && (
@@ -367,7 +367,7 @@ export function PriceCalculator() {
                 <div className="text-xs text-slate-300">
                   {titles.unitPriceLabel}
                 </div>
-                <div className="text-2xl font-black text-[#DFBE99] tracking-tight">
+                <div className="text-2xl font-black text-[#E5A83B] tracking-tight">
                   ~ {unitPriceFormatted} {titles.azn}
                   <span className="text-xs font-normal text-slate-300 ml-1">
                     / {titles.pcs}
@@ -387,7 +387,7 @@ export function PriceCalculator() {
 
               {/* Disclaimer note */}
               <div className="flex items-start gap-2 text-[11px] text-slate-300/90 leading-relaxed bg-white/5 p-3 rounded-xl border border-white/10">
-                <Info className="w-4 h-4 shrink-0 text-[#DFBE99] mt-0.5" />
+                <Info className="w-4 h-4 shrink-0 text-[#E5A83B] mt-0.5" />
                 <span>{titles.note}</span>
               </div>
             </div>

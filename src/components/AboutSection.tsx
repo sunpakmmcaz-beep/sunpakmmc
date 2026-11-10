@@ -9,12 +9,12 @@ export function AboutSection() {
   const { t } = useLanguage();
 
   return (
-    <section id="about" className="py-20 bg-white border-b border-[#E5D7C4]">
+    <section id="about" className="py-20 bg-white border-b border-[#EAE2D5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Visual Column */}
           <div className="lg:col-span-5">
-            <div className="bg-gradient-to-br from-[#0F2547] to-[#1D3B6C] rounded-3xl p-8 text-white shadow-xl relative overflow-hidden border-2 border-[#C49A6C]">
+            <div className="bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] rounded-3xl p-8 text-white shadow-xl relative overflow-hidden border-2 border-[#E5A83B]">
               <div className="space-y-6 relative z-10">
                 <div className="flex items-center justify-between">
                   <Image
@@ -24,8 +24,8 @@ export function AboutSection() {
                     height={46}
                     className="h-10 w-auto object-contain"
                   />
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#DFBE99] text-xs font-bold">
-                    <Factory className="w-3.5 h-3.5" />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#E5A83B] text-xs font-bold">
+                    <Factory className="w-3.5 h-3.5 text-[#E5A83B]" />
                     <span>BAKU • 2026</span>
                   </div>
                 </div>
@@ -36,7 +36,7 @@ export function AboutSection() {
 
                 <div className="grid grid-cols-2 gap-4 pt-2">
                   <div className="bg-white/10 backdrop-blur-xs rounded-2xl p-4 border border-white/15">
-                    <Award className="w-6 h-6 text-[#DFBE99] mb-2" />
+                    <Award className="w-6 h-6 text-[#E5A83B] mb-2" />
                     <div className="text-lg font-extrabold text-white">Food-Safe</div>
                     <div className="text-xs text-slate-300">PE & Eco-Kraft</div>
                   </div>
@@ -47,18 +47,18 @@ export function AboutSection() {
                   </div>
                 </div>
 
-                <div className="bg-[#FAF6F0] text-[#0F2547] rounded-2xl p-4 flex items-center justify-between">
+                <div className="bg-white text-[#2B3A4E] rounded-2xl p-4 flex items-center justify-between border border-[#EAE2D5] shadow-xs">
                   <div>
-                    <div className="text-xs font-bold text-[#8C5E35] uppercase">
+                    <div className="text-xs font-bold text-[#C88D25] uppercase tracking-wide">
                       Bakı İstehsalat Mərkəzi
                     </div>
-                    <div className="text-sm font-extrabold">
+                    <div className="text-sm font-extrabold text-[#2B3A4E]">
                       +994 50 795 17 87 • +994 55 482 32 64
                     </div>
                   </div>
                   <a
                     href="#contacts"
-                    className="w-9 h-9 rounded-xl bg-[#0F2547] text-[#DFBE99] flex items-center justify-center hover:bg-[#8C5E35] hover:text-white transition-colors"
+                    className="w-9 h-9 rounded-xl bg-[#2B3A4E] text-[#E5A83B] flex items-center justify-center hover:bg-[#E5A83B] hover:text-[#1E2B3A] transition-colors"
                   >
                     <ArrowUpRight className="w-4 h-4" />
                   </a>
@@ -69,11 +69,11 @@ export function AboutSection() {
 
           {/* Right Content Column */}
           <div className="lg:col-span-7 space-y-6">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#F7EFE4] text-[#8C5E35] border border-[#E2D2BE] text-xs font-extrabold tracking-wider uppercase">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-xs font-extrabold tracking-wider uppercase">
               {t.about.sectionBadge}
             </span>
 
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F2547] tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight leading-tight">
               {t.about.title}
             </h2>
 
@@ -89,10 +89,10 @@ export function AboutSection() {
               {t.about.features.map((feat, idx) => (
                 <li
                   key={idx}
-                  className="flex items-start gap-2.5 bg-[#FAF6F0] p-3.5 rounded-xl border border-[#E5D5C0]"
+                  className="flex items-start gap-2.5 bg-[#FAF8F5] p-3.5 rounded-xl border border-[#EAE2D5]"
                 >
-                  <CheckCircle2 className="w-5 h-5 text-[#8C5E35] shrink-0 mt-0.5" />
-                  <span className="text-xs sm:text-sm font-semibold text-[#0F2547]">
+                  <CheckCircle2 className="w-5 h-5 text-[#E5A83B] shrink-0 mt-0.5" />
+                  <span className="text-xs sm:text-sm font-semibold text-[#2B3A4E]">
                     {feat}
                   </span>
                 </li>

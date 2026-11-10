@@ -56,15 +56,15 @@ export function ContactsSection() {
   return (
     <section
       id="contacts"
-      className="py-20 bg-gradient-to-b from-[#FAF6F0] to-[#F3E9DC]"
+      className="py-20 bg-gradient-to-b from-[#FAF8F5] to-[#F3EBDD]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
         <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-          <span className="inline-block px-3.5 py-1 rounded-full bg-[#0F2547] text-[#DFBE99] text-xs font-extrabold tracking-wider uppercase">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
             {t.contacts.sectionBadge}
           </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F2547] tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
             {t.contacts.title}
           </h2>
           <p className="text-base text-slate-700 leading-relaxed">
@@ -74,24 +74,24 @@ export function ContactsSection() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           {/* Left Column: Direct Contact Cards */}
-          <div className="lg:col-span-5 flex flex-col justify-between bg-[#0F2547] text-white rounded-3xl p-7 sm:p-9 shadow-xl border-2 border-[#C49A6C] space-y-8">
+          <div className="lg:col-span-5 flex flex-col justify-between bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] text-white rounded-3xl p-7 sm:p-9 shadow-xl border-2 border-[#E5A83B] space-y-8">
             <div className="space-y-6">
               <div>
                 <h3 className="text-2xl font-extrabold text-white">
                   {t.header.companyName}
                 </h3>
-                <p className="text-sm text-[#DFBE99] font-semibold mt-0.5">
+                <p className="text-sm text-[#E5A83B] font-semibold mt-0.5">
                   {t.header.companyTagline}
                 </p>
               </div>
 
               {/* Location */}
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#DFBE99]">
+                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
                   <MapPin className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#C49A6C]">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#E5A83B]">
                     {t.contacts.locationLabel}
                   </div>
                   <div className="text-base font-extrabold text-white mt-0.5">
@@ -105,23 +105,23 @@ export function ContactsSection() {
 
               {/* Phone Numbers */}
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#DFBE99]">
+                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
                   <Phone className="w-5 h-5" />
                 </div>
                 <div className="space-y-1">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#C49A6C]">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#E5A83B]">
                     {t.contacts.phoneLabel}
                   </div>
                   <div>
                     <a
                       href="tel:+994507951787"
-                      className="block text-lg font-extrabold text-white hover:text-[#DFBE99] transition-colors"
+                      className="block text-lg font-extrabold text-white hover:text-[#E5A83B] transition-colors"
                     >
                       +994 50 795 17 87
                     </a>
                     <a
                       href="tel:+994554823264"
-                      className="block text-lg font-extrabold text-white hover:text-[#DFBE99] transition-colors"
+                      className="block text-lg font-extrabold text-white hover:text-[#E5A83B] transition-colors"
                     >
                       +994 55 482 32 64
                     </a>
@@ -131,11 +131,11 @@ export function ContactsSection() {
 
               {/* Working Hours */}
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#DFBE99]">
+                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#C49A6C]">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#E5A83B]">
                     {t.contacts.workingHoursLabel}
                   </div>
                   <div className="text-sm font-bold text-white mt-0.5">
@@ -159,7 +159,7 @@ export function ContactsSection() {
 
               <a
                 href="tel:+994554823264"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#DFBE99] font-bold text-sm py-3 px-5 rounded-xl border border-white/15 transition-all"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#E5A83B] font-bold text-sm py-3 px-5 rounded-xl border border-white/15 transition-all"
               >
                 <Phone className="w-4 h-4" />
                 <span>{t.contacts.callNowBtn}: +994 55 482 32 64</span>
@@ -168,9 +168,9 @@ export function ContactsSection() {
           </div>
 
           {/* Right Column: Quick WhatsApp Inquiry Form */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 border-2 border-[#DECBB2] shadow-md">
+          <div className="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-9 border-2 border-[#EAE2D5] shadow-md">
             <div className="mb-6">
-              <h3 className="text-2xl font-extrabold text-[#0F2547]">
+              <h3 className="text-2xl font-extrabold text-[#2B3A4E]">
                 {t.contacts.form.title}
               </h3>
               <p className="text-sm text-slate-600 mt-1">
@@ -181,7 +181,7 @@ export function ContactsSection() {
             <form onSubmit={handleFormSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#0F2547] mb-1.5">
+                  <label className="block text-xs font-bold text-[#2B3A4E] mb-1.5">
                     {t.contacts.form.nameLabel}
                   </label>
                   <input
@@ -190,12 +190,12 @@ export function ContactsSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder={t.contacts.form.namePlaceholder}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35] focus:bg-white transition-all font-medium"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-sm text-[#2B3A4E] focus:outline-none focus:ring-2 focus:ring-[#E5A83B] focus:bg-white transition-all font-medium"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#0F2547] mb-1.5">
+                  <label className="block text-xs font-bold text-[#2B3A4E] mb-1.5">
                     {t.contacts.form.phoneLabel}
                   </label>
                   <input
@@ -204,7 +204,7 @@ export function ContactsSection() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder={t.contacts.form.phonePlaceholder}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35] focus:bg-white transition-all font-medium"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-sm text-[#2B3A4E] focus:outline-none focus:ring-2 focus:ring-[#E5A83B] focus:bg-white transition-all font-medium"
                   />
                 </div>
               </div>
@@ -212,31 +212,31 @@ export function ContactsSection() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {/* Custom Branded Category Dropdown */}
                 <div className="relative" ref={dropdownRef}>
-                  <label className="block text-xs font-bold text-[#0F2547] mb-1.5">
+                  <label className="block text-xs font-bold text-[#2B3A4E] mb-1.5">
                     {t.contacts.form.productTypeLabel}
                   </label>
 
                   <button
                     type="button"
                     onClick={() => setIsCategoryDropdownOpen(!isCategoryDropdownOpen)}
-                    className={`w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border text-left flex items-center justify-between text-sm font-semibold transition-all cursor-pointer ${
+                    className={`w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border text-left flex items-center justify-between text-sm font-semibold transition-all cursor-pointer ${
                       isCategoryDropdownOpen
-                        ? "border-[#8C5E35] ring-2 ring-[#8C5E35]/20 bg-white"
-                        : "border-[#D8C2A6] hover:border-[#8C5E35]"
+                        ? "border-[#E5A83B] ring-2 ring-[#E5A83B]/20 bg-white"
+                        : "border-[#EAE2D5] hover:border-[#E5A83B]"
                     }`}
                   >
-                    <span className="text-[#0F2547] truncate">
+                    <span className="text-[#2B3A4E] truncate">
                       {t.catalog.categories[category]}
                     </span>
                     <ChevronDown
-                      className={`w-4 h-4 text-[#8C5E35] shrink-0 transition-transform duration-200 ${
+                      className={`w-4 h-4 text-[#E5A83B] shrink-0 transition-transform duration-200 ${
                         isCategoryDropdownOpen ? "rotate-180" : ""
                       }`}
                     />
                   </button>
 
                   {isCategoryDropdownOpen && (
-                    <div className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-[#FAF6F0] border-2 border-[#C49A6C] rounded-2xl shadow-xl p-1.5 space-y-1 backdrop-blur-md animate-in fade-in slide-in-from-top-1">
+                    <div className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border-2 border-[#E5A83B] rounded-2xl shadow-xl p-1.5 space-y-1 backdrop-blur-md animate-in fade-in slide-in-from-top-1">
                       {categoryOptions.map((catId) => {
                         const isSelected = catId === category;
                         return (
@@ -249,13 +249,13 @@ export function ContactsSection() {
                             }}
                             className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between transition-all cursor-pointer ${
                               isSelected
-                                ? "bg-[#0F2547] text-white shadow-xs"
-                                : "text-[#5B3E24] hover:bg-[#F2E7D8] hover:text-[#0F2547]"
+                                ? "bg-[#2B3A4E] text-[#E5A83B] shadow-xs"
+                                : "text-[#2B3A4E] hover:bg-[#FAF3E3] hover:text-[#C88D25]"
                             }`}
                           >
                             <span>{t.catalog.categories[catId]}</span>
                             {isSelected && (
-                              <Check className="w-4 h-4 text-[#DFBE99] stroke-[2.5]" />
+                              <Check className="w-4 h-4 text-[#E5A83B] stroke-[2.5]" />
                             )}
                           </button>
                         );
@@ -265,7 +265,7 @@ export function ContactsSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#0F2547] mb-1.5">
+                  <label className="block text-xs font-bold text-[#2B3A4E] mb-1.5">
                     {t.contacts.form.quantityLabel}
                   </label>
                   <input
@@ -273,13 +273,13 @@ export function ContactsSection() {
                     value={quantity}
                     onChange={(e) => setQuantity(e.target.value)}
                     placeholder={t.contacts.form.quantityPlaceholder}
-                    className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35] focus:bg-white transition-all font-medium"
+                    className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-sm text-[#2B3A4E] focus:outline-none focus:ring-2 focus:ring-[#E5A83B] focus:bg-white transition-all font-medium"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#0F2547] mb-1.5">
+                <label className="block text-xs font-bold text-[#2B3A4E] mb-1.5">
                   {t.contacts.form.notesLabel}
                 </label>
                 <textarea
@@ -287,15 +287,15 @@ export function ContactsSection() {
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder={t.contacts.form.notesPlaceholder}
-                  className="w-full px-4 py-3 rounded-xl bg-[#FAF6F0] border border-[#D8C2A6] text-sm text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35] focus:bg-white transition-all font-medium"
+                  className="w-full px-4 py-3 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-sm text-[#2B3A4E] focus:outline-none focus:ring-2 focus:ring-[#E5A83B] focus:bg-white transition-all font-medium"
                 />
               </div>
 
               <button
                 type="submit"
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#0F2547] hover:bg-[#8C5E35] text-white font-bold text-sm sm:text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99]"
+                className="w-full inline-flex items-center justify-center gap-2 bg-[#2B3A4E] hover:bg-[#E5A83B] hover:text-[#1E2B3A] text-white font-bold text-sm sm:text-base py-4 px-6 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99] group"
               >
-                <Send className="w-4 h-4 text-[#DFBE99]" />
+                <Send className="w-4 h-4 text-[#E5A83B] group-hover:text-[#1E2B3A]" />
                 <span>{t.contacts.form.submitWhatsappBtn}</span>
               </button>
             </form>

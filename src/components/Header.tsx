@@ -29,26 +29,26 @@ export function Header() {
   )}`;
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#E5D7C4] shadow-xs">
-      {/* Top thin info bar */}
-      <div className="bg-[#0F2547] text-white text-xs py-1.5 px-4 hidden md:block">
+    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#EAE2D5] shadow-xs">
+      {/* Top thin info bar in Sunpak Brand Navy */}
+      <div className="bg-[#2B3A4E] text-white text-xs py-1.5 px-4 hidden md:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4 text-[#DFBE99]">
-            <span className="font-medium tracking-wide">{t.hero.badge}</span>
+          <div className="flex items-center gap-4 text-[#E5A83B]">
+            <span className="font-semibold tracking-wide">{t.hero.badge}</span>
           </div>
           <div className="flex items-center gap-6">
             <a
               href="tel:+994507951787"
-              className="flex items-center gap-1.5 hover:text-[#DFBE99] transition-colors font-medium"
+              className="flex items-center gap-1.5 hover:text-[#E5A83B] transition-colors font-medium"
             >
-              <Phone className="w-3.5 h-3.5 text-[#C49A6C]" />
+              <Phone className="w-3.5 h-3.5 text-[#E5A83B]" />
               <span>+994 50 795 17 87</span>
             </a>
             <a
               href="tel:+994554823264"
-              className="flex items-center gap-1.5 hover:text-[#DFBE99] transition-colors font-medium"
+              className="flex items-center gap-1.5 hover:text-[#E5A83B] transition-colors font-medium"
             >
-              <Phone className="w-3.5 h-3.5 text-[#C49A6C]" />
+              <Phone className="w-3.5 h-3.5 text-[#E5A83B]" />
               <span>+994 55 482 32 64</span>
             </a>
           </div>
@@ -72,11 +72,11 @@ export function Header() {
               priority
             />
           </div>
-          <div className="hidden sm:flex flex-col border-l border-[#DFBE99] pl-3 py-0.5">
-            <span className="text-xs font-black tracking-wider text-[#0F2547] uppercase leading-tight">
+          <div className="hidden sm:flex flex-col border-l border-[#E5A83B] pl-3 py-0.5">
+            <span className="text-xs font-black tracking-wider text-[#2B3A4E] uppercase leading-tight">
               {t.header.companyName}
             </span>
-            <span className="text-[11px] font-bold text-[#8C5E35] tracking-tight leading-tight mt-0.5">
+            <span className="text-[11px] font-bold text-[#C88D25] tracking-tight leading-tight mt-0.5">
               {t.header.companyTagline}
             </span>
           </div>
@@ -88,7 +88,7 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-semibold text-slate-700 hover:text-[#8C5E35] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#8C5E35] hover:after:w-full after:transition-all"
+              className="text-sm font-bold text-[#2B3A4E] hover:text-[#C88D25] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#E5A83B] hover:after:w-full after:transition-all"
             >
               {item.label}
             </a>
@@ -101,7 +101,7 @@ export function Header() {
           <div
             role="group"
             aria-label="Language Switcher"
-            className="inline-flex items-center bg-[#F7F2EB] p-1 rounded-lg border border-[#E2D2BE]"
+            className="inline-flex items-center bg-[#FAF3E3] p-1 rounded-lg border border-[#EAE2D5]"
           >
             {LANGUAGES.map((lang) => {
               const active = language === lang.code;
@@ -112,8 +112,8 @@ export function Header() {
                   onClick={() => setLanguage(lang.code)}
                   className={`px-2.5 py-1 text-xs font-bold rounded-md transition-all cursor-pointer ${
                     active
-                      ? "bg-[#0F2547] text-white shadow-xs"
-                      : "text-[#6E4B2A] hover:text-[#0F2547] hover:bg-white/60"
+                      ? "bg-[#2B3A4E] text-[#E5A83B] shadow-xs"
+                      : "text-[#2B3A4E] hover:text-[#C88D25] hover:bg-white/60"
                   }`}
                 >
                   {lang.label}
@@ -138,7 +138,7 @@ export function Header() {
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Menu"
-            className="lg:hidden p-2 rounded-lg text-[#0F2547] hover:bg-[#F7F2EB] border border-[#E2D2BE]"
+            className="lg:hidden p-2 rounded-lg text-[#2B3A4E] hover:bg-[#FAF3E3] border border-[#EAE2D5]"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -147,21 +147,21 @@ export function Header() {
 
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-[#E5D7C4] px-4 pt-3 pb-6 space-y-3 shadow-lg">
+        <div className="lg:hidden bg-white border-t border-[#EAE2D5] px-4 pt-3 pb-6 space-y-3 shadow-lg">
           <nav className="flex flex-col space-y-1">
             {navItems.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-base font-semibold text-[#0F2547] hover:bg-[#F7F2EB] hover:text-[#8C5E35] transition-colors"
+                className="px-3 py-2.5 rounded-lg text-base font-bold text-[#2B3A4E] hover:bg-[#FAF3E3] hover:text-[#C88D25] transition-colors"
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="pt-3 border-t border-[#EFE6D8] flex flex-col gap-2.5">
+          <div className="pt-3 border-t border-[#EAE2D5] flex flex-col gap-2.5">
             <a
               href={whatsappUrl}
               target="_blank"
@@ -172,10 +172,10 @@ export function Header() {
               <span>{t.header.whatsappCta} (+994 50 795 17 87)</span>
             </a>
             <div className="flex items-center justify-between text-xs text-slate-600 px-1 pt-1">
-              <a href="tel:+994507951787" className="font-semibold text-[#0F2547]">
+              <a href="tel:+994507951787" className="font-bold text-[#2B3A4E] hover:text-[#C88D25]">
                 📞 +994 50 795 17 87
               </a>
-              <a href="tel:+994554823264" className="font-semibold text-[#0F2547]">
+              <a href="tel:+994554823264" className="font-bold text-[#2B3A4E] hover:text-[#C88D25]">
                 📞 +994 55 482 32 64
               </a>
             </div>
