@@ -91,13 +91,13 @@ export function ProductDetailView({
           </div>
         </ScrollReveal>
 
-        {/* Main Product Presentation (2 Columns) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        {/* Main Product Presentation (2 Columns on Desktop, Streamlined Flow on Mobile) */}
+        <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           
-          {/* Left Column: Product Photography & Guarantees */}
-          <div className="lg:col-span-6 space-y-6">
+          {/* Left Column (Desktop) / Photo Container (Mobile) */}
+          <div className="w-full lg:col-span-6 space-y-6">
             <ScrollReveal direction="up" distance={25}>
-              <div className="relative aspect-4/3 w-full rounded-3xl overflow-hidden bg-white border-2 border-[#EAE2D5] shadow-lg group">
+              <div className="relative aspect-square sm:aspect-4/3 w-full rounded-3xl overflow-hidden bg-white border-2 border-[#EAE2D5] shadow-lg group">
                 {/* Badges Overlay */}
                 <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2 pointer-events-none">
                   {badge ? (
@@ -116,7 +116,7 @@ export function ProductDetailView({
                   )}
                 </div>
 
-                {/* Main Product Image on Pure White Background */}
+                {/* Main Product Image on Pure White Background (Fully Contained) */}
                 {!imageError ? (
                   <div className="relative w-full h-full group-hover:scale-105 transition-transform duration-500">
                     <Image
@@ -125,7 +125,7 @@ export function ProductDetailView({
                       fill
                       priority
                       sizes="(max-width: 1024px) 100vw, 600px"
-                      className="object-contain p-4 sm:p-6"
+                      className="object-contain p-6 sm:p-7"
                       onError={() => setImageError(true)}
                     />
                   </div>
@@ -143,69 +143,71 @@ export function ProductDetailView({
               </div>
             </ScrollReveal>
 
-            {/* Factory Trust & Guarantee Highlights */}
-            <ScrollReveal delay={120} direction="up" distance={20}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
-                <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
-                  <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#FAF3E3] border border-[#E5A83B]/30 text-[#C88D25] flex items-center justify-center shrink-0">
-                    <ShieldCheck className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
-                  </div>
-                  <div>
-                    <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
-                      {t.productDetail.highlights.foodGradeTitle}
+            {/* Desktop Only: Factory Trust & Guarantee Highlights (4 Full Cards) */}
+            <div className="hidden lg:block pt-3">
+              <ScrollReveal delay={120} direction="up" distance={20}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
+                    <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#FAF3E3] border border-[#E5A83B]/30 text-[#C88D25] flex items-center justify-center shrink-0">
+                      <ShieldCheck className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
                     </div>
-                    <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
-                      {t.productDetail.highlights.foodGradeDesc}
+                    <div>
+                      <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
+                        {t.productDetail.highlights.foodGradeTitle}
+                      </div>
+                      <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
+                        {t.productDetail.highlights.foodGradeDesc}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
-                  <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
-                    <Recycle className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
-                  </div>
-                  <div>
-                    <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
-                      {t.productDetail.highlights.ecoTitle}
+                  <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
+                    <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center shrink-0">
+                      <Recycle className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
                     </div>
-                    <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
-                      {t.productDetail.highlights.ecoDesc}
+                    <div>
+                      <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
+                        {t.productDetail.highlights.ecoTitle}
+                      </div>
+                      <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
+                        {t.productDetail.highlights.ecoDesc}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
-                  <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#2B3A4E] text-[#E5A83B] flex items-center justify-center shrink-0 shadow-sm">
-                    <Factory className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
-                  </div>
-                  <div>
-                    <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
-                      {t.productDetail.highlights.factoryTitle}
+                  <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
+                    <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#2B3A4E] text-[#E5A83B] flex items-center justify-center shrink-0 shadow-sm">
+                      <Factory className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
                     </div>
-                    <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
-                      {t.productDetail.highlights.factoryDesc}
+                    <div>
+                      <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
+                        {t.productDetail.highlights.factoryTitle}
+                      </div>
+                      <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
+                        {t.productDetail.highlights.factoryDesc}
+                      </div>
                     </div>
                   </div>
-                </div>
 
-                <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
-                  <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#FAF3E3] border border-[#E5A83B]/30 text-[#C88D25] flex items-center justify-center shrink-0">
-                    <Truck className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
-                  </div>
-                  <div>
-                    <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
-                      {t.productDetail.highlights.deliveryTitle}
+                  <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
+                    <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#FAF3E3] border border-[#E5A83B]/30 text-[#C88D25] flex items-center justify-center shrink-0">
+                      <Truck className="w-6.5 h-6.5 sm:w-7 sm:h-7" />
                     </div>
-                    <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
-                      {t.productDetail.highlights.deliveryDesc}
+                    <div>
+                      <div className="text-sm sm:text-base font-extrabold text-[#2B3A4E]">
+                        {t.productDetail.highlights.deliveryTitle}
+                      </div>
+                      <div className="text-xs sm:text-[13px] text-slate-500 font-medium leading-snug mt-0.5">
+                        {t.productDetail.highlights.deliveryDesc}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            </ScrollReveal>
+              </ScrollReveal>
+            </div>
           </div>
 
-          {/* Right Column: Title, Specs, Size Selector & Order CTAs */}
+          {/* Right Column (Desktop) / Lifted to Top on Mobile (Immediately Following Photo) */}
           <div className="lg:col-span-6 space-y-7">
             <ScrollReveal delay={80} direction="up" distance={25}>
               <div className="space-y-4">
@@ -334,25 +336,69 @@ export function ProductDetailView({
                   </span>
                 </a>
 
-                <div className="grid grid-cols-2 gap-3">
+                {/* Phone Numbers Stacked as Buttons on Mobile, 2 Columns on Desktop */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
                   <a
                     href="tel:+994507951787"
-                    className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FAF8F5] text-[#2B3A4E] border border-[#EAE2D5] font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-xs transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-2xs transition-all active:scale-[0.99]"
                   >
-                    <Phone className="w-4 h-4 text-[#E5A83B]" />
+                    <Phone className="w-4 h-4 text-[#C88D25] shrink-0" />
                     <span>+994 50 795 17 87</span>
                   </a>
 
                   <a
                     href="tel:+994554823264"
-                    className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FAF8F5] text-[#2B3A4E] border border-[#EAE2D5] font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-xs transition-colors"
+                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-2xs transition-all active:scale-[0.99]"
                   >
-                    <Phone className="w-4 h-4 text-[#E5A83B]" />
+                    <Phone className="w-4 h-4 text-[#C88D25] shrink-0" />
                     <span>+994 55 482 32 64</span>
                   </a>
                 </div>
               </div>
             </ScrollReveal>
+
+            {/* Mobile Only: 4 Trust Highlights in 1 Single Row (Icons Only) */}
+            <div className="block lg:hidden pt-1">
+              <ScrollReveal delay={100} direction="up" distance={15}>
+                <div className="grid grid-cols-4 gap-2.5">
+                  <div
+                    className="bg-white py-3 rounded-2xl border-2 border-[#EAE2D5] shadow-xs flex items-center justify-center hover:border-[#E5A83B] transition-all"
+                    title={`${t.productDetail.highlights.foodGradeTitle}: ${t.productDetail.highlights.foodGradeDesc}`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#FAF3E3] border border-[#E5A83B]/30 text-[#C88D25] flex items-center justify-center">
+                      <ShieldCheck className="w-5 h-5" />
+                    </div>
+                  </div>
+
+                  <div
+                    className="bg-white py-3 rounded-2xl border-2 border-[#EAE2D5] shadow-xs flex items-center justify-center hover:border-[#E5A83B] transition-all"
+                    title={`${t.productDetail.highlights.ecoTitle}: ${t.productDetail.highlights.ecoDesc}`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center">
+                      <Recycle className="w-5 h-5" />
+                    </div>
+                  </div>
+
+                  <div
+                    className="bg-white py-3 rounded-2xl border-2 border-[#EAE2D5] shadow-xs flex items-center justify-center hover:border-[#E5A83B] transition-all"
+                    title={`${t.productDetail.highlights.factoryTitle}: ${t.productDetail.highlights.factoryDesc}`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#2B3A4E] text-[#E5A83B] flex items-center justify-center shadow-xs">
+                      <Factory className="w-5 h-5" />
+                    </div>
+                  </div>
+
+                  <div
+                    className="bg-white py-3 rounded-2xl border-2 border-[#EAE2D5] shadow-xs flex items-center justify-center hover:border-[#E5A83B] transition-all"
+                    title={`${t.productDetail.highlights.deliveryTitle}: ${t.productDetail.highlights.deliveryDesc}`}
+                  >
+                    <div className="w-10 h-10 rounded-xl bg-[#FAF3E3] border border-[#E5A83B]/30 text-[#C88D25] flex items-center justify-center">
+                      <Truck className="w-5 h-5" />
+                    </div>
+                  </div>
+                </div>
+              </ScrollReveal>
+            </div>
 
             {/* Custom Logo Consultation Callout */}
             {product.customLogo && (
