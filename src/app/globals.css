@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -7,8 +12,26 @@ html {
 body {
   background-color: #FAF8F5;
   color: #2B3A4E;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.01em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Headings, titles, badges, and brand display typography (Montserrat) */
+h1, h2, h3, h4, h5, h6, .font-heading, .font-display {
+  font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+/* Punchy, geometric brand styling for interactive action buttons and badges */
+button, .btn, nav a {
+  font-family: var(--font-montserrat), var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 /* Hide scrollbars on horizontal filter tabs while keeping scroll functionality */

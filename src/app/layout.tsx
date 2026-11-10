@@ -1,6 +1,21 @@
 import type { Metadata } from "next";
+import { Montserrat, Manrope } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
+
+const montserrat = Montserrat({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  variable: "--font-montserrat",
+  display: "swap",
+  weight: ["500", "600", "700", "800", "900"],
+});
+
+const manrope = Manrope({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  variable: "--font-manrope",
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
+});
 
 export const metadata: Metadata = {
   title:
@@ -15,8 +30,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="az">
-      <body className="antialiased min-h-screen flex flex-col">
+    <html lang="az" className={`${montserrat.variable} ${manrope.variable}`}>
+      <body className="antialiased min-h-screen flex flex-col font-sans">
         <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
