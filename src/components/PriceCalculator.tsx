@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { Calculator, MessageCircle, Sparkles, Check, Info } from "lucide-react";
+import { Calculator, MessageCircle, Check, Info, ChevronDown } from "lucide-react";
 
 interface ProductRate {
   id: string;
@@ -85,7 +85,20 @@ export function PriceCalculator() {
   const { language } = useLanguage();
   const [selectedProduct, setSelectedProduct] = useState<string>("cup-single");
   const [quantity, setQuantity] = useState<number>(3000);
-  const [colorsCount, setColorsCount] = useState<number>(2); // 0 = plain, 1 = 1 color, 2 = 2 colors, 3 = 4 colors (CMYK)
+  const [colorsCount, setColorsCount] = useState<number>(2);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsDropdownOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const titles = {
     az: {
@@ -154,14 +167,23 @@ export function PriceCalculator() {
 
   // Bulk discount curve
   let discount = 1.0;
-  if (quantity >= 10000) discount = 0.88; // 12% discount
-  else if (quantity >= 5000) discount = 0.93; // 7% discount
-  else if (quantity >= 3000) discount = 0.97; // 3% discount
+  if (quantity >= 10000) discount = 0.88;
+  else if (quantity >= 5000) discount = 0.93;
+  else if (quantity >= 3000) discount = 0.97;
 
   const logoCost = colorsCount * currentRate.logoPricePerColor;
   const rawUnitPrice = (currentRate.basePrice + logoCost) * discount;
   const unitPriceFormatted = rawUnitPrice.toFixed(3);
   const totalPriceFormatted = (rawUnitPrice * quantity).toFixed(2);
+
+  const handleSelectProduct = (rateId: string) => {
+    setSelectedProduct(rateId);
+    setIsDropdownOpen(false);
+    const found = RATES.find((r) => r.id === rateId);
+    if (found && quantity < found.minQty) {
+      setQuantity(found.minQty);
+    }
+  };
 
   const handleWhatsappSubmit = () => {
     const productName = currentRate.name[language] || currentRate.name.az;
@@ -212,28 +234,61 @@ export function PriceCalculator() {
         <div className="bg-white rounded-3xl p-6 sm:p-10 border-2 border-[#D8C2A6] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Controls Column */}
           <div className="lg:col-span-7 space-y-6">
-            {/* 1. Product Select */}
-            <div>
+            {/* 1. Custom Styled Product Select Dropdown in Sunpak Theme */}
+            <div className="relative" ref={dropdownRef}>
               <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0F2547] mb-2">
                 1. {titles.productLabel}
               </label>
-              <select
-                value={selectedProduct}
-                onChange={(e) => {
-                  setSelectedProduct(e.target.value);
-                  const found = RATES.find((r) => r.id === e.target.value);
-                  if (found && quantity < found.minQty) {
-                    setQuantity(found.minQty);
-                  }
-                }}
-                className="w-full px-4 py-3.5 rounded-xl bg-[#FAF6F0] border-2 border-[#E2D2BE] text-sm font-bold text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35] focus:border-[#8C5E35]"
+
+              {/* Trigger Button */}
+              <button
+                type="button"
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                className={`w-full px-4 py-3.5 rounded-xl bg-[#FAF6F0] border-2 text-left flex items-center justify-between transition-all cursor-pointer shadow-xs ${
+                  isDropdownOpen
+                    ? "border-[#8C5E35] ring-2 ring-[#8C5E35]/20 bg-white"
+                    : "border-[#E2D2BE] hover:border-[#8C5E35]"
+                }`}
               >
-                {RATES.map((rate) => (
-                  <option key={rate.id} value={rate.id}>
-                    {rate.name[language] || rate.name.az}
-                  </option>
-                ))}
-              </select>
+                <span className="text-sm font-extrabold text-[#0F2547]">
+                  {currentRate.name[language] || currentRate.name.az}
+                </span>
+                <div
+                  className={`w-7 h-7 rounded-lg bg-[#FAF4EC] border border-[#E5D5C0] flex items-center justify-center text-[#8C5E35] transition-transform duration-200 ${
+                    isDropdownOpen ? "rotate-180 bg-[#0F2547] text-[#DFBE99] border-[#0F2547]" : ""
+                  }`}
+                >
+                  <ChevronDown className="w-4 h-4" />
+                </div>
+              </button>
+
+              {/* Custom Animated Popup Menu in Sunpak Theme */}
+              {isDropdownOpen && (
+                <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-[#FAF6F0] border-2 border-[#C49A6C] rounded-2xl shadow-2xl p-2 space-y-1 overflow-hidden backdrop-blur-md animate-in fade-in slide-in-from-top-2 duration-150">
+                  {RATES.map((rate) => {
+                    const isSelected = rate.id === selectedProduct;
+                    return (
+                      <button
+                        key={rate.id}
+                        type="button"
+                        onClick={() => handleSelectProduct(rate.id)}
+                        className={`w-full text-left px-4 py-3 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-between transition-all cursor-pointer ${
+                          isSelected
+                            ? "bg-[#0F2547] text-white shadow-sm"
+                            : "text-[#5B3E24] hover:bg-[#F2E7D8] hover:text-[#0F2547]"
+                        }`}
+                      >
+                        <span>{rate.name[language] || rate.name.az}</span>
+                        {isSelected && (
+                          <div className="w-5 h-5 rounded-full bg-[#DFBE99] text-[#0F2547] flex items-center justify-center shrink-0">
+                            <Check className="w-3.5 h-3.5 stroke-[3]" />
+                          </div>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             {/* 2. Quantity Slider & Input */}
@@ -352,4 +407,3 @@ export function PriceCalculator() {
     </section>
   );
 }
-
