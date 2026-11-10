@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { Language } from "@/i18n/translations";
-import { Package, MessageCircle, Menu, X, Phone } from "lucide-react";
+import { MessageCircle, Menu, X, Phone } from "lucide-react";
 
 const LANGUAGES: { code: Language; label: string }[] = [
   { code: "az", label: "AZ" },
@@ -56,19 +57,26 @@ export function Header() {
 
       {/* Main Navigation Row */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Brand Logo Placeholder ("SUNPAK MMC - Karton Qutu Fabriki") */}
+        {/* Brand Logo */}
         <a
           href="#home"
-          className="flex items-center gap-3 group focus:outline-none"
+          className="flex items-center gap-3.5 group focus:outline-none"
         >
-          <div className="w-11 h-11 rounded-xl bg-[#0F2547] flex items-center justify-center border-2 border-[#C49A6C] shadow-sm group-hover:bg-[#193869] transition-colors shrink-0">
-            <Package className="w-6 h-6 text-[#DFBE99]" />
+          <div className="relative h-12 sm:h-14 w-auto flex items-center">
+            <Image
+              src="/sunpak-logo.png"
+              alt="SUNPAK MMC"
+              width={180}
+              height={56}
+              className="h-11 sm:h-13 w-auto object-contain transition-transform group-hover:scale-102"
+              priority
+            />
           </div>
-          <div className="flex flex-col">
-            <span className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0F2547] leading-none">
+          <div className="hidden sm:flex flex-col border-l border-[#DFBE99] pl-3 py-0.5">
+            <span className="text-xs font-black tracking-wider text-[#0F2547] uppercase leading-tight">
               {t.header.companyName}
             </span>
-            <span className="text-xs font-semibold text-[#8C5E35] tracking-wide mt-1">
+            <span className="text-[11px] font-bold text-[#8C5E35] tracking-tight leading-tight mt-0.5">
               {t.header.companyTagline}
             </span>
           </div>

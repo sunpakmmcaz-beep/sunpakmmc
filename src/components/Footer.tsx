@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
-import { Package, MapPin, Phone, MessageCircle } from "lucide-react";
+import { MapPin, Phone, MessageCircle } from "lucide-react";
 
 export function Footer() {
   const { t } = useLanguage();
@@ -14,18 +15,17 @@ export function Footer() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
             {/* Col 1: Brand Info */}
             <div className="space-y-4">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#193869] flex items-center justify-center border border-[#C49A6C]">
-                  <Package className="w-5 h-5 text-[#DFBE99]" />
-                </div>
-                <div>
-                  <div className="text-lg font-extrabold text-white leading-none">
-                    {t.header.companyName}
-                  </div>
-                  <div className="text-xs font-semibold text-[#DFBE99] mt-1">
-                    {t.header.companyTagline}
-                  </div>
-                </div>
+              <a href="#home" className="inline-block focus:outline-none">
+                <Image
+                  src="/sunpak-logo-white.png"
+                  alt="SUNPAK MMC"
+                  width={180}
+                  height={56}
+                  className="h-12 w-auto object-contain"
+                />
+              </a>
+              <div className="text-xs font-semibold text-[#DFBE99]">
+                {t.header.companyTagline}
               </div>
               <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
                 {t.footer.description}

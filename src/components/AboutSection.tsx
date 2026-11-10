@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { CheckCircle2, Factory, Award, Recycle, ArrowUpRight } from "lucide-react";
 
@@ -15,9 +16,18 @@ export function AboutSection() {
           <div className="lg:col-span-5">
             <div className="bg-gradient-to-br from-[#0F2547] to-[#1D3B6C] rounded-3xl p-8 text-white shadow-xl relative overflow-hidden border-2 border-[#C49A6C]">
               <div className="space-y-6 relative z-10">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-[#DFBE99] text-xs font-bold">
-                  <Factory className="w-4 h-4" />
-                  <span>SUNPAK MMC • BAKU</span>
+                <div className="flex items-center justify-between">
+                  <Image
+                    src="/sunpak-logo-white.png"
+                    alt="SUNPAK MMC"
+                    width={150}
+                    height={46}
+                    className="h-10 w-auto object-contain"
+                  />
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-[#DFBE99] text-xs font-bold">
+                    <Factory className="w-3.5 h-3.5" />
+                    <span>BAKU • 2026</span>
+                  </div>
                 </div>
 
                 <h3 className="text-2xl font-extrabold leading-snug text-white">
