@@ -2,12 +2,56 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
+const HERO_ITEMS = [
+  {
+    id: "coffee-cups",
+    productId: "12oz-coffee-cup-logo",
+    title: {
+      az: "Kofe Stəkanları",
+      en: "Coffee Cups",
+      ru: "Кофейные стаканы",
+    },
+    image: "/images/products/hero-coffee-white.jpg",
+  },
+  {
+    id: "cardboard-boxes",
+    productId: "custom-pizza-box",
+    title: {
+      az: "Pizza Qutuları",
+      en: "Pizza Boxes",
+      ru: "Коробки для пиццы",
+    },
+    image: "/images/products/hero-pizza-white.jpg",
+  },
+  {
+    id: "kraft-bags",
+    productId: "kraft-bag-twisted",
+    title: {
+      az: "Kraft Çantalar",
+      en: "Kraft Bags",
+      ru: "Крафт пакеты",
+    },
+    image: "/images/products/hero-bag-white.jpg",
+  },
+  {
+    id: "cocktail-cups",
+    productId: "pet-dome-cocktail-cup",
+    title: {
+      az: "Kokteyl Stəkanları",
+      en: "Cocktail Cups",
+      ru: "Коктейльные стаканы",
+    },
+    image: "/images/products/hero-pet-white.jpg",
+  },
+];
+
 export function Hero() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
 
   return (
     <section
@@ -15,10 +59,10 @@ export function Hero() {
       className="relative overflow-hidden bg-gradient-to-b from-[#FAF8F5] to-[#F3EBDD] py-14 lg:py-20 border-b border-[#EAE2D5]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           
           {/* Left Column: Headline, Subheadline, CTAs and Stats */}
-          <div className="lg:col-span-7 space-y-6 text-left">
+          <div className="lg:col-span-6 space-y-6 text-left">
             <ScrollReveal delay={50} direction="up" distance={15}>
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-bold tracking-wider uppercase">
                 {t.hero.badge}
@@ -100,78 +144,44 @@ export function Hero() {
             </ScrollReveal>
           </div>
 
-          {/* Right Column: Clean Grid of Product Photos */}
-          <div className="lg:col-span-5">
-            <div className="grid grid-cols-2 gap-4">
-              
-              <ScrollReveal delay={150} direction="up" distance={25}>
-                <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#EAE2D5]">
-                  <Image
-                    src="/images/products/coffee-cup.jpg"
-                    alt="Kofe Stəkanları"
-                    fill
-                    sizes="(max-width: 768px) 50vw, 280px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-3 pt-6">
-                    <span className="text-xs sm:text-sm font-extrabold text-white tracking-wide drop-shadow-xs">
-                      Kofe Stəkanları
-                    </span>
-                  </div>
-                </div>
-              </ScrollReveal>
+          {/* Right Column: Clean Grid of Product Photos on Seamless White Background */}
+          <div className="lg:col-span-6">
+            <div className="grid grid-cols-2 gap-4 sm:gap-5">
+              {HERO_ITEMS.map((item, idx) => (
+                <ScrollReveal
+                  key={item.id}
+                  delay={120 + idx * 80}
+                  direction="up"
+                  distance={25}
+                >
+                  <Link
+                    href={`/products/${item.productId}`}
+                    className="block relative h-60 sm:h-72 lg:h-80 rounded-3xl overflow-hidden bg-white border-2 border-[#EAE2D5] hover:border-[#E5A83B] shadow-sm hover:shadow-xl transition-all duration-300 group p-3 sm:p-4 flex flex-col justify-between"
+                  >
+                    {/* Seamless White Product Photo */}
+                    <div className="relative w-full flex-1 flex items-center justify-center min-h-[150px] sm:min-h-[190px] overflow-hidden">
+                      <Image
+                        src={item.image}
+                        alt={item.title[language]}
+                        fill
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 35vw, 360px"
+                        className="object-contain p-2 sm:p-3 group-hover:scale-108 transition-transform duration-500"
+                        priority={idx < 2}
+                      />
+                    </div>
 
-              <ScrollReveal delay={250} direction="up" distance={25}>
-                <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#EAE2D5]">
-                  <Image
-                    src="/images/products/pizza-box.jpg"
-                    alt="Pizza & Burger Qutuları"
-                    fill
-                    sizes="(max-width: 768px) 50vw, 280px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-3 pt-6">
-                    <span className="text-xs sm:text-sm font-extrabold text-white tracking-wide drop-shadow-xs">
-                      Pizza Qutuları
-                    </span>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              <ScrollReveal delay={350} direction="up" distance={25}>
-                <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#EAE2D5]">
-                  <Image
-                    src="/images/products/kraft-bag-twisted.jpg"
-                    alt="Kraft Çantalar"
-                    fill
-                    sizes="(max-width: 768px) 50vw, 280px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-3 pt-6">
-                    <span className="text-xs sm:text-sm font-extrabold text-white tracking-wide drop-shadow-xs">
-                      Kraft Çantalar
-                    </span>
-                  </div>
-                </div>
-              </ScrollReveal>
-
-              <ScrollReveal delay={450} direction="up" distance={25}>
-                <div className="relative h-44 sm:h-52 rounded-2xl overflow-hidden shadow-md group border border-[#EAE2D5]">
-                  <Image
-                    src="/images/products/pet-cup.jpg"
-                    alt="Kokteyl Stəkanları"
-                    fill
-                    sizes="(max-width: 768px) 50vw, 280px"
-                    className="object-cover group-hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent p-3 pt-6">
-                    <span className="text-xs sm:text-sm font-extrabold text-white tracking-wide drop-shadow-xs">
-                      Kokteyl Stəkanları
-                    </span>
-                  </div>
-                </div>
-              </ScrollReveal>
-
+                    {/* Bottom Title Pill */}
+                    <div className="mt-2 bg-[#FAF8F5] group-hover:bg-[#FAF3E3] border border-[#EAE2D5] group-hover:border-[#E5A83B]/60 rounded-xl sm:rounded-2xl px-3 sm:px-3.5 py-2 sm:py-2.5 transition-all flex items-center justify-between">
+                      <span className="text-xs sm:text-sm font-black text-[#2B3A4E] group-hover:text-[#C88D25] transition-colors truncate">
+                        {item.title[language]}
+                      </span>
+                      <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-lg bg-white border border-[#EAE2D5] flex items-center justify-center text-[#2B3A4E] group-hover:bg-[#2B3A4E] group-hover:text-[#E5A83B] group-hover:border-[#2B3A4E] transition-all shrink-0 ml-1.5 shadow-2xs">
+                        <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                      </span>
+                    </div>
+                  </Link>
+                </ScrollReveal>
+              ))}
             </div>
           </div>
 

@@ -32,7 +32,7 @@ export const products: ProductItem[] = [
   {
     id: "12oz-coffee-cup-logo",
     category: "coffee-cups",
-    imageUrl: "/images/products/coffee-cup.jpg",
+    imageUrl: "/images/products/hero-coffee-white.jpg",
     illustration: "coffee-cup-logo",
     accentTone: "kraft",
     customLogo: true,
@@ -114,7 +114,7 @@ export const products: ProductItem[] = [
   {
     id: "custom-pizza-box",
     category: "cardboard-boxes",
-    imageUrl: "/images/products/pizza-box.jpg",
+    imageUrl: "/images/products/hero-pizza-white.jpg",
     illustration: "pizza-box",
     accentTone: "kraft",
     customLogo: true,
@@ -196,7 +196,7 @@ export const products: ProductItem[] = [
   {
     id: "kraft-bag-twisted",
     category: "kraft-bags",
-    imageUrl: "/images/products/kraft-bag-twisted.jpg",
+    imageUrl: "/images/products/hero-bag-white.jpg",
     illustration: "kraft-bag-twisted",
     accentTone: "kraft",
     customLogo: true,
@@ -249,7 +249,7 @@ export const products: ProductItem[] = [
   {
     id: "pet-dome-cocktail-cup",
     category: "cocktail-cups",
-    imageUrl: "/images/products/pet-cup.jpg",
+    imageUrl: "/images/products/hero-pet-white.jpg",
     illustration: "cocktail-pet-cup",
     accentTone: "navy",
     customLogo: true,
