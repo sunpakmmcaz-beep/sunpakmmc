@@ -119,7 +119,7 @@ export function PriceCalculator() {
       totalLabel: "Yekun təxmini məbləğ:",
       discountBadge: "Böyük tiraj endirimi tətbiq edildi",
       note: "Göstərilən qiymətlər təqribi xarakter daşıyır. Yekun qiymət loqotipin örtük sahəsi, karton sıxlığı və sifariş tarixinə əsasən dəqiqləşdirilir.",
-      orderWhatsappBtn: "Bu hesablama ilə WhatsApp-da təsdiq al",
+      orderWhatsappBtn: "WhatsApp ilə təsdiqlə",
       azn: "AZN",
       pcs: "ədəd",
     },
@@ -139,7 +139,7 @@ export function PriceCalculator() {
       totalLabel: "Estimated total:",
       discountBadge: "Bulk volume discount applied",
       note: "Estimates are for planning purposes. Final quote will be confirmed by sales based on artwork ink coverage and exact paper weight.",
-      orderWhatsappBtn: "Confirm Quote on WhatsApp",
+      orderWhatsappBtn: "Confirm on WhatsApp",
       azn: "AZN",
       pcs: "pcs",
     },
@@ -159,7 +159,7 @@ export function PriceCalculator() {
       totalLabel: "Итоговая сумма:",
       discountBadge: "Учтена скидка за крупный тираж",
       note: "Расчет является ориентировочным. Точная стоимость утверждается менеджером после проверки площади заливки макета и плотности картона.",
-      orderWhatsappBtn: "Подтвердить расчет в WhatsApp",
+      orderWhatsappBtn: "Подтвердить в WhatsApp",
       azn: "AZN",
       pcs: "шт.",
     },
@@ -241,7 +241,7 @@ export function PriceCalculator() {
             <div className="lg:col-span-7 space-y-5 sm:space-y-6">
               {/* 1. Custom Styled Product Select Dropdown in Sunpak Theme */}
               <div className="relative" ref={dropdownRef}>
-                <label className="block text-xs sm:text-sm font-black uppercase tracking-wider text-[#2B3A4E] mb-2">
+                <label className="block text-sm sm:text-sm font-black uppercase tracking-wider text-[#2B3A4E] mb-2.5 sm:mb-2">
                   1. {titles.productLabel}
                 </label>
 
@@ -255,7 +255,7 @@ export function PriceCalculator() {
                       : "border-[#EAE2D5] hover:border-[#E5A83B]"
                   }`}
                 >
-                  <span className="text-sm sm:text-base font-black text-[#2B3A4E]">
+                  <span className="text-base sm:text-base font-black text-[#2B3A4E]">
                     {currentRate.name[language] || currentRate.name.az}
                   </span>
                   <div
@@ -277,7 +277,7 @@ export function PriceCalculator() {
                           key={rate.id}
                           type="button"
                           onClick={() => handleSelectProduct(rate.id)}
-                          className={`w-full text-left px-4 py-3 rounded-xl text-sm font-extrabold flex items-center justify-between transition-all cursor-pointer ${
+                          className={`w-full text-left px-4 py-3 rounded-xl text-base sm:text-sm font-extrabold flex items-center justify-between transition-all cursor-pointer ${
                             isSelected
                               ? "bg-[#2B3A4E] text-[#E5A83B] shadow-sm"
                               : "text-[#2B3A4E] hover:bg-[#FAF3E3] hover:text-[#C88D25]"
@@ -299,10 +299,10 @@ export function PriceCalculator() {
               {/* 2. Quantity Slider & Input */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#2B3A4E]">
+                  <label className="text-sm sm:text-sm font-black uppercase tracking-wider text-[#2B3A4E]">
                     2. {titles.quantityLabel}
                   </label>
-                  <span className="text-sm font-black text-[#C88D25] bg-[#FAF3E3] px-3.5 py-1 rounded-xl border border-[#E5A83B]/40 shadow-2xs">
+                  <span className="text-base sm:text-sm font-black text-[#C88D25] bg-[#FAF3E3] px-3.5 py-1.5 sm:py-1 rounded-xl border border-[#E5A83B]/40 shadow-2xs">
                     {quantity.toLocaleString()} {titles.pcs}
                   </span>
                 </div>
@@ -315,7 +315,7 @@ export function PriceCalculator() {
                   onChange={(e) => setQuantity(Number(e.target.value))}
                   className="w-full h-2.5 bg-[#FAF8F5] rounded-xl appearance-none cursor-pointer accent-[#E5A83B] border border-[#EAE2D5]"
                 />
-                <div className="flex justify-between text-xs text-slate-500 font-bold pt-0.5">
+                <div className="flex justify-between text-xs sm:text-xs text-slate-600 font-black pt-1 sm:pt-0.5">
                   <span>Min: {currentRate.minQty}</span>
                   <span>5,000</span>
                   <span>10,000</span>
@@ -325,7 +325,7 @@ export function PriceCalculator() {
 
               {/* 3. Branding / Color Count */}
               <div>
-                <label className="block text-xs sm:text-sm font-black uppercase tracking-wider text-[#2B3A4E] mb-2">
+                <label className="block text-sm sm:text-sm font-black uppercase tracking-wider text-[#2B3A4E] mb-2.5 sm:mb-2">
                   3. {titles.printTypeLabel}
                 </label>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
@@ -339,7 +339,7 @@ export function PriceCalculator() {
                       key={opt.value}
                       type="button"
                       onClick={() => setColorsCount(opt.value)}
-                      className={`py-3 px-2 rounded-xl text-xs sm:text-sm font-black transition-all border-2 cursor-pointer flex items-center justify-center text-center min-h-[48px] shadow-2xs active:scale-95 ${
+                      className={`py-3 px-2 rounded-xl text-sm sm:text-sm font-black transition-all border-2 cursor-pointer flex items-center justify-center text-center min-h-[52px] sm:min-h-[48px] shadow-2xs active:scale-95 ${
                         colorsCount === opt.value
                           ? "bg-[#2B3A4E] text-[#E5A83B] border-[#2B3A4E] shadow-sm scale-[1.02]"
                           : "bg-[#FAF8F5] text-[#2B3A4E] border-[#EAE2D5] hover:border-[#E5A83B] hover:bg-[#FAF3E3]"
@@ -356,7 +356,7 @@ export function PriceCalculator() {
             <div className="lg:col-span-5 bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xl border-2 border-[#E5A83B]">
               <div className="space-y-4">
                 <div className="flex items-center justify-between pb-3 border-b border-white/15">
-                  <span className="text-xs sm:text-sm font-black text-[#E5A83B] uppercase tracking-wider">
+                  <span className="text-sm sm:text-sm font-black text-[#E5A83B] uppercase tracking-wider">
                     Kalkulyasiya
                   </span>
                   {quantity >= 5000 && (
@@ -369,12 +369,12 @@ export function PriceCalculator() {
 
                 {/* Price per unit */}
                 <div>
-                  <div className="text-xs text-slate-300 font-medium">
+                  <div className="text-sm sm:text-xs text-slate-200 font-bold">
                     {titles.unitPriceLabel}
                   </div>
                   <div className="text-2xl font-black text-[#E5A83B] tracking-tight mt-0.5">
                     ~ {unitPriceFormatted} {titles.azn}
-                    <span className="text-xs font-normal text-slate-300 ml-1.5">
+                    <span className="text-sm sm:text-xs font-semibold text-slate-200 ml-1.5">
                       / {titles.pcs}
                     </span>
                   </div>
@@ -382,7 +382,7 @@ export function PriceCalculator() {
 
                 {/* Total Price */}
                 <div className="pt-2.5 border-t border-white/10">
-                  <div className="text-xs text-slate-300 font-medium">
+                  <div className="text-sm sm:text-xs text-slate-200 font-bold">
                     {titles.totalLabel}
                   </div>
                   <div className="text-3xl sm:text-4xl font-black text-white tracking-tight mt-0.5">
@@ -391,8 +391,8 @@ export function PriceCalculator() {
                 </div>
 
                 {/* Disclaimer note */}
-                <div className="flex items-start gap-2.5 text-xs text-slate-300/90 leading-relaxed bg-white/5 p-3 rounded-xl border border-white/10">
-                  <Info className="w-4 h-4 shrink-0 text-[#E5A83B] mt-0.5" />
+                <div className="flex items-start gap-2.5 text-sm sm:text-xs text-slate-200 leading-relaxed bg-white/5 p-3.5 sm:p-3 rounded-xl border border-white/10">
+                  <Info className="w-4.5 h-4.5 sm:w-4 sm:h-4 shrink-0 text-[#E5A83B] mt-0.5" />
                   <span>{titles.note}</span>
                 </div>
               </div>
@@ -401,10 +401,10 @@ export function PriceCalculator() {
               <button
                 type="button"
                 onClick={handleWhatsappSubmit}
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-extrabold text-sm sm:text-base py-3.5 px-4 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99] group/btn"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-black text-base sm:text-base py-4 sm:py-3.5 px-4 rounded-xl shadow-md hover:shadow-lg transition-all cursor-pointer active:scale-[0.99] group/btn text-center"
               >
-                <WhatsAppIcon className="w-5 h-5 fill-current" />
-                <span>{titles.orderWhatsappBtn}</span>
+                <WhatsAppIcon className="w-5 h-5 fill-current shrink-0" />
+                <span className="whitespace-nowrap tracking-wide">{titles.orderWhatsappBtn}</span>
               </button>
             </div>
           </div>
