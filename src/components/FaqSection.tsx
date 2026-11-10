@@ -1,0 +1,118 @@
+"use client";
+
+import React, { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { faqs } from "@/data/faqs";
+import { ChevronDown, HelpCircle, MessageCircle } from "lucide-react";
+
+export function FaqSection() {
+  const { language } = useLanguage();
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  const titles = {
+    az: {
+      badge: "TEZ-TEZ VERİLƏN SUALLAR (FAQ)",
+      title: "Sifariş və İstehsalat Haqqında Ətraflı",
+      subtitle:
+        "Minimum sifariş miqdarı, çatdırılma və loqotip çapı ilə bağlı ən çox soruşulan sualların cavabları.",
+      moreQuestions: "Başqa sualınız var? Bizimlə birbaşa əlaqə saxlayın:",
+      askWhatsapp: "WhatsApp-da sual ver",
+    },
+    en: {
+      badge: "FREQUENTLY ASKED QUESTIONS (FAQ)",
+      title: "Everything You Need to Know About Ordering & Production",
+      subtitle:
+        "Clear answers regarding minimum order quantities, delivery terms, materials, and logo printing.",
+      moreQuestions: "Have more questions? Speak directly with our production manager:",
+      askWhatsapp: "Ask on WhatsApp",
+    },
+    ru: {
+      badge: "ЧАСТО ЗАДАВАЕМЫЕ ВОПРОСЫ (FAQ)",
+      title: "Все о заказе, производстве и доставке упаковки",
+      subtitle:
+        "Ответы на популярные вопросы о минимальном тираже, сроках брендирования и пищевых сертификатах.",
+      moreQuestions: "Остались вопросы? Свяжитесь напрямую с менеджером производства:",
+      askWhatsapp: "Задать вопрос в WhatsApp",
+    },
+  }[language];
+
+  return (
+    <section className="py-20 bg-white border-b border-[#E5D7C4]">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center space-y-3 mb-12">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#F7EFE4] text-[#8C5E35] border border-[#E2D2BE] text-xs font-extrabold tracking-wider uppercase">
+            <HelpCircle className="w-3.5 h-3.5" />
+            {titles.badge}
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F2547] tracking-tight">
+            {titles.title}
+          </h2>
+          <p className="text-base text-slate-600 leading-relaxed">
+            {titles.subtitle}
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          {faqs.map((item, index) => {
+            const isOpen = openIndex === index;
+            const q = item.question[language] || item.question.az;
+            const a = item.answer[language] || item.answer.az;
+
+            return (
+              <div
+                key={index}
+                className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+                  isOpen
+                    ? "bg-[#FAF6F0] border-[#8C5E35] shadow-xs"
+                    : "bg-white border-[#E5D7C4] hover:border-[#8C5E35]"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => setOpenIndex(isOpen ? null : index)}
+                  className="w-full flex items-center justify-between p-5 sm:p-6 text-left cursor-pointer gap-4"
+                >
+                  <span className="text-base sm:text-lg font-bold text-[#0F2547]">
+                    {q}
+                  </span>
+                  <div
+                    className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                      isOpen
+                        ? "bg-[#0F2547] text-white rotate-180"
+                        : "bg-[#FAF4EC] text-[#8C5E35]"
+                    }`}
+                  >
+                    <ChevronDown className="w-4 h-4" />
+                  </div>
+                </button>
+
+                {isOpen && (
+                  <div className="px-5 pb-6 sm:px-6 sm:pb-6 text-sm sm:text-base text-slate-700 leading-relaxed border-t border-[#EFE5D8] pt-4">
+                    {a}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom prompt */}
+        <div className="mt-10 p-6 rounded-2xl bg-[#0F2547] text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-center sm:text-left text-sm sm:text-base text-[#DFBE99] font-semibold">
+            {titles.moreQuestions}
+          </div>
+          <a
+            href="https://wa.me/994507951787?text=Salam%20SUNPAK%20MMC!%20Sual%C4%B1m%20var:"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-md shrink-0"
+          >
+            <MessageCircle className="w-4 h-4" />
+            <span>{titles.askWhatsapp}</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+

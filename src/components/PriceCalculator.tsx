@@ -1,0 +1,355 @@
+"use client";
+
+import React, { useState } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { Calculator, MessageCircle, Sparkles, Check, Info } from "lucide-react";
+
+interface ProductRate {
+  id: string;
+  name: Record<string, string>;
+  basePrice: number; // in AZN per unit
+  logoPricePerColor: number; // in AZN per unit
+  minQty: number;
+}
+
+const RATES: ProductRate[] = [
+  {
+    id: "cup-single",
+    name: {
+      az: "Birqatlı Kofe Stəkanı (8/12/16 oz)",
+      en: "Single Wall Coffee Cup (8/12/16 oz)",
+      ru: "Однослойный стакан для кофе (8/12/16 oz)",
+    },
+    basePrice: 0.065,
+    logoPricePerColor: 0.012,
+    minQty: 1000,
+  },
+  {
+    id: "cup-double",
+    name: {
+      az: "İkiqatlı (Double Wall) Termo Stəkan",
+      en: "Double Wall Insulated Cup",
+      ru: "Двухслойный термостакан (Double Wall)",
+    },
+    basePrice: 0.11,
+    logoPricePerColor: 0.015,
+    minQty: 1000,
+  },
+  {
+    id: "box-pizza",
+    name: {
+      az: "Mikroqofro Pizza Qutusu (30-33 sm)",
+      en: "Corrugated Pizza Box (30-33 cm)",
+      ru: "Коробка для пиццы микрогофра (30-33 см)",
+    },
+    basePrice: 0.38,
+    logoPricePerColor: 0.035,
+    minQty: 500,
+  },
+  {
+    id: "box-burger",
+    name: {
+      az: "Yağadavamlı Kraft Burger Qutusu",
+      en: "Grease-Resistant Kraft Burger Box",
+      ru: "Крафт-коробка для бургера (жиростойкая)",
+    },
+    basePrice: 0.16,
+    logoPricePerColor: 0.018,
+    minQty: 1000,
+  },
+  {
+    id: "bag-kraft",
+    name: {
+      az: "Burulmuş Qulplu Kraft Çanta",
+      en: "Twisted-Handle Kraft Bag",
+      ru: "Крафт-пакет с кручеными ручками",
+    },
+    basePrice: 0.28,
+    logoPricePerColor: 0.04,
+    minQty: 500,
+  },
+  {
+    id: "cup-pet",
+    name: {
+      az: "Şəffaf PET Kokteyl Stəkanı + Qapaq",
+      en: "Clear PET Cup + Dome Lid",
+      ru: "Прозрачный ПЭТ стакан + купольная крышка",
+    },
+    basePrice: 0.12,
+    logoPricePerColor: 0.02,
+    minQty: 1000,
+  },
+];
+
+export function PriceCalculator() {
+  const { language } = useLanguage();
+  const [selectedProduct, setSelectedProduct] = useState<string>("cup-single");
+  const [quantity, setQuantity] = useState<number>(3000);
+  const [colorsCount, setColorsCount] = useState<number>(2); // 0 = plain, 1 = 1 color, 2 = 2 colors, 3 = 4 colors (CMYK)
+
+  const titles = {
+    az: {
+      badge: "ONLAYN QİYMƏT KALKULYATORU",
+      title: "Təxmini İstehsal Xərcini Hesablayın",
+      subtitle:
+        "Məhsulu, tələb olunan tirajı və loqotip çapında istifadə olunacaq rəng sayını seçərək anlıq təxmini qiyməti hesablayın.",
+      productLabel: "Məhsul növü",
+      quantityLabel: "Tiraj / Miqdar (ədəd)",
+      printTypeLabel: "Çap seçimi",
+      plain: "Loqosuz (Sadə)",
+      oneColor: "1 Rəng Loqo",
+      twoColor: "2 Rəng Loqo",
+      cmyk: "Tam Rəngli (CMYK)",
+      unitPriceLabel: "1 ədəd üçün təxmini qiymət:",
+      totalLabel: "Yekun təxmini məbləğ:",
+      discountBadge: "Böyük tiraj endirimi tətbiq edildi",
+      note: "Göstərilən qiymətlər təqribi xarakter daşıyır. Yekun qiymət loqotipin örtük sahəsi, karton sıxlığı və sifariş tarixinə əsasən dəqiqləşdirilir.",
+      orderWhatsappBtn: "Bu hesablama ilə WhatsApp-da təsdiq al",
+      azn: "AZN",
+      pcs: "ədəd",
+    },
+    en: {
+      badge: "ONLINE COST CALCULATOR",
+      title: "Estimate Your Production Costs Instantly",
+      subtitle:
+        "Select your preferred packaging product, volume, and logo print colors to view instant estimated pricing.",
+      productLabel: "Packaging Product",
+      quantityLabel: "Order Volume (units)",
+      printTypeLabel: "Branding Option",
+      plain: "Plain (Unbranded)",
+      oneColor: "1-Color Logo",
+      twoColor: "2-Color Logo",
+      cmyk: "Full-Color (CMYK)",
+      unitPriceLabel: "Estimated price per unit:",
+      totalLabel: "Estimated total:",
+      discountBadge: "Bulk volume discount applied",
+      note: "Estimates are for planning purposes. Final quote will be confirmed by sales based on artwork ink coverage and exact paper weight.",
+      orderWhatsappBtn: "Confirm Quote on WhatsApp",
+      azn: "AZN",
+      pcs: "pcs",
+    },
+    ru: {
+      badge: "ОНЛАЙН КАЛЬКУЛЯТОР СТОИМОСТИ",
+      title: "Рассчитайте ориентировочную стоимость тиража",
+      subtitle:
+        "Выберите вид упаковки, необходимый тираж и количество цветов печати для моментального предварительного расчета.",
+      productLabel: "Вид упаковки",
+      quantityLabel: "Тираж (шт.)",
+      printTypeLabel: "Вариант брендирования",
+      plain: "Без печати (Чистый)",
+      oneColor: "Печать в 1 цвет",
+      twoColor: "Печать в 2 цвета",
+      cmyk: "Полноцвет (CMYK)",
+      unitPriceLabel: "Ориентировочная цена за шт.:",
+      totalLabel: "Итоговая сумма:",
+      discountBadge: "Учтена скидка за крупный тираж",
+      note: "Расчет является ориентировочным. Точная стоимость утверждается менеджером после проверки площади заливки макета и плотности картона.",
+      orderWhatsappBtn: "Подтвердить расчет в WhatsApp",
+      azn: "AZN",
+      pcs: "шт.",
+    },
+  }[language];
+
+  const currentRate = RATES.find((r) => r.id === selectedProduct) || RATES[0];
+
+  // Bulk discount curve
+  let discount = 1.0;
+  if (quantity >= 10000) discount = 0.88; // 12% discount
+  else if (quantity >= 5000) discount = 0.93; // 7% discount
+  else if (quantity >= 3000) discount = 0.97; // 3% discount
+
+  const logoCost = colorsCount * currentRate.logoPricePerColor;
+  const rawUnitPrice = (currentRate.basePrice + logoCost) * discount;
+  const unitPriceFormatted = rawUnitPrice.toFixed(3);
+  const totalPriceFormatted = (rawUnitPrice * quantity).toFixed(2);
+
+  const handleWhatsappSubmit = () => {
+    const productName = currentRate.name[language] || currentRate.name.az;
+    const printDesc =
+      colorsCount === 0
+        ? titles.plain
+        : colorsCount === 1
+        ? titles.oneColor
+        : colorsCount === 2
+        ? titles.twoColor
+        : titles.cmyk;
+
+    const message = [
+      `Salam SUNPAK MMC! Saytdakı kalkulyatordan hesablama apardım:`,
+      `• Məhsul: ${productName}`,
+      `• Miqdar: ${quantity.toLocaleString()} ${titles.pcs}`,
+      `• Çap növü: ${printDesc}`,
+      `• Təxmini vahid qiyməti: ${unitPriceFormatted} ${titles.azn}`,
+      `• Təxmini yekun məbləğ: ${totalPriceFormatted} ${titles.azn}`,
+      `Zəhmət olmasa bu sifariş üzrə rəsmi qiymət təklifini təsdiqləyin.`,
+    ].join("\n");
+
+    window.open(
+      `https://wa.me/994507951787?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+  return (
+    <section className="py-20 bg-gradient-to-b from-[#F2E8DA] to-[#FAF6F0] border-b border-[#E2D2BE]">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Heading */}
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#0F2547] text-[#DFBE99] text-xs font-extrabold tracking-wider uppercase">
+            <Calculator className="w-3.5 h-3.5 text-[#C49A6C]" />
+            {titles.badge}
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F2547] tracking-tight">
+            {titles.title}
+          </h2>
+          <p className="text-base text-slate-700 leading-relaxed">
+            {titles.subtitle}
+          </p>
+        </div>
+
+        {/* Main Calculator Card */}
+        <div className="bg-white rounded-3xl p-6 sm:p-10 border-2 border-[#D8C2A6] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Controls Column */}
+          <div className="lg:col-span-7 space-y-6">
+            {/* 1. Product Select */}
+            <div>
+              <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0F2547] mb-2">
+                1. {titles.productLabel}
+              </label>
+              <select
+                value={selectedProduct}
+                onChange={(e) => {
+                  setSelectedProduct(e.target.value);
+                  const found = RATES.find((r) => r.id === e.target.value);
+                  if (found && quantity < found.minQty) {
+                    setQuantity(found.minQty);
+                  }
+                }}
+                className="w-full px-4 py-3.5 rounded-xl bg-[#FAF6F0] border-2 border-[#E2D2BE] text-sm font-bold text-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#8C5E35] focus:border-[#8C5E35]"
+              >
+                {RATES.map((rate) => (
+                  <option key={rate.id} value={rate.id}>
+                    {rate.name[language] || rate.name.az}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* 2. Quantity Slider & Input */}
+            <div>
+              <div className="flex items-center justify-between mb-2">
+                <label className="text-xs font-extrabold uppercase tracking-wider text-[#0F2547]">
+                  2. {titles.quantityLabel}
+                </label>
+                <span className="text-sm font-extrabold text-[#8C5E35] bg-[#FAF4EC] px-3 py-1 rounded-lg border border-[#E5D5C0]">
+                  {quantity.toLocaleString()} {titles.pcs}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={currentRate.minQty}
+                max={20000}
+                step={500}
+                value={quantity}
+                onChange={(e) => setQuantity(Number(e.target.value))}
+                className="w-full h-2.5 bg-[#FAF6F0] rounded-lg appearance-none cursor-pointer accent-[#8C5E35] border border-[#E2D2BE]"
+              />
+              <div className="flex justify-between text-[11px] text-slate-500 font-semibold mt-1.5">
+                <span>Min: {currentRate.minQty}</span>
+                <span>5,000</span>
+                <span>10,000</span>
+                <span>20,000+</span>
+              </div>
+            </div>
+
+            {/* 3. Branding / Color Count */}
+            <div>
+              <label className="block text-xs font-extrabold uppercase tracking-wider text-[#0F2547] mb-2">
+                3. {titles.printTypeLabel}
+              </label>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {[
+                  { value: 0, label: titles.plain },
+                  { value: 1, label: titles.oneColor },
+                  { value: 2, label: titles.twoColor },
+                  { value: 3, label: titles.cmyk },
+                ].map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => setColorsCount(opt.value)}
+                    className={`p-2.5 rounded-xl text-xs font-extrabold transition-all border cursor-pointer ${
+                      colorsCount === opt.value
+                        ? "bg-[#0F2547] text-white border-[#0F2547] shadow-sm"
+                        : "bg-[#FAF6F0] text-[#6E4B2A] border-[#E2D2BE] hover:border-[#8C5E35]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Result Summary Box */}
+          <div className="lg:col-span-5 bg-gradient-to-br from-[#0F2547] to-[#16355E] text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6 shadow-lg border border-[#C49A6C]">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-white/15">
+                <span className="text-xs font-bold text-[#DFBE99] uppercase tracking-wider">
+                  Kalkulyasiya
+                </span>
+                {quantity >= 5000 && (
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-300 bg-emerald-950/60 px-2 py-0.5 rounded-md border border-emerald-500/30">
+                    <Check className="w-3 h-3" />
+                    {titles.discountBadge}
+                  </span>
+                )}
+              </div>
+
+              {/* Price per unit */}
+              <div>
+                <div className="text-xs text-slate-300">
+                  {titles.unitPriceLabel}
+                </div>
+                <div className="text-2xl font-black text-[#DFBE99] tracking-tight">
+                  ~ {unitPriceFormatted} {titles.azn}
+                  <span className="text-xs font-normal text-slate-300 ml-1">
+                    / {titles.pcs}
+                  </span>
+                </div>
+              </div>
+
+              {/* Total Price */}
+              <div className="pt-2 border-t border-white/10">
+                <div className="text-xs text-slate-300">
+                  {titles.totalLabel}
+                </div>
+                <div className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+                  ~ {totalPriceFormatted} {titles.azn}
+                </div>
+              </div>
+
+              {/* Disclaimer note */}
+              <div className="flex items-start gap-2 text-[11px] text-slate-300/90 leading-relaxed bg-white/5 p-3 rounded-xl border border-white/10">
+                <Info className="w-4 h-4 shrink-0 text-[#DFBE99] mt-0.5" />
+                <span>{titles.note}</span>
+              </div>
+            </div>
+
+            {/* Action CTA */}
+            <button
+              type="button"
+              onClick={handleWhatsappSubmit}
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs sm:text-sm py-3.5 px-4 rounded-xl shadow-md transition-all cursor-pointer active:scale-[0.99]"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>{titles.orderWhatsappBtn}</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+

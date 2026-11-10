@@ -1,0 +1,139 @@
+"use client";
+
+import React, { useState, useMemo } from "react";
+import { useLanguage } from "@/context/LanguageContext";
+import { CategoryId } from "@/i18n/translations";
+import { products } from "@/data/products";
+import { ProductCard } from "@/components/ProductCard";
+import {
+  Search,
+  Coffee,
+  Box,
+  ShoppingBag,
+  CupSoda,
+  Layers,
+  LayoutGrid,
+} from "lucide-react";
+
+const CATEGORY_ORDER: { id: CategoryId; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: "all", icon: LayoutGrid },
+  { id: "coffee-cups", icon: Coffee },
+  { id: "cardboard-boxes", icon: Box },
+  { id: "kraft-bags", icon: ShoppingBag },
+  { id: "cocktail-cups", icon: CupSoda },
+  { id: "accessories", icon: Layers },
+];
+
+export function ProductCatalog() {
+  const { language, t } = useLanguage();
+  const [activeCategory, setActiveCategory] = useState<CategoryId>("all");
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const filteredProducts = useMemo(() => {
+    return products.filter((item) => {
+      const matchesCategory =
+        activeCategory === "all" || item.category === activeCategory;
+      if (!matchesCategory) return false;
+
+      if (!searchQuery.trim()) return true;
+      const q = searchQuery.toLowerCase();
+      return (
+        item.title[language].toLowerCase().includes(q) ||
+        item.description[language].toLowerCase().includes(q) ||
+        item.sizes.some((s) => s.toLowerCase().includes(q))
+      );
+    });
+  }, [activeCategory, searchQuery, language]);
+
+  return (
+    <section id="products" className="py-20 bg-white border-b border-[#E5D7C4]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Heading */}
+        <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
+          <span className="inline-block px-3.5 py-1 rounded-full bg-[#F7EFE4] text-[#8C5E35] border border-[#E2D2BE] text-xs font-extrabold tracking-wider uppercase">
+            {t.catalog.sectionBadge}
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F2547] tracking-tight">
+            {t.catalog.title}
+          </h2>
+          <p className="text-base text-slate-600 leading-relaxed">
+            {t.catalog.subtitle}
+          </p>
+        </div>
+
+        {/* Filter Navigation Bar without side buttons, all elements visible cleanly */}
+        <div className="space-y-5 mb-10">
+          {/* Responsive multi-row wrap: all category badges visible without any scrolling */}
+          <div
+            role="tablist"
+            aria-label="Product Categories"
+            className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-5xl mx-auto"
+          >
+            {CATEGORY_ORDER.map(({ id, icon: Icon }) => {
+              const isActive = activeCategory === id;
+              const count =
+                id === "all"
+                  ? products.length
+                  : products.filter((p) => p.category === id).length;
+
+              return (
+                <button
+                  key={id}
+                  role="tab"
+                  aria-selected={isActive}
+                  type="button"
+                  onClick={() => setActiveCategory(id)}
+                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border ${
+                    isActive
+                      ? "bg-[#0F2547] text-white border-[#0F2547] shadow-md scale-[1.02]"
+                      : "bg-[#FAF6F0] text-[#5B3E24] border-[#E2D2BE] hover:bg-[#F2E7D8] hover:border-[#8C5E35] hover:shadow-xs"
+                  }`}
+                >
+                  <Icon
+                    className={`w-4 h-4 shrink-0 ${
+                      isActive ? "text-[#DFBE99]" : "text-[#8C5E35]"
+                    }`}
+                  />
+                  <span>{t.catalog.categories[id]}</span>
+                  <span
+                    className={`text-[11px] px-1.5 py-0.5 rounded-full font-extrabold ${
+                      isActive
+                        ? "bg-white/20 text-white"
+                        : "bg-[#E9DCCB] text-[#5B3E24]"
+                    }`}
+                  >
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Search input & result count */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 max-w-2xl mx-auto pt-1">
+            <div className="relative flex-1">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={t.catalog.searchPlaceholder}
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FAF6F0] border border-[#E2D2BE] text-sm text-[#0F2547] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#8C5E35] focus:bg-white transition-all"
+              />
+            </div>
+            <div className="text-xs font-bold text-slate-500 text-right sm:text-left shrink-0 px-1">
+              {filteredProducts.length} {t.catalog.showingCount}
+            </div>
+          </div>
+        </div>
+
+        {/* Product Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {filteredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
