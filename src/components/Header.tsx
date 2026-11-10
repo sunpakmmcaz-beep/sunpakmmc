@@ -60,7 +60,7 @@ export function Header() {
         {/* Brand Logo */}
         <a
           href="#home"
-          className="flex items-center gap-3.5 group focus:outline-none"
+          className="flex items-center group focus:outline-none"
         >
           <div className="relative h-12 sm:h-14 w-auto flex items-center">
             <Image
@@ -71,14 +71,6 @@ export function Header() {
               className="h-11 sm:h-13 w-auto object-contain transition-transform group-hover:scale-102"
               priority
             />
-          </div>
-          <div className="hidden sm:flex flex-col border-l border-[#E5A83B] pl-3 py-0.5">
-            <span className="text-xs font-black tracking-wider text-[#2B3A4E] uppercase leading-tight">
-              {t.header.companyName}
-            </span>
-            <span className="text-[11px] font-bold text-[#C88D25] tracking-tight leading-tight mt-0.5">
-              {t.header.companyTagline}
-            </span>
           </div>
         </a>
 
