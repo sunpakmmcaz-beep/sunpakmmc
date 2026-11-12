@@ -55,7 +55,7 @@ export function AboutSection() {
                         Bakı İstehsalat Mərkəzi
                       </div>
                       <div className="text-sm font-extrabold text-[#2B3A4E]">
-                        +994 50 795 17 87 • +994 55 482 32 64
+                        +994 50 795 17 87
                       </div>
                     </div>
                     <a

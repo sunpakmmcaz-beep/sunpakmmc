@@ -125,12 +125,6 @@ export function ContactsSection() {
                     >
                       +994 50 795 17 87
                     </a>
-                    <a
-                      href="tel:+994554823264"
-                      className="block text-lg font-extrabold text-white hover:text-[#E5A83B] transition-colors"
-                    >
-                      +994 55 482 32 64
-                    </a>
                   </div>
                 </div>
               </div>
@@ -164,11 +158,11 @@ export function ContactsSection() {
               </a>
 
               <a
-                href="tel:+994554823264"
+                href="tel:+994507951787"
                 className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#E5A83B] font-extrabold text-base py-3.5 px-5 rounded-xl border border-white/15 transition-all"
               >
                 <Phone className="w-4.5 h-4.5" />
-                <span>{t.contacts.callNowBtn}: +994 55 482 32 64</span>
+                <span>{t.contacts.callNowBtn}: +994 50 795 17 87</span>
               </a>
             </div>
           </div>

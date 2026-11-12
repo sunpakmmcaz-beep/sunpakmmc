@@ -116,12 +116,6 @@ export function Footer() {
                   +994 50 795 17 87
                 </a>
               </div>
-              <div className="flex items-center gap-2.5 text-sm text-white">
-                <Phone className="w-4 h-4 text-[#E5A83B] shrink-0" />
-                <a href="tel:+994554823264" className="hover:text-[#E5A83B]">
-                  +994 55 482 32 64
-                </a>
-              </div>
               <div className="pt-2">
                 <a
                   href="https://wa.me/994507951787"

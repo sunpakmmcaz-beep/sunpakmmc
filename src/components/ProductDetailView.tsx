@@ -339,22 +339,14 @@ export function ProductDetailView({
                   </span>
                 </a>
 
-                {/* Phone Numbers Stacked as Buttons on Mobile, 2 Columns on Desktop */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-1">
+                {/* Direct Phone Call Button */}
+                <div className="pt-1">
                   <a
                     href="tel:+994507951787"
                     className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-black text-base sm:text-base py-3.5 sm:py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
                   >
                     <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
                     <span>+994 50 795 17 87</span>
-                  </a>
-
-                  <a
-                    href="tel:+994554823264"
-                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-black text-base sm:text-base py-3.5 sm:py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
-                  >
-                    <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
-                    <span>+994 55 482 32 64</span>
                   </a>
                 </div>
               </div>
