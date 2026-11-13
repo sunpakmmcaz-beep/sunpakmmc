@@ -7,6 +7,7 @@ import { BrandingSection } from "@/components/BrandingSection";
 import { AboutSection } from "@/components/AboutSection";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactsSection } from "@/components/ContactsSection";
+import { MapSection } from "@/components/MapSection";
 import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
@@ -21,6 +22,7 @@ export default function HomePage() {
         <AboutSection />
         <FaqSection />
         <ContactsSection />
+        <MapSection />
       </main>
       <Footer />
     </div>
