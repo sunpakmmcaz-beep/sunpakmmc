@@ -11,33 +11,33 @@ export const faqs = [
       ru: "Каков минимальный объем заказа (MOQ)?",
     },
     answer: {
-      az: "Anbarda hazır olan sadə (loqosuz) məhsulları pərakəndə olaraq 1 qutudan (məsələn, 500-1000 ədəd) əldə edə bilərsiniz. Fərdi loqotip çapı üçün isə minimum tiraj məhsul növündən asılı olaraq 1000 - 3000 ədəddən başlayır.",
-      en: "Stock unprinted items are available in retail quantities starting from just 1 carton (e.g. 500-1,000 pcs). For custom-printed logos, the minimum run starts at 1,000 to 3,000 pcs depending on the product type.",
-      ru: "Готовую продукцию без печати со склада можно приобрести от 1 коробки (500–1000 шт.). Для индивидуальной печати логотипа минимальный тираж составляет от 1000 до 3000 шт. в зависимости от вида упаковки.",
+      az: "Anbarda hazır olan məhsulları topdan və pərakəndə olaraq cəmi 1 qutudan (məsələn, 500-1000 ədəd) əldə edə bilərsiniz. Böyük həcmli sifarişlər üçün xüsusi topdansatış endirimləri tətbiq olunur.",
+      en: "Stock packaging is available in quantities starting from just 1 carton (e.g. 500–1,000 pcs). Special wholesale tier discounts apply to larger orders.",
+      ru: "Готовую продукцию со склада можно приобрести от 1 коробки (500–1000 шт.). Для крупных партий действуют специальные оптовые скидки.",
     },
   },
   {
     question: {
-      az: "Loqo çapı və istehsal neçə gün çəkir?",
-      en: "How long does custom logo printing and production take?",
-      ru: "Сколько времени занимает производство с печатью логотипа?",
+      az: "Sifarişin hazırlanması və çatdırılma müddəti nə qədərdir?",
+      en: "How fast is order preparation and dispatch?",
+      ru: "Сколько времени занимает отгрузка и доставка?",
     },
     answer: {
-      az: "Standart loqolu istehsal müddəti dizayn təsdiqləndikdən sonra 5-10 iş günüdür. Təcili sifarişlər üçün xüsusi sürətləndirilmiş qrafik də təklif edirik. Loqosuz hazır məhsullar isə eyni gün və ya növbəti gün təhvil verilir.",
-      en: "Standard branded production takes 5 to 10 business days after design approval. We also accommodate rush orders upon request. Plain stock items are dispatched same-day or within 24 hours.",
-      ru: "Стандартный срок брендированного производства составляет 5–10 рабочих дней с момента утверждения макета. Для срочных заказов доступен экспресс-график. Готовая продукция без логотипа отгружается в течение 24 часов.",
+      az: "Anbarda olan hazır çeşidlər sifariş təsdiqləndikdən sonra dərhal — eyni gün və ya maksimum 24 saat ərzində Bakı daxilində çatdırılır.",
+      en: "In-stock packaging items are dispatched immediately — same day or within 24 hours across Baku upon order confirmation.",
+      ru: "Готовая упаковка со склада отгружается сразу — день в день или максимум в течение 24 часов по Баку после подтверждения заказа.",
     },
   },
   {
     question: {
-      az: "Dizayn maketinin hazırlanması ödənişlidirmi?",
-      en: "Is artwork and mockup preparation free?",
-      ru: "Подготовка макета и дизайна бесплатна?",
+      az: "Məhsulların nümunələri ilə tanış olmaq mümkündürmü?",
+      en: "Can we inspect product samples before ordering?",
+      ru: "Можно ли ознакомиться с образцами перед заказом?",
     },
     answer: {
-      az: "Xeyr! Peşəkar dizaynerlərimiz göndərdiyiniz loqo və korporativ rənglər əsasında 2D/3D vizual çap maketini sizə tamamilə ÖDƏNİŞSİZ hazırlayır və təsdiqinizə təqdim edir.",
-      en: "No, it's completely FREE! Our pre-press designers prepare full 2D/3D print proofs based on your logo and corporate colors at no extra cost.",
-      ru: "Нет, абсолютно БЕСПЛАТНО! Наши штатные дизайнеры бесплатно адаптируют ваш логотип и подготовят 2D/3D макет к печати перед запуском в тираж.",
+      az: "Bəli! Bakıdakı istehsalat və anbar mərkəzimizə yaxınlaşaraq bütün kağız stəkan, qutu və paketlərimizin keyfiyyət nümunələri ilə yerində tanış ola və ya çatdırılma ilə nümunə istəyə bilərsiniz.",
+      en: "Yes! You are welcome to visit our Baku production and warehouse center to inspect packaging samples, or request a sample pack sent to your address.",
+      ru: "Да! Вы можете посетить наше производство и склад в Баку, чтобы ознакомиться с образцами стаканов, коробок и пакетов, либо запросить образцы с доставкой.",
     },
   },
   {

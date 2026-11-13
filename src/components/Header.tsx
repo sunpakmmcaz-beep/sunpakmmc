@@ -21,7 +21,6 @@ export function Header() {
     { href: "/#home", label: t.header.nav.home },
     { href: "/#products", label: t.header.nav.products },
     { href: "/#about", label: t.header.nav.about },
-    { href: "/#branding", label: t.header.nav.branding },
     { href: "/#contacts", label: t.header.nav.contacts },
   ];
 
@@ -44,6 +43,13 @@ export function Header() {
             >
               <Phone className="w-3.5 h-3.5 text-[#E5A83B]" />
               <span>+994 50 795 17 87</span>
+            </a>
+            <a
+              href="tel:+994553951787"
+              className="flex items-center gap-1.5 hover:text-[#E5A83B] transition-colors font-medium"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#E5A83B]" />
+              <span>+994 55 395 17 87</span>
             </a>
           </div>
         </div>
@@ -157,13 +163,20 @@ export function Header() {
               <WhatsAppIcon className="w-5 h-5 fill-current" />
               <span>WhatsApp</span>
             </a>
-            <div className="pt-1">
+            <div className="flex flex-col gap-2 pt-1">
               <a
                 href="tel:+994507951787"
                 className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] text-base font-black py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
               >
                 <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
                 <span>+994 50 795 17 87</span>
+              </a>
+              <a
+                href="tel:+994553951787"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] text-base font-black py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
+              >
+                <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
+                <span>+994 55 395 17 87</span>
               </a>
             </div>
           </div>

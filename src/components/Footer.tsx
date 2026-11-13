@@ -55,11 +55,6 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
-                  <a href="#branding" className="hover:text-[#E5A83B] transition-colors">
-                    {t.header.nav.branding}
-                  </a>
-                </li>
-                <li>
                   <a href="#contacts" className="hover:text-[#E5A83B] transition-colors">
                     {t.header.nav.contacts}
                   </a>
@@ -112,9 +107,14 @@ export function Footer() {
               </div>
               <div className="flex items-center gap-2.5 text-sm text-white">
                 <Phone className="w-4 h-4 text-[#E5A83B] shrink-0" />
-                <a href="tel:+994507951787" className="hover:text-[#E5A83B]">
-                  +994 50 795 17 87
-                </a>
+                <div className="flex flex-col gap-0.5">
+                  <a href="tel:+994507951787" className="hover:text-[#E5A83B]">
+                    +994 50 795 17 87
+                  </a>
+                  <a href="tel:+994553951787" className="hover:text-[#E5A83B]">
+                    +994 55 395 17 87
+                  </a>
+                </div>
               </div>
               <div className="pt-2">
                 <a

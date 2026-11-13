@@ -8,7 +8,6 @@ import { useLanguage } from "@/context/LanguageContext";
 import {
   ArrowLeft,
   CheckCircle2,
-  Sparkles,
   Layers,
   ShieldCheck,
   Truck,
@@ -44,11 +43,6 @@ export function ProductDetailView({
   const whatsappMessage = `${t.catalog.whatsappOrderPrefix}\n• ${title}\n• ${t.productDetail.selectedSizePrefix}: ${selectedSize}`;
   const whatsappUrl = `https://wa.me/994507951787?text=${encodeURIComponent(
     whatsappMessage
-  )}`;
-
-  const logoInquiryMessage = `Salam SUNPAK MMC! Mən "${title}" məhsulunun üzərinə öz şirkətimin loqosunun çap edilməsi barədə məlumat və qiymət təklifi almaq istəyirəm.`;
-  const logoInquiryUrl = `https://wa.me/994507951787?text=${encodeURIComponent(
-    logoInquiryMessage
   )}`;
 
   return (
@@ -99,22 +93,13 @@ export function ProductDetailView({
             <ScrollReveal direction="up" distance={25}>
               <div className="relative aspect-square sm:aspect-4/3 w-full rounded-3xl overflow-hidden bg-white border-2 border-[#EAE2D5] shadow-lg group">
                 {/* Badges Overlay */}
-                <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2 pointer-events-none">
-                  {badge ? (
+                {badge && (
+                  <div className="absolute top-4 left-4 z-10 pointer-events-none">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black bg-[#2B3A4E] text-[#E5A83B] shadow-md">
                       {badge}
                     </span>
-                  ) : (
-                    <span />
-                  )}
-
-                  {product.customLogo && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black bg-white/95 text-[#C88D25] border border-[#E5A83B]/40 shadow-sm backdrop-blur-xs">
-                      <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
-                      {t.catalog.customLogoAvailable}
-                    </span>
-                  )}
-                </div>
+                  </div>
+                )}
 
                 {/* Main Product Image on Pure White Background (Fully Contained) */}
                 {!imageError ? (
@@ -294,17 +279,6 @@ export function ProductDetailView({
 
                   <div>
                     <dt className="text-sm sm:text-xs text-slate-500 font-semibold">
-                      {t.productDetail.customLogoLabel}
-                    </dt>
-                    <dd className="font-extrabold text-[#C88D25] text-base sm:text-sm mt-0.5">
-                      {product.customLogo
-                        ? t.productDetail.customLogoAvailable
-                        : t.productDetail.customLogoNotAvailable}
-                    </dd>
-                  </div>
-
-                  <div>
-                    <dt className="text-sm sm:text-xs text-slate-500 font-semibold">
                       {t.productDetail.producerLabel}
                     </dt>
                     <dd className="font-extrabold text-[#2B3A4E] text-base sm:text-sm mt-0.5">
@@ -339,14 +313,21 @@ export function ProductDetailView({
                   </span>
                 </a>
 
-                {/* Direct Phone Call Button */}
-                <div className="pt-1">
+                {/* Direct Phone Call Buttons */}
+                <div className="flex flex-col gap-2 pt-1">
                   <a
                     href="tel:+994507951787"
                     className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-black text-base sm:text-base py-3.5 sm:py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
                   >
                     <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
                     <span>+994 50 795 17 87</span>
+                  </a>
+                  <a
+                    href="tel:+994553951787"
+                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-black text-base sm:text-base py-3.5 sm:py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
+                  >
+                    <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
+                    <span>+994 55 395 17 87</span>
                   </a>
                 </div>
               </div>
@@ -394,41 +375,7 @@ export function ProductDetailView({
                 </div>
               </ScrollReveal>
             </div>
-
-            {/* Custom Logo Consultation Callout */}
-            {product.customLogo && (
-              <ScrollReveal delay={340} direction="up" distance={25}>
-                <div className="bg-[#2B3A4E] text-white p-6 rounded-2xl border-2 border-[#E5A83B] shadow-md space-y-3">
-                  <div className="flex items-center gap-2 text-[#E5A83B] text-xs font-bold uppercase tracking-wider">
-                    <Sparkles className="w-4 h-4" />
-                    <span>SUNPAK • Fərdi Brendinq</span>
-                  </div>
-
-                  <h4 className="text-base sm:text-lg font-extrabold">
-                    {t.productDetail.brandingConsultationTitle}
-                  </h4>
-
-                  <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                    {t.productDetail.brandingConsultationDesc}
-                  </p>
-
-                  <div className="pt-1">
-                    <a
-                      href={logoInquiryUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#E5A83B] hover:bg-[#C88D25] text-[#1E2B3A] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all shadow-xs"
-                    >
-                      <WhatsAppIcon className="w-4 h-4 fill-current text-[#1E2B3A]" />
-                      <span>Loqo göndər & Qiymət al</span>
-                    </a>
-                  </div>
-                </div>
-              </ScrollReveal>
-            )}
-
           </div>
-
         </div>
 
         {/* Related Products Section */}

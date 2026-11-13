@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductItem } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
-import { Check, Sparkles, Layers, ArrowRight } from "lucide-react";
+import { Check, Layers, ArrowRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 interface ProductCardProps {
@@ -38,22 +38,13 @@ export function ProductCard({ product }: ProductCardProps) {
         className="block relative h-60 w-full overflow-hidden bg-white border-b border-[#EAE2D5] focus:outline-none shrink-0"
       >
         {/* Badges Overlay */}
-        <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
-          {badge ? (
+        {badge && (
+          <div className="absolute top-3 left-3 z-10 pointer-events-none">
             <span className="inline-flex items-center gap-1 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full text-xs sm:text-[11px] font-bold bg-[#2B3A4E]/90 backdrop-blur-xs text-[#E5A83B] shadow-sm">
               {badge}
             </span>
-          ) : (
-            <span />
-          )}
-
-          {product.customLogo && (
-            <span className="inline-flex items-center gap-1 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full text-xs sm:text-[11px] font-bold bg-white/95 backdrop-blur-xs text-[#C88D25] border border-[#E5A83B]/40 shadow-xs">
-              <Sparkles className="w-3.5 h-3.5 sm:w-3 sm:h-3 text-[#E5A83B]" />
-              {t.catalog.customLogoAvailable}
-            </span>
-          )}
-        </div>
+          </div>
+        )}
 
         {/* Product Photo on Pure White Background */}
         <div className="relative w-full h-full group-hover:scale-106 transition-transform duration-500">

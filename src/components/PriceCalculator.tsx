@@ -87,7 +87,6 @@ export function PriceCalculator() {
   const { language } = useLanguage();
   const [selectedProduct, setSelectedProduct] = useState<string>("cup-single");
   const [quantity, setQuantity] = useState<number>(3000);
-  const [colorsCount, setColorsCount] = useState<number>(2);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
@@ -107,18 +106,13 @@ export function PriceCalculator() {
       badge: "ONLAYN QİYMƏT KALKULYATORU",
       title: "Təxmini İstehsal Xərcini Hesablayın",
       subtitle:
-        "Məhsulu, tələb olunan tirajı və loqotip çapında istifadə olunacaq rəng sayını seçərək anlıq təxmini qiyməti hesablayın.",
+        "Məhsulu və tələb olunan tirajı seçərək anlıq topdan zavod qiymətini hesablayın.",
       productLabel: "Məhsul növü",
       quantityLabel: "Tiraj / Miqdar (ədəd)",
-      printTypeLabel: "Çap seçimi",
-      plain: "Loqosuz (Sadə)",
-      oneColor: "1 Rəng Loqo",
-      twoColor: "2 Rəng Loqo",
-      cmyk: "Tam Rəngli (CMYK)",
       unitPriceLabel: "1 ədəd üçün təxmini qiymət:",
       totalLabel: "Yekun təxmini məbləğ:",
       discountBadge: "Böyük tiraj endirimi tətbiq edildi",
-      note: "Göstərilən qiymətlər təqribi xarakter daşıyır. Yekun qiymət loqotipin örtük sahəsi, karton sıxlığı və sifariş tarixinə əsasən dəqiqləşdirilir.",
+      note: "Göstərilən qiymətlər təqribi xarakter daşıyır. Yekun qiymət karton sıxlığı və sifariş tarixinə əsasən dəqiqləşdirilir.",
       orderWhatsappBtn: "WhatsApp ilə təsdiqlə",
       azn: "AZN",
       pcs: "ədəd",
@@ -127,18 +121,13 @@ export function PriceCalculator() {
       badge: "ONLINE COST CALCULATOR",
       title: "Estimate Your Production Costs Instantly",
       subtitle:
-        "Select your preferred packaging product, volume, and logo print colors to view instant estimated pricing.",
+        "Select your preferred packaging product and volume to view instant wholesale estimated pricing.",
       productLabel: "Packaging Product",
       quantityLabel: "Order Volume (units)",
-      printTypeLabel: "Branding Option",
-      plain: "Plain (Unbranded)",
-      oneColor: "1-Color Logo",
-      twoColor: "2-Color Logo",
-      cmyk: "Full-Color (CMYK)",
       unitPriceLabel: "Estimated price per unit:",
       totalLabel: "Estimated total:",
       discountBadge: "Bulk volume discount applied",
-      note: "Estimates are for planning purposes. Final quote will be confirmed by sales based on artwork ink coverage and exact paper weight.",
+      note: "Estimates are for planning purposes. Final quote will be confirmed by sales based on paper density and order date.",
       orderWhatsappBtn: "Confirm on WhatsApp",
       azn: "AZN",
       pcs: "pcs",
@@ -147,18 +136,13 @@ export function PriceCalculator() {
       badge: "ОНЛАЙН КАЛЬКУЛЯТОР СТОИМОСТИ",
       title: "Рассчитайте ориентировочную стоимость тиража",
       subtitle:
-        "Выберите вид упаковки, необходимый тираж и количество цветов печати для моментального предварительного расчета.",
+        "Выберите вид упаковки и необходимый тираж для моментального предварительного расчета оптовой стоимости.",
       productLabel: "Вид упаковки",
       quantityLabel: "Тираж (шт.)",
-      printTypeLabel: "Вариант брендирования",
-      plain: "Без печати (Чистый)",
-      oneColor: "Печать в 1 цвет",
-      twoColor: "Печать в 2 цвета",
-      cmyk: "Полноцвет (CMYK)",
       unitPriceLabel: "Ориентировочная цена за шт.:",
       totalLabel: "Итоговая сумма:",
       discountBadge: "Учтена скидка за крупный тираж",
-      note: "Расчет является ориентировочным. Точная стоимость утверждается менеджером после проверки площади заливки макета и плотности картона.",
+      note: "Расчет является ориентировочным. Точная стоимость утверждается менеджером после согласования плотности картона и даты отгрузки.",
       orderWhatsappBtn: "Подтвердить в WhatsApp",
       azn: "AZN",
       pcs: "шт.",
@@ -173,8 +157,7 @@ export function PriceCalculator() {
   else if (quantity >= 5000) discount = 0.93;
   else if (quantity >= 3000) discount = 0.97;
 
-  const logoCost = colorsCount * currentRate.logoPricePerColor;
-  const rawUnitPrice = (currentRate.basePrice + logoCost) * discount;
+  const rawUnitPrice = currentRate.basePrice * discount;
   const unitPriceFormatted = rawUnitPrice.toFixed(3);
   const totalPriceFormatted = (rawUnitPrice * quantity).toFixed(2);
 
@@ -189,20 +172,11 @@ export function PriceCalculator() {
 
   const handleWhatsappSubmit = () => {
     const productName = currentRate.name[language] || currentRate.name.az;
-    const printDesc =
-      colorsCount === 0
-        ? titles.plain
-        : colorsCount === 1
-        ? titles.oneColor
-        : colorsCount === 2
-        ? titles.twoColor
-        : titles.cmyk;
 
     const message = [
       `Salam SUNPAK MMC! Saytdakı kalkulyatordan hesablama apardım:`,
       `• Məhsul: ${productName}`,
       `• Miqdar: ${quantity.toLocaleString()} ${titles.pcs}`,
-      `• Çap növü: ${printDesc}`,
       `• Təxmini vahid qiyməti: ${unitPriceFormatted} ${titles.azn}`,
       `• Təxmini yekun məbləğ: ${totalPriceFormatted} ${titles.azn}`,
       `Zəhmət olmasa bu sifariş üzrə rəsmi qiymət təklifini təsdiqləyin.`,
@@ -216,7 +190,7 @@ export function PriceCalculator() {
   };
 
   return (
-    <section className="py-20 bg-gradient-to-b from-[#F3EBDD] to-[#FAF8F5] border-b border-[#EAE2D5]">
+    <section id="calculator" className="py-20 bg-gradient-to-b from-[#F3EBDD] to-[#FAF8F5] border-b border-[#EAE2D5]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
         <ScrollReveal direction="up" distance={24}>
@@ -320,34 +294,6 @@ export function PriceCalculator() {
                   <span>5,000</span>
                   <span>10,000</span>
                   <span>20,000+</span>
-                </div>
-              </div>
-
-              {/* 3. Branding / Color Count */}
-              <div>
-                <label className="block text-sm sm:text-sm font-black uppercase tracking-wider text-[#2B3A4E] mb-2.5 sm:mb-2">
-                  3. {titles.printTypeLabel}
-                </label>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
-                  {[
-                    { value: 0, label: titles.plain },
-                    { value: 1, label: titles.oneColor },
-                    { value: 2, label: titles.twoColor },
-                    { value: 3, label: titles.cmyk },
-                  ].map((opt) => (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      onClick={() => setColorsCount(opt.value)}
-                      className={`py-3 px-2 rounded-xl text-sm sm:text-sm font-black transition-all border-2 cursor-pointer flex items-center justify-center text-center min-h-[52px] sm:min-h-[48px] shadow-2xs active:scale-95 ${
-                        colorsCount === opt.value
-                          ? "bg-[#2B3A4E] text-[#E5A83B] border-[#2B3A4E] shadow-sm scale-[1.02]"
-                          : "bg-[#FAF8F5] text-[#2B3A4E] border-[#EAE2D5] hover:border-[#E5A83B] hover:bg-[#FAF3E3]"
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
                 </div>
               </div>
             </div>

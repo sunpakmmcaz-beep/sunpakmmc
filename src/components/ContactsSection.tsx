@@ -118,12 +118,18 @@ export function ContactsSection() {
                   <div className="text-xs font-bold uppercase tracking-wider text-[#E5A83B]">
                     {t.contacts.phoneLabel}
                   </div>
-                  <div>
+                  <div className="space-y-1">
                     <a
                       href="tel:+994507951787"
                       className="block text-lg font-extrabold text-white hover:text-[#E5A83B] transition-colors"
                     >
                       +994 50 795 17 87
+                    </a>
+                    <a
+                      href="tel:+994553951787"
+                      className="block text-lg font-extrabold text-white hover:text-[#E5A83B] transition-colors"
+                    >
+                      +994 55 395 17 87
                     </a>
                   </div>
                 </div>
@@ -146,7 +152,7 @@ export function ContactsSection() {
             </div>
 
             {/* Direct WhatsApp & Call Buttons */}
-            <div className="space-y-3 pt-4 border-t border-white/15">
+            <div className="space-y-2.5 pt-4 border-t border-white/15">
               <a
                 href="https://wa.me/994507951787"
                 target="_blank"
@@ -159,10 +165,18 @@ export function ContactsSection() {
 
               <a
                 href="tel:+994507951787"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#E5A83B] font-extrabold text-base py-3.5 px-5 rounded-xl border border-white/15 transition-all"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#E5A83B] font-extrabold text-base py-3 px-5 rounded-xl border border-white/15 transition-all"
               >
                 <Phone className="w-4.5 h-4.5" />
-                <span>{t.contacts.callNowBtn}: +994 50 795 17 87</span>
+                <span>+994 50 795 17 87</span>
+              </a>
+
+              <a
+                href="tel:+994553951787"
+                className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#E5A83B] font-extrabold text-base py-3 px-5 rounded-xl border border-white/15 transition-all"
+              >
+                <Phone className="w-4.5 h-4.5" />
+                <span>+994 55 395 17 87</span>
               </a>
             </div>
           </div>
