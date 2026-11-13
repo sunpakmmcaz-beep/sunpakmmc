@@ -3,7 +3,7 @@
 import React, { useState, useRef, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { CategoryId } from "@/i18n/translations";
-import { MapPin, Phone, Clock, ChevronDown, Check } from "lucide-react";
+import { ChevronDown, Check } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
@@ -76,127 +76,20 @@ export function ContactsSection() {
           </div>
         </ScrollReveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Column: Direct Contact Cards */}
-          <div className="lg:col-span-5 h-full">
-            <ScrollReveal delay={100} direction="up" distance={24} className="h-full">
-              <div className="flex flex-col justify-between bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] text-white rounded-3xl p-7 sm:p-9 shadow-xl border-2 border-[#E5A83B] space-y-8 h-full">
-                <div className="space-y-6">
-              <div>
-                <h3 className="text-2xl font-extrabold text-white">
-                  {t.header.companyName}
+        {/* Quick WhatsApp Inquiry Form (Centered) */}
+        <div className="max-w-3xl mx-auto">
+          <ScrollReveal delay={120} direction="up" distance={24}>
+            <div className="bg-white rounded-3xl p-7 sm:p-10 border-2 border-[#EAE2D5] shadow-lg">
+              <div className="mb-6">
+                <h3 className="text-2xl font-extrabold text-[#2B3A4E]">
+                  {t.contacts.form.title}
                 </h3>
-                <p className="text-sm text-[#E5A83B] font-semibold mt-0.5">
-                  {t.header.companyTagline}
+                <p className="text-sm text-slate-600 mt-1">
+                  {t.contacts.form.subtitle}
                 </p>
               </div>
 
-              {/* Location */}
-              <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
-                  <MapPin className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#E5A83B]">
-                    {t.contacts.locationLabel}
-                  </div>
-                  <div className="text-base font-extrabold text-white mt-0.5">
-                    {t.contacts.locationValue}
-                  </div>
-                  <div className="text-xs text-slate-300 mt-1">
-                    {t.contacts.locationDetail}
-                  </div>
-                </div>
-              </div>
-
-              {/* Phone Numbers */}
-              <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
-                  <Phone className="w-5 h-5" />
-                </div>
-                <div className="space-y-1">
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#E5A83B]">
-                    {t.contacts.phoneLabel}
-                  </div>
-                  <div className="space-y-1">
-                    <a
-                      href="tel:+994507951787"
-                      className="block text-lg font-extrabold text-white hover:text-[#E5A83B] transition-colors"
-                    >
-                      +994 50 795 17 87
-                    </a>
-                    <a
-                      href="tel:+994553951787"
-                      className="block text-lg font-extrabold text-white hover:text-[#E5A83B] transition-colors"
-                    >
-                      +994 55 395 17 87
-                    </a>
-                  </div>
-                </div>
-              </div>
-
-              {/* Working Hours */}
-              <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
-                  <Clock className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="text-xs font-bold uppercase tracking-wider text-[#E5A83B]">
-                    {t.contacts.workingHoursLabel}
-                  </div>
-                  <div className="text-sm font-bold text-white mt-0.5">
-                    {t.contacts.workingHoursValue}
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Direct WhatsApp & Call Buttons */}
-            <div className="space-y-2.5 pt-4 border-t border-white/15">
-              <a
-                href="https://wa.me/994507951787"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-base py-3.5 px-5 rounded-xl shadow-md transition-all active:scale-[0.99]"
-              >
-                <WhatsAppIcon className="w-5 h-5 fill-current" />
-                <span>WhatsApp</span>
-              </a>
-
-              <a
-                href="tel:+994507951787"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#E5A83B] font-extrabold text-base py-3 px-5 rounded-xl border border-white/15 transition-all"
-              >
-                <Phone className="w-4.5 h-4.5" />
-                <span>+994 50 795 17 87</span>
-              </a>
-
-              <a
-                href="tel:+994553951787"
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#E5A83B] font-extrabold text-base py-3 px-5 rounded-xl border border-white/15 transition-all"
-              >
-                <Phone className="w-4.5 h-4.5" />
-                <span>+994 55 395 17 87</span>
-              </a>
-            </div>
-          </div>
-        </ScrollReveal>
-      </div>
-
-          {/* Right Column: Quick WhatsApp Inquiry Form */}
-          <div className="lg:col-span-7 h-full">
-            <ScrollReveal delay={180} direction="up" distance={24} className="h-full">
-              <div className="bg-white rounded-3xl p-7 sm:p-9 border-2 border-[#EAE2D5] shadow-md h-full">
-                <div className="mb-6">
-                  <h3 className="text-2xl font-extrabold text-[#2B3A4E]">
-                    {t.contacts.form.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 mt-1">
-                    {t.contacts.form.subtitle}
-                  </p>
-                </div>
-
-            <form onSubmit={handleFormSubmit} className="space-y-4">
+              <form onSubmit={handleFormSubmit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#2B3A4E] mb-1.5">
@@ -319,7 +212,6 @@ export function ContactsSection() {
             </form>
           </div>
           </ScrollReveal>
-        </div>
         </div>
       </div>
     </section>
