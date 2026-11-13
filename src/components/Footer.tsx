@@ -55,6 +55,11 @@ export function Footer() {
                   </a>
                 </li>
                 <li>
+                  <a href="#branding" className="hover:text-[#E5A83B] transition-colors">
+                    {t.header.nav.branding}
+                  </a>
+                </li>
+                <li>
                   <a href="#contacts" className="hover:text-[#E5A83B] transition-colors">
                     {t.header.nav.contacts}
                   </a>

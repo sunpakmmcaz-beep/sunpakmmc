@@ -21,6 +21,7 @@ export function Header() {
     { href: "/#home", label: t.header.nav.home },
     { href: "/#products", label: t.header.nav.products },
     { href: "/#about", label: t.header.nav.about },
+    { href: "/#branding", label: t.header.nav.branding },
     { href: "/#contacts", label: t.header.nav.contacts },
   ];
 

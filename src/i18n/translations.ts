@@ -203,9 +203,9 @@ export interface TranslationContent {
 export const translations: Record<Language, TranslationContent> = {
   az: {
     meta: {
-      title: "SUNPAK MMC — Karton Qutu Fabriki | Qablaşdırma və Kağız Stəkan İstehsalı",
+      title: "SUNPAK MMC — Karton Qutu Fabriki | Qablaşdırma və Loqolu Stəkan İstehsalı",
       description:
-        "Bakıda kağız stəkanlar, pizza və burger qutuları, kraft çantalar və plastik qablaşdırma istehsalı. Birbaşa istehsalçıdan topdan və pərakəndə satış.",
+        "Bakıda kağız stəkanlar, pizza və burger qutuları, kraft çantalar və plastik qablaşdırma istehsalı. Loqotip çapı, topdan və pərakəndə satış.",
     },
     header: {
       companyName: "SUNPAK MMC",
@@ -214,7 +214,7 @@ export const translations: Record<Language, TranslationContent> = {
         home: "Ana Səhifə",
         products: "Məhsullar",
         about: "Haqqımızda",
-        branding: "Brendinq",
+        branding: "Brendinq / Loqo Çapı",
         contacts: "Əlaqə",
       },
       whatsappCta: "WhatsApp",
@@ -223,9 +223,9 @@ export const translations: Record<Language, TranslationContent> = {
       badge: "BİRBAŞA İSTEHSALÇIDAN • BAKI, AZƏRBAYCAN",
       headline: "Markanızı bizimlə tanıdın — Keyfiyyətli qablaşdırma həlləri",
       subheadline:
-        "Keyfiyyətli kağız stəkanlar, qutular və paketlər. Birbaşa istehsalçıdan topdan və pərakəndə satış.",
+        "Keyfiyyətli kağız stəkanlar, qutular və paketlər üzərində sizin loqotipiniz. Birbaşa istehsalçıdan topdan və pərakəndə satış.",
       viewProductsBtn: "Məhsullara baxmaq",
-      orderLogoBtn: "Kalkulyatorda hesabla",
+      orderLogoBtn: "Loqotip çapı sifariş et",
       stats: {
         production: { value: "50,000+", label: "Günlük istehsal gücü" },
         clients: { value: "600+", label: "Korporativ müştəri" },
@@ -234,8 +234,8 @@ export const translations: Record<Language, TranslationContent> = {
       },
       visualCard: {
         factoryBadge: "SUNPAK İstehsalat",
-        customPrintTitle: "Birbaşa İstehsalat",
-        customPrintDesc: "Müasir avadanlıqlar və yüksək keyfiyyət standartı",
+        customPrintTitle: "Fərdi Loqotip və Dizayn",
+        customPrintDesc: "Tam rəngli fleksografik və ofset çap texnologiyası",
         ecoLabel: "Eko-Karton & Kraft",
         wholesaleLabel: "Topdan və Pərakəndə",
       },
@@ -244,7 +244,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionBadge: "MƏHSUL KATALOQU",
       title: "İstehsal etdiyimiz qablaşdırma məhsulları",
       subtitle:
-        "Kafelər, restoranlar, fast-food şəbəkələri və çatdırılma xidmətləri üçün yüksək keyfiyyətli qablaşdırma çeşidləri.",
+        "Kafelər, restoranlar, fast-food şəbəkələri və çatdırılma xidmətləri üçün standart və özəl loqotipli qablaşdırma çeşidləri.",
       searchPlaceholder: "Məhsul axtar (məs: kofe stəkanı, pizza qutusu, kraft)...",
       categories: {
         all: "Hamısı",
@@ -354,7 +354,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionBadge: "ƏLAQƏ VƏ SİFARİŞ",
       title: "Bizimlə əlaqə saxlayın",
       subtitle:
-        "Topdan qiymət təklifi almaq və ya sifariş vermək üçün birbaşa zəng edin və ya WhatsApp-a yazın.",
+        "Topdan qiymət təklifi almaq, loqotip çapı barədə məsləhətləşmək və ya pərakəndə sifariş vermək üçün birbaşa zəng edin və ya WhatsApp-a yazın.",
       locationLabel: "Ünvan",
       locationValue: "Bakı şəhəri, Azərbaycan",
       locationDetail: "İstehsalat sexi və satış anbarı — Bakı şəhəri daxili çatdırılma",
@@ -372,15 +372,15 @@ export const translations: Record<Language, TranslationContent> = {
         phonePlaceholder: "+994 50 000 00 00",
         productTypeLabel: "Maraqlandığınız məhsul kateqoriyası",
         quantityLabel: "Təxmini miqdar (ədəd)",
-        quantityPlaceholder: "Məs: 3000 ədəd və ya 5 qutu",
-        notesLabel: "Əlavə qeydlər (ölçü, miqdar və s.)",
-        notesPlaceholder: "Məs: 12 oz ikiqatlı stəkanlar barədə qiymət təklifi istəyirik...",
+        quantityPlaceholder: "Məs: 3000 ədəd loqolu / 500 ədəd sadə",
+        notesLabel: "Əlavə qeydlər (ölçü, loqo çapı və s.)",
+        notesPlaceholder: "Məs: 12 oz ikiqatlı stəkan üzərində 2 rəngli loqo çapı istəyirik...",
         submitWhatsappBtn: "Sorğunu WhatsApp-a göndər",
       },
     },
     footer: {
       description:
-        "SUNPAK MMC — Karton Qutu Fabriki. Kağız stəkanlar, pizza və burger qutuları, kraft çantalar və birdəfəlik qablaşdırma istehsalçısı.",
+        "SUNPAK MMC — Karton Qutu Fabriki. Kağız stəkanlar, pizza və burger qutuları, kraft çantalar və fərdi loqotipli qablaşdırma istehsalçısı.",
       quickLinks: "Bölmələr",
       categoriesTitle: "Məhsul Kateqoriyaları",
       contactTitle: "Əlaqə Məlumatları",
@@ -422,9 +422,9 @@ export const translations: Record<Language, TranslationContent> = {
   },
   en: {
     meta: {
-      title: "SUNPAK MMC — Cardboard Box Factory | Packaging & Paper Cups in Baku",
+      title: "SUNPAK MMC — Cardboard Box Factory | Custom Packaging & Cup Manufacturing in Baku",
       description:
-        "Manufacturer of paper cups, pizza boxes, burger boxes, kraft bags, and disposable packaging in Baku. Factory wholesale and retail.",
+        "Manufacturer of custom paper cups, pizza boxes, burger boxes, kraft bags, and disposable packaging in Baku. Custom logo printing, wholesale and retail.",
     },
     header: {
       companyName: "SUNPAK MMC",
@@ -433,7 +433,7 @@ export const translations: Record<Language, TranslationContent> = {
         home: "Home",
         products: "Products",
         about: "About Us",
-        branding: "Branding",
+        branding: "Branding / Custom Logo",
         contacts: "Contacts",
       },
       whatsappCta: "WhatsApp",
@@ -442,9 +442,9 @@ export const translations: Record<Language, TranslationContent> = {
       badge: "DIRECT FROM MANUFACTURER • BAKU, AZERBAIJAN",
       headline: "Promote your brand with us — High-quality packaging solutions",
       subheadline:
-        "High-quality paper cups, boxes, and kraft bags. Direct factory wholesale and retail supply across Azerbaijan.",
+        "Your custom logo on high-quality paper cups, boxes, and bags. Wholesale and retail sales directly from the manufacturer.",
       viewProductsBtn: "View Products",
-      orderLogoBtn: "Calculate Cost",
+      orderLogoBtn: "Order Custom Logo Print",
       stats: {
         production: { value: "50,000+", label: "Daily production capacity" },
         clients: { value: "600+", label: "B2B hospitality clients" },
@@ -453,8 +453,8 @@ export const translations: Record<Language, TranslationContent> = {
       },
       visualCard: {
         factoryBadge: "SUNPAK Manufacturing",
-        customPrintTitle: "Direct Factory Production",
-        customPrintDesc: "Modern European packaging machinery and strict quality control",
+        customPrintTitle: "Custom Logo & Brand Printing",
+        customPrintDesc: "Full-color flexographic and offset printing technology",
         ecoLabel: "Eco-Kraft & Paperboard",
         wholesaleLabel: "Wholesale & Retail",
       },
@@ -463,7 +463,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionBadge: "PRODUCT CATALOG",
       title: "Our Manufactured Packaging Solutions",
       subtitle:
-        "High quality packaging range engineered for cafes, restaurants, burger bars, and delivery fleets.",
+        "Standard and custom-branded disposable packaging tailored for coffee shops, restaurants, fast-food chains, and delivery businesses.",
       searchPlaceholder: "Search products (e.g. coffee cup, pizza box, kraft bag)...",
       categories: {
         all: "All",
@@ -573,7 +573,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionBadge: "CONTACTS & ORDERS",
       title: "Get in Touch With Us",
       subtitle:
-        "Call us directly or message us on WhatsApp for factory wholesale price lists or immediate orders.",
+        "Call us directly or message us on WhatsApp for wholesale price lists, custom logo printing consultations, or immediate retail orders.",
       locationLabel: "Location",
       locationValue: "Baku city, Azerbaijan",
       locationDetail: "Manufacturing plant & distribution warehouse — Fast delivery in Baku",
@@ -591,15 +591,15 @@ export const translations: Record<Language, TranslationContent> = {
         phonePlaceholder: "+994 50 000 00 00",
         productTypeLabel: "Product Category of Interest",
         quantityLabel: "Estimated Quantity (pcs)",
-        quantityPlaceholder: "e.g., 3,000 pcs or 5 cartons",
-        notesLabel: "Additional Details (sizes, colors, notes)",
-        notesPlaceholder: "e.g., Looking for bulk pricing on 12 oz double-wall cups...",
+        quantityPlaceholder: "e.g., 3,000 pcs custom logo / 500 pcs plain",
+        notesLabel: "Additional Details (sizes, colors, printing notes)",
+        notesPlaceholder: "e.g., Looking for 12 oz double-wall cups with a 2-color logo...",
         submitWhatsappBtn: "Send Inquiry via WhatsApp",
       },
     },
     footer: {
       description:
-        "SUNPAK MMC — Cardboard Packaging Factory in Baku. Leading producer of paper cups, pizza boxes, burger boxes, and eco-friendly kraft bags.",
+        "SUNPAK MMC — Cardboard Box Factory. Manufacturer of paper cups, pizza & burger boxes, kraft bags, and custom-branded packaging in Baku.",
       quickLinks: "Quick Links",
       categoriesTitle: "Product Categories",
       contactTitle: "Contact Information",
@@ -641,9 +641,9 @@ export const translations: Record<Language, TranslationContent> = {
   },
   ru: {
     meta: {
-      title: "SUNPAK MMC — Фабрика Картонных Коробок | Производство Упаковки в Баку",
+      title: "SUNPAK MMC — Фабрика Картонных Коробок | Производство Упаковки и Стаканов в Баку",
       description:
-        "Производство бумажных стаканов, коробок для пиццы и бургеров, крафт-пакетов и одноразовой упаковки в Баку. Оптовая и розничная продажа от производителя.",
+        "Производство бумажных стаканов, коробок для пиццы и бургеров, крафт-пакетов и упаковки с логотипом в Баку. Оптовая и розничная продажа от производителя.",
     },
     header: {
       companyName: "SUNPAK MMC",
@@ -652,7 +652,7 @@ export const translations: Record<Language, TranslationContent> = {
         home: "Главная",
         products: "Продукция",
         about: "О нас",
-        branding: "Брендинг",
+        branding: "Брендинг / Печать лого",
         contacts: "Контакты",
       },
       whatsappCta: "WhatsApp",
@@ -661,9 +661,9 @@ export const translations: Record<Language, TranslationContent> = {
       badge: "НАПРЯМУЮ ОТ ПРОИЗВОДИТЕЛЯ • БАКУ, АЗЕРБАЙДЖАН",
       headline: "Продвигайте свой бренд вместе с нами — Качественные упаковочные решения",
       subheadline:
-        "Качественные бумажные стаканы, коробки и пакеты от производителя в Баку. Оптовые поставки и розничные партии.",
+        "Ваш логотип на качественных бумажных стаканах, коробках и пакетах. Оптовая и розничная продажа напрямую от производителя.",
       viewProductsBtn: "Смотреть продукцию",
-      orderLogoBtn: "Рассчитать стоимость",
+      orderLogoBtn: "Заказать печать логотипа",
       stats: {
         production: { value: "50,000+", label: "Производство в день" },
         clients: { value: "600+", label: "Корпоративных клиентов" },
@@ -672,8 +672,8 @@ export const translations: Record<Language, TranslationContent> = {
       },
       visualCard: {
         factoryBadge: "Производство SUNPAK",
-        customPrintTitle: "Прямое производство",
-        customPrintDesc: "Современные производственные линии и контроль качества",
+        customPrintTitle: "Индивидуальный Логотип и Дизайн",
+        customPrintDesc: "Полноцветная флексографическая и офсетная печать",
         ecoLabel: "Эко-Крафт и Картон",
         wholesaleLabel: "Оптом и в розницу",
       },
@@ -682,7 +682,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionBadge: "КАТАЛОГ ПРОДУКЦИИ",
       title: "Производимая нами упаковочная продукция",
       subtitle:
-        "Широкий ассортимент качественной упаковки для кафе, ресторанов, фаст-фуда и служб доставки.",
+        "Стандартная и брендированная одноразовая упаковка для кофеен, ресторанов, сетей фаст-фуда и служб доставки.",
       searchPlaceholder: "Поиск товара (напр.: стакан для кофе, коробка для пиццы, крафт)...",
       categories: {
         all: "Все",
@@ -792,7 +792,7 @@ export const translations: Record<Language, TranslationContent> = {
       sectionBadge: "КОНТАКТЫ И ЗАКАЗ",
       title: "Свяжитесь с нами",
       subtitle:
-        "Позвоните нам или напишите в WhatsApp для получения оптового прайс-листа или оформления заказа.",
+        "Позвоните нам или напишите в WhatsApp для получения оптового прайс-листа, консультации по печати логотипа или оформления розничного заказа.",
       locationLabel: "Локация",
       locationValue: "г. Баку, Азербайджан",
       locationDetail: "Производственный цех и склад готовой продукции — быстрая доставка по Баку",
@@ -810,15 +810,15 @@ export const translations: Record<Language, TranslationContent> = {
         phonePlaceholder: "+994 50 000 00 00",
         productTypeLabel: "Интересующая категория продукции",
         quantityLabel: "Ориентировочный тираж (шт.)",
-        quantityPlaceholder: "Напр.: 3 000 шт. или 5 коробок",
-        notesLabel: "Дополнительные пожелания (размер, тираж и т.д.)",
-        notesPlaceholder: "Напр.: Интересует оптовая цена на двухслойные стаканы 12 oz...",
+        quantityPlaceholder: "Напр.: 3000 шт. с логотипом / 500 шт. без печати",
+        notesLabel: "Дополнительные пожелания (размер, печать логотипа)",
+        notesPlaceholder: "Напр.: Интересуют двухслойные стаканы 12 oz с печатью лого в 2 цвета...",
         submitWhatsappBtn: "Отправить запрос в WhatsApp",
       },
     },
     footer: {
       description:
-        "SUNPAK MMC — Фабрика Картонных Коробок. Производитель бумажных стаканов, коробок для пиццы и бургеров, крафт-пакетов и одноразовой упаковки в Баку.",
+        "SUNPAK MMC — Фабрика Картонных Коробок. Производитель бумажных стаканов, коробок для пиццы и бургеров, крафт-пакетов и упаковки с логотипом в Баку.",
       quickLinks: "Навигация",
       categoriesTitle: "Категории продукции",
       contactTitle: "Контактная информация",

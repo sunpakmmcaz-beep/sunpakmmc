@@ -3,6 +3,7 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ProductCatalog } from "@/components/ProductCatalog";
 import { PriceCalculator } from "@/components/PriceCalculator";
+import { BrandingSection } from "@/components/BrandingSection";
 import { AboutSection } from "@/components/AboutSection";
 import { FaqSection } from "@/components/FaqSection";
 import { ContactsSection } from "@/components/ContactsSection";
@@ -16,6 +17,7 @@ export default function HomePage() {
         <Hero />
         <ProductCatalog />
         <PriceCalculator />
+        <BrandingSection />
         <AboutSection />
         <FaqSection />
         <ContactsSection />

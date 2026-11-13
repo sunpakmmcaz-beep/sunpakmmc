@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
-import { ArrowRight, Calculator } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 const HERO_ITEMS = [
@@ -93,10 +93,10 @@ export function Hero() {
                 </a>
 
                 <a
-                  href="#calculator"
+                  href="#branding"
                   className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FAF3E3] text-[#2B3A4E] border-2 border-[#E5A83B] font-bold text-sm sm:text-base px-6 py-4 rounded-xl transition-all shadow-xs"
                 >
-                  <Calculator className="w-4 h-4 text-[#E5A83B]" />
+                  <Sparkles className="w-4 h-4 text-[#E5A83B]" />
                   <span>{t.hero.orderLogoBtn}</span>
                 </a>
               </div>
