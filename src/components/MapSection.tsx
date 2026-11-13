@@ -98,7 +98,7 @@ export function MapSection() {
         <ScrollReveal delay={120} direction="up" distance={25}>
           <div className="relative rounded-3xl overflow-hidden border-2 border-[#EAE2D5] shadow-2xl bg-[#2B3A4E]">
             {/* Embedded Interactive Google Map */}
-            <div className="w-full h-[360px] sm:h-[620px] lg:h-[660px] relative bg-[#FAF8F5]">
+            <div className="w-full h-[340px] sm:h-[560px] lg:h-[600px] relative bg-[#FAF8F5]">
               <iframe
                 title="SUNPAK MMC Head Office Google Maps Location"
                 src={embedSrc}
@@ -112,16 +112,16 @@ export function MapSection() {
               />
             </div>
 
-            {/* Complete Contact Card Overlay */}
-            <div className="sm:absolute sm:top-6 sm:left-6 sm:bottom-6 z-20 m-3 sm:m-0 w-auto sm:w-[380px] lg:w-[410px] bg-[#2B3A4E]/95 backdrop-blur-md rounded-2xl p-5 sm:p-7 border-2 border-[#E5A83B] shadow-2xl text-white flex flex-col justify-between overflow-y-auto space-y-5">
-              <div className="space-y-4 sm:space-y-5">
+            {/* Complete Contact Card Overlay (Clean, no scroll, no duplicate buttons) */}
+            <div className="sm:absolute sm:top-6 sm:left-6 z-20 m-3 sm:m-0 w-auto sm:w-[380px] lg:w-[400px] bg-[#2B3A4E]/95 backdrop-blur-md rounded-2xl p-5 sm:p-6 border-2 border-[#E5A83B] shadow-2xl text-white space-y-4 sm:space-y-4">
+              <div className="space-y-3.5 sm:space-y-4">
                 {/* Header */}
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md bg-white/10 text-[#E5A83B] text-[11px] font-black uppercase tracking-wider mb-2">
                     <MapPin className="w-3.5 h-3.5" />
                     <span>{content.coordinates}</span>
                   </div>
-                  <h3 className="text-2xl font-black text-white">
+                  <h3 className="text-xl sm:text-2xl font-black text-white">
                     {content.companyName}
                   </h3>
                   <p className="text-xs text-[#E5A83B] font-bold mt-0.5">
@@ -130,15 +130,15 @@ export function MapSection() {
                 </div>
 
                 {/* Location Item */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
-                    <MapPin className="w-5 h-5" />
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
+                    <MapPin className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#E5A83B]">
                       {content.locationBadge}
                     </div>
-                    <div className="text-base font-extrabold text-white mt-0.5">
+                    <div className="text-sm sm:text-base font-extrabold text-white mt-0.5">
                       {content.locationValue}
                     </div>
                     <div className="text-xs text-slate-300 mt-0.5">
@@ -148,24 +148,24 @@ export function MapSection() {
                 </div>
 
                 {/* Phone Numbers Item */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
-                    <Phone className="w-5 h-5" />
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
+                    <Phone className="w-4 h-4" />
                   </div>
-                  <div className="space-y-1">
+                  <div className="space-y-0.5">
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#E5A83B]">
                       {content.phoneLabel}
                     </div>
                     <div className="space-y-0.5">
                       <a
                         href="tel:+994507951787"
-                        className="block text-base font-extrabold text-white hover:text-[#E5A83B] transition-colors"
+                        className="block text-sm sm:text-base font-extrabold text-white hover:text-[#E5A83B] transition-colors"
                       >
                         +994 50 795 17 87
                       </a>
                       <a
                         href="tel:+994553951787"
-                        className="block text-base font-extrabold text-white hover:text-[#E5A83B] transition-colors"
+                        className="block text-sm sm:text-base font-extrabold text-white hover:text-[#E5A83B] transition-colors"
                       >
                         +994 55 395 17 87
                       </a>
@@ -174,59 +174,41 @@ export function MapSection() {
                 </div>
 
                 {/* Working Hours Item */}
-                <div className="flex items-start gap-3.5">
-                  <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
-                    <Clock className="w-5 h-5" />
+                <div className="flex items-start gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center shrink-0 text-[#E5A83B]">
+                    <Clock className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="text-[11px] font-bold uppercase tracking-wider text-[#E5A83B]">
                       {content.workingHoursLabel}
                     </div>
-                    <div className="text-xs font-bold text-white mt-0.5">
+                    <div className="text-xs sm:text-sm font-bold text-white mt-0.5">
                       {content.workingHoursValue}
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* Full Actions Buttons Block from Screenshot 1 + Google Maps */}
-              <div className="space-y-2 pt-4 border-t border-white/15">
+              {/* Action Buttons: WhatsApp + Navigation (no duplicate phone buttons) */}
+              <div className="space-y-2.5 pt-3.5 border-t border-white/15">
                 {/* 1. Green WhatsApp Button */}
                 <a
                   href="https://wa.me/994507951787"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-sm sm:text-base py-3 px-4 rounded-xl shadow-md transition-all active:scale-[0.99]"
+                  className="w-full inline-flex items-center justify-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-sm sm:text-base py-3 px-4 rounded-xl shadow-md transition-all active:scale-[0.99]"
                 >
                   <WhatsAppIcon className="w-5 h-5 fill-current" />
                   <span>{content.whatsappCta}</span>
                 </a>
 
-                {/* 2. Direct Call 1 */}
-                <a
-                  href="tel:+994507951787"
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#E5A83B] font-extrabold text-sm py-2.5 px-4 rounded-xl border border-white/15 transition-all"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>+994 50 795 17 87</span>
-                </a>
-
-                {/* 3. Direct Call 2 */}
-                <a
-                  href="tel:+994553951787"
-                  className="w-full inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-[#E5A83B] font-extrabold text-sm py-2.5 px-4 rounded-xl border border-white/15 transition-all"
-                >
-                  <Phone className="w-4 h-4" />
-                  <span>+994 55 395 17 87</span>
-                </a>
-
-                {/* 4. Navigation Buttons */}
-                <div className="grid grid-cols-2 gap-2 pt-1">
+                {/* 2. Navigation Buttons */}
+                <div className="grid grid-cols-2 gap-2 pt-0.5">
                   <a
                     href={GOOGLE_MAPS_LOCATION_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 bg-[#E5A83B] hover:bg-[#C88D25] text-[#1E2B3A] font-extrabold text-xs py-2.5 px-3 rounded-xl shadow-xs transition-all active:scale-[0.98] text-center"
+                    className="inline-flex items-center justify-center gap-1.5 bg-[#E5A83B] hover:bg-[#C88D25] text-[#1E2B3A] font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-xs transition-all active:scale-[0.98] text-center"
                   >
                     <Navigation className="w-3.5 h-3.5 shrink-0" />
                     <span>{content.routeBtn}</span>
@@ -235,7 +217,7 @@ export function MapSection() {
                     href={GOOGLE_MAPS_LOCATION_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs py-2.5 px-3 rounded-xl transition-all text-center"
+                    className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition-all text-center"
                   >
                     <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                     <span>{content.openInMaps}</span>
