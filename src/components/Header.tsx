@@ -6,6 +6,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { Language } from "@/i18n/translations";
 import { Menu, X, Phone } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { useSiteData } from "@/context/SiteDataContext";
 
 const LANGUAGES: { code: Language; label: string }[] = [
   { code: "az", label: "AZ" },
@@ -15,7 +16,14 @@ const LANGUAGES: { code: Language; label: string }[] = [
 
 export function Header() {
   const { language, setLanguage, t } = useLanguage();
+  const { content } = useSiteData();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const phonePrimary = content.contacts?.phonePrimary || "+994 50 795 17 87";
+  const phoneSecondary = content.contacts?.phoneSecondary || "+994 55 395 17 87";
+  const cleanPhonePrimary = phonePrimary.replace(/[^0-9+]/g, "");
+  const cleanPhoneSecondary = phoneSecondary.replace(/[^0-9+]/g, "");
+  const whatsappNum = content.contacts?.whatsappNumber || "994507951787";
 
   const navItems = [
     { href: "/#home", label: t.header.nav.home },
@@ -25,7 +33,7 @@ export function Header() {
     { href: "/#contacts", label: t.header.nav.contacts },
   ];
 
-  const whatsappUrl = `https://wa.me/994507951787?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(
     "Salam SUNPAK MMC! Qablaşdırma məhsulları və qiymətlər barədə məlumat almaq istəyirəm."
   )}`;
 
@@ -35,22 +43,24 @@ export function Header() {
       <div className="bg-[#2B3A4E] text-white text-xs py-1.5 px-4 hidden md:block">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div className="flex items-center gap-4 text-[#E5A83B]">
-            <span className="font-semibold tracking-wide">{t.hero.badge}</span>
+            <span className="font-semibold tracking-wide">
+              {content.hero?.badge?.[language] || t.hero.badge}
+            </span>
           </div>
           <div className="flex items-center gap-6">
             <a
-              href="tel:+994507951787"
+              href={`tel:${cleanPhonePrimary}`}
               className="flex items-center gap-1.5 hover:text-[#E5A83B] transition-colors font-medium"
             >
               <Phone className="w-3.5 h-3.5 text-[#E5A83B]" />
-              <span>+994 50 795 17 87</span>
+              <span>{phonePrimary}</span>
             </a>
             <a
-              href="tel:+994553951787"
+              href={`tel:${cleanPhoneSecondary}`}
               className="flex items-center gap-1.5 hover:text-[#E5A83B] transition-colors font-medium"
             >
               <Phone className="w-3.5 h-3.5 text-[#E5A83B]" />
-              <span>+994 55 395 17 87</span>
+              <span>{phoneSecondary}</span>
             </a>
           </div>
         </div>
@@ -166,18 +176,18 @@ export function Header() {
             </a>
             <div className="flex flex-col gap-2 pt-1">
               <a
-                href="tel:+994507951787"
+                href={`tel:${cleanPhonePrimary}`}
                 className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] text-base font-black py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
               >
                 <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
-                <span>+994 50 795 17 87</span>
+                <span>{phonePrimary}</span>
               </a>
               <a
-                href="tel:+994553951787"
+                href={`tel:${cleanPhoneSecondary}`}
                 className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] text-base font-black py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
               >
                 <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
-                <span>+994 55 395 17 87</span>
+                <span>{phoneSecondary}</span>
               </a>
             </div>
           </div>

@@ -5,9 +5,14 @@ import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { CheckCircle2, Factory, Award, Recycle, ArrowUpRight } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { useSiteData } from "@/context/SiteDataContext";
 
 export function AboutSection() {
   const { t } = useLanguage();
+  const { content } = useSiteData();
+
+  const phonePrimary = content.contacts?.phonePrimary || "+994 50 795 17 87";
+  const phoneSecondary = content.contacts?.phoneSecondary || "+994 55 395 17 87";
 
   return (
     <section id="about" className="py-20 bg-white border-b border-[#EAE2D5]">
@@ -55,7 +60,7 @@ export function AboutSection() {
                         Bakı İstehsalat Mərkəzi
                       </div>
                       <div className="text-sm font-extrabold text-[#2B3A4E]">
-                        +994 50 795 17 87 • +994 55 395 17 87
+                        {phonePrimary} • {phoneSecondary}
                       </div>
                     </div>
                     <a

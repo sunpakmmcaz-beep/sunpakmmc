@@ -5,12 +5,25 @@ import { useLanguage } from "@/context/LanguageContext";
 import { MapPin, ExternalLink, Navigation, Phone, Clock } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { useSiteData } from "@/context/SiteDataContext";
 
 const GOOGLE_MAPS_LOCATION_URL =
   "https://www.google.com/maps/place/40%C2%B024'55.8%22N+49%C2%B050'56.4%22E/@40.4154985,49.8464176,17z/data=!3m1!4b1!4m4!3m3!8m2!3d40.4154985!4d49.8489925?hl=ru&entry=ttu";
 
 export function MapSection() {
   const { language } = useLanguage();
+  const { content: siteData } = useSiteData();
+
+  const primaryPhone = siteData.contacts?.phonePrimary || "+994 50 795 17 87";
+  const secondaryPhone = siteData.contacts?.phoneSecondary || "+994 55 395 17 87";
+  const cleanPrimaryPhone = primaryPhone.replace(/[^0-9+]/g, "");
+  const cleanSecondaryPhone = secondaryPhone.replace(/[^0-9+]/g, "");
+  const whatsappNumber = siteData.contacts?.whatsappNumber || "994507951787";
+  const coordinates = siteData.contacts?.coordinates || "40°24'55.8\"N 49°50'56.4\"E";
+  const mapsUrl = siteData.contacts?.mapsUrl || GOOGLE_MAPS_LOCATION_URL;
+  const addressText = siteData.contacts?.address?.[language] || "Bakı şəhəri, Azərbaycan";
+  const locationDetailText = siteData.contacts?.locationDetail?.[language] || "Müştəri qəbulu və satış şöbəsi";
+  const workingHoursText = siteData.contacts?.workingHours?.[language] || "Bazar ertəsi – Şənbə: 09:00 – 19:00";
 
   const content = {
     az: {
@@ -23,12 +36,12 @@ export function MapSection() {
       companyName: "SUNPAK MMC",
       companyTagline: "Baş Ofis və Satış Mərkəzi",
       locationBadge: "BAŞ OFİS",
-      locationValue: "Bakı şəhəri, Azərbaycan",
-      locationDetail: "Müştəri qəbulu və satış şöbəsi",
-      coordinates: "40°24'55.8\"N 49°50'56.4\"E",
+      locationValue: addressText,
+      locationDetail: locationDetailText,
+      coordinates: coordinates,
       phoneLabel: "KONTAKT TELEFONLARI",
       workingHoursLabel: "İŞ SAATLARI",
-      workingHoursValue: "Bazar ertəsi – Şənbə: 09:00 – 19:00",
+      workingHoursValue: workingHoursText,
       whatsappCta: "WhatsApp",
     },
     en: {
@@ -41,12 +54,12 @@ export function MapSection() {
       companyName: "SUNPAK MMC",
       companyTagline: "Head Office & Sales Department",
       locationBadge: "HEAD OFFICE",
-      locationValue: "Baku city, Azerbaijan",
-      locationDetail: "Client reception & sales department",
-      coordinates: "40°24'55.8\"N 49°50'56.4\"E",
+      locationValue: addressText,
+      locationDetail: locationDetailText,
+      coordinates: coordinates,
       phoneLabel: "CONTACT PHONES",
       workingHoursLabel: "WORKING HOURS",
-      workingHoursValue: "Monday – Saturday: 09:00 – 19:00",
+      workingHoursValue: workingHoursText,
       whatsappCta: "WhatsApp",
     },
     ru: {
@@ -59,12 +72,12 @@ export function MapSection() {
       companyName: "SUNPAK MMC",
       companyTagline: "Главный офис и отдел продаж",
       locationBadge: "ГЛАВНЫЙ ОФИС",
-      locationValue: "г. Баку, Азербайджан",
-      locationDetail: "Прием клиентов и отдел продаж",
-      coordinates: "40°24'55.8\"N 49°50'56.4\"E",
+      locationValue: addressText,
+      locationDetail: locationDetailText,
+      coordinates: coordinates,
       phoneLabel: "КОНТАКТНЫЕ ТЕЛЕФОНЫ",
       workingHoursLabel: "РЕЖИМ РАБОТЫ",
-      workingHoursValue: "Понедельник – Суббота: 09:00 – 19:00",
+      workingHoursValue: workingHoursText,
       whatsappCta: "WhatsApp",
     },
   }[language];
@@ -158,16 +171,16 @@ export function MapSection() {
                     </div>
                     <div className="space-y-0.5">
                       <a
-                        href="tel:+994507951787"
+                        href={`tel:${cleanPrimaryPhone}`}
                         className="block text-sm sm:text-base font-extrabold text-white hover:text-[#E5A83B] transition-colors"
                       >
-                        +994 50 795 17 87
+                        {primaryPhone}
                       </a>
                       <a
-                        href="tel:+994553951787"
+                        href={`tel:${cleanSecondaryPhone}`}
                         className="block text-sm sm:text-base font-extrabold text-white hover:text-[#E5A83B] transition-colors"
                       >
-                        +994 55 395 17 87
+                        {secondaryPhone}
                       </a>
                     </div>
                   </div>
@@ -193,7 +206,7 @@ export function MapSection() {
               <div className="space-y-2.5 pt-3.5 border-t border-white/15">
                 {/* 1. Green WhatsApp Button */}
                 <a
-                  href="https://wa.me/994507951787"
+                  href={`https://wa.me/${whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-full inline-flex items-center justify-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-sm sm:text-base py-3 px-4 rounded-xl shadow-md transition-all active:scale-[0.99]"
@@ -205,7 +218,7 @@ export function MapSection() {
                 {/* 2. Navigation Buttons */}
                 <div className="grid grid-cols-2 gap-2 pt-0.5">
                   <a
-                    href={GOOGLE_MAPS_LOCATION_URL}
+                    href={mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 bg-[#E5A83B] hover:bg-[#C88D25] text-[#1E2B3A] font-extrabold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-xs transition-all active:scale-[0.98] text-center"
@@ -214,7 +227,7 @@ export function MapSection() {
                     <span>{content.routeBtn}</span>
                   </a>
                   <a
-                    href={GOOGLE_MAPS_LOCATION_URL}
+                    href={mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl transition-all text-center"

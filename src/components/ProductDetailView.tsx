@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductItem } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
+import { useSiteData } from "@/context/SiteDataContext";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -32,8 +33,15 @@ export function ProductDetailView({
   relatedProducts,
 }: ProductDetailViewProps) {
   const { language, t } = useLanguage();
+  const { content } = useSiteData();
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || "");
   const [imageError, setImageError] = useState(false);
+
+  const primaryPhone = content.contacts?.phonePrimary || "+994 50 795 17 87";
+  const secondaryPhone = content.contacts?.phoneSecondary || "+994 55 395 17 87";
+  const cleanPrimaryPhone = primaryPhone.replace(/[^0-9+]/g, "");
+  const cleanSecondaryPhone = secondaryPhone.replace(/[^0-9+]/g, "");
+  const whatsappNumber = content.contacts?.whatsappNumber || "994507951787";
 
   const title = product.title[language] || product.title.az;
   const description = product.description[language] || product.description.az;
@@ -42,12 +50,12 @@ export function ProductDetailView({
   const categoryName = t.catalog.categories[product.category] || product.category;
 
   const whatsappMessage = `${t.catalog.whatsappOrderPrefix}\n• ${title}\n• ${t.productDetail.selectedSizePrefix}: ${selectedSize}`;
-  const whatsappUrl = `https://wa.me/994507951787?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     whatsappMessage
   )}`;
 
   const logoInquiryMessage = `Salam SUNPAK MMC! Mən "${title}" məhsulunun üzərinə öz şirkətimin loqosunun çap edilməsi barədə məlumat və qiymət təklifi almaq istəyirəm.`;
-  const logoInquiryUrl = `https://wa.me/994507951787?text=${encodeURIComponent(
+  const logoInquiryUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     logoInquiryMessage
   )}`;
 
@@ -342,18 +350,18 @@ export function ProductDetailView({
                 {/* Direct Phone Call Buttons */}
                 <div className="flex flex-col gap-2 pt-1">
                   <a
-                    href="tel:+994507951787"
+                    href={`tel:${cleanPrimaryPhone}`}
                     className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-black text-base sm:text-base py-3.5 sm:py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
                   >
                     <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
-                    <span>+994 50 795 17 87</span>
+                    <span>{primaryPhone}</span>
                   </a>
                   <a
-                    href="tel:+994553951787"
+                    href={`tel:${cleanSecondaryPhone}`}
                     className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-black text-base sm:text-base py-3.5 sm:py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
                   >
                     <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
-                    <span>+994 55 395 17 87</span>
+                    <span>{secondaryPhone}</span>
                   </a>
                 </div>
               </div>

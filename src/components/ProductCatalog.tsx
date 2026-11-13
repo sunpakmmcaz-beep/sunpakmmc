@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import { CategoryId } from "@/i18n/translations";
-import { products } from "@/data/products";
+import { useSiteData } from "@/context/SiteDataContext";
 import { ProductCard } from "@/components/ProductCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import {
@@ -27,6 +27,7 @@ const CATEGORIES: { id: CategoryId; icon: React.ComponentType<{ className?: stri
 
 export function ProductCatalog() {
   const { language, t } = useLanguage();
+  const { products } = useSiteData();
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>("all");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -44,7 +45,7 @@ export function ProductCatalog() {
         item.sizes.some((s) => s.toLowerCase().includes(q))
       );
     });
-  }, [selectedCategory, searchQuery, language]);
+  }, [selectedCategory, searchQuery, language, products]);
 
   return (
     <section id="products" className="py-20 bg-white border-b border-[#EAE2D5]">

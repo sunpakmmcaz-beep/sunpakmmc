@@ -2,14 +2,16 @@
 
 import React, { useState } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { faqs } from "@/data/faqs";
+import { useSiteData } from "@/context/SiteDataContext";
 import { ChevronDown, HelpCircle } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function FaqSection() {
   const { language } = useLanguage();
+  const { faqs, content } = useSiteData();
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const whatsappNumber = content.contacts?.whatsappNumber || "994507951787";
 
   const titles = {
     az: {
@@ -113,7 +115,7 @@ export function FaqSection() {
               {titles.moreQuestions}
             </div>
             <a
-              href="https://wa.me/994507951787?text=Salam%20SUNPAK%20MMC!%20Sual%C4%B1m%20var:"
+              href={`https://wa.me/${whatsappNumber}?text=Salam%20SUNPAK%20MMC!%20Sual%C4%B1m%20var:`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-md shrink-0 active:scale-[0.99]"

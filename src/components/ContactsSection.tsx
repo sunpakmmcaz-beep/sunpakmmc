@@ -6,9 +6,11 @@ import { CategoryId } from "@/i18n/translations";
 import { ChevronDown, Check } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { useSiteData } from "@/context/SiteDataContext";
 
 export function ContactsSection() {
   const { t } = useLanguage();
+  const { content } = useSiteData();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [category, setCategory] = useState<CategoryId>("coffee-cups");
@@ -48,8 +50,10 @@ export function ContactsSection() {
       `• Qeyd: ${notes || "-"}`,
     ].join("\n");
 
+    const whatsappNum = content.contacts?.whatsappNumber || "994507951787";
+
     window.open(
-      `https://wa.me/994507951787?text=${encodeURIComponent(message)}`,
+      `https://wa.me/${whatsappNum}?text=${encodeURIComponent(message)}`,
       "_blank",
       "noopener,noreferrer"
     );

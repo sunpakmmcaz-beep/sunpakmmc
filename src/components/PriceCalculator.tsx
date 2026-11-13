@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useSiteData } from "@/context/SiteDataContext";
 import { Calculator, Check, Info, ChevronDown } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
@@ -85,6 +86,7 @@ const RATES: ProductRate[] = [
 
 export function PriceCalculator() {
   const { language } = useLanguage();
+  const { content } = useSiteData();
   const [selectedProduct, setSelectedProduct] = useState<string>("cup-single");
   const [quantity, setQuantity] = useState<number>(3000);
   const [colorsCount, setColorsCount] = useState<number>(0);
@@ -214,8 +216,10 @@ export function PriceCalculator() {
       `Zəhmət olmasa bu sifariş üzrə rəsmi qiymət təklifini təsdiqləyin.`,
     ].join("\n");
 
+    const whatsappNum = content.contacts?.whatsappNumber || "994507951787";
+
     window.open(
-      `https://wa.me/994507951787?text=${encodeURIComponent(message)}`,
+      `https://wa.me/${whatsappNum}?text=${encodeURIComponent(message)}`,
       "_blank",
       "noopener,noreferrer"
     );

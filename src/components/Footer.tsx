@@ -3,11 +3,20 @@
 import React from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
-import { MapPin, Phone } from "lucide-react";
+import { useSiteData } from "@/context/SiteDataContext";
+import { MapPin, Phone, Lock } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export function Footer() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const { content } = useSiteData();
+
+  const primaryPhone = content.contacts?.phonePrimary || "+994 50 795 17 87";
+  const secondaryPhone = content.contacts?.phoneSecondary || "+994 55 395 17 87";
+  const cleanPrimaryPhone = primaryPhone.replace(/[^0-9+]/g, "");
+  const cleanSecondaryPhone = secondaryPhone.replace(/[^0-9+]/g, "");
+  const whatsappNumber = content.contacts?.whatsappNumber || "994507951787";
+  const addressText = content.contacts?.address?.[language] || t.contacts.locationValue;
 
   return (
     <>
@@ -108,22 +117,22 @@ export function Footer() {
               </h4>
               <div className="flex items-center gap-2.5 text-sm text-white">
                 <MapPin className="w-4 h-4 text-[#E5A83B] shrink-0" />
-                <span>{t.contacts.locationValue}</span>
+                <span>{addressText}</span>
               </div>
               <div className="flex items-center gap-2.5 text-sm text-white">
                 <Phone className="w-4 h-4 text-[#E5A83B] shrink-0" />
                 <div className="flex flex-col gap-0.5">
-                  <a href="tel:+994507951787" className="hover:text-[#E5A83B]">
-                    +994 50 795 17 87
+                  <a href={`tel:${cleanPrimaryPhone}`} className="hover:text-[#E5A83B] transition-colors">
+                    {primaryPhone}
                   </a>
-                  <a href="tel:+994553951787" className="hover:text-[#E5A83B]">
-                    +994 55 395 17 87
+                  <a href={`tel:${cleanSecondaryPhone}`} className="hover:text-[#E5A83B] transition-colors">
+                    {secondaryPhone}
                   </a>
                 </div>
               </div>
               <div className="pt-2">
                 <a
-                  href="https://wa.me/994507951787"
+                  href={`https://wa.me/${whatsappNumber}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all active:scale-[0.99]"
@@ -139,8 +148,19 @@ export function Footer() {
             <div>
               © {new Date().getFullYear()} SUNPAK MMC. {t.footer.rights}
             </div>
-            <div className="text-[#E5A83B] font-medium">
-              {t.footer.madeInBaku}
+            <div className="flex items-center gap-4">
+              <span className="text-[#E5A83B] font-medium">
+                {t.footer.madeInBaku}
+              </span>
+              <span className="text-slate-600">·</span>
+              <a
+                href="/admin"
+                className="inline-flex items-center gap-1 text-slate-500 hover:text-[#E5A83B] transition-colors"
+                title="İdarəetmə Paneli (Admin)"
+              >
+                <Lock className="w-3 h-3" />
+                <span>Admin</span>
+              </a>
             </div>
           </div>
         </div>
@@ -148,7 +168,7 @@ export function Footer() {
 
       {/* Floating WhatsApp Direct Integration Button */}
       <a
-        href="https://wa.me/994507951787"
+        href={`https://wa.me/${whatsappNumber}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp Order"

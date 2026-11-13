@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { useSiteData } from "@/context/SiteDataContext";
 
 const HERO_ITEMS = [
   {
@@ -52,6 +53,18 @@ const HERO_ITEMS = [
 
 export function Hero() {
   const { language, t } = useLanguage();
+  const { content } = useSiteData();
+
+  const heroBadge = content.hero?.badge?.[language] || t.hero.badge;
+  const heroHeadline = content.hero?.title?.[language] || t.hero.headline;
+  const heroSubheadline = content.hero?.subtitle?.[language] || t.hero.subheadline;
+  const heroCatalogBtn = content.hero?.catalogBtn?.[language] || t.hero.viewProductsBtn;
+  const heroCalcBtn = content.hero?.calcBtn?.[language] || t.hero.orderLogoBtn;
+
+  const statProd = content.hero?.stats?.dailyProduction;
+  const statClients = content.hero?.stats?.corporateClients;
+  const statDelivery = content.hero?.stats?.deliveryHours;
+  const statQuality = content.hero?.stats?.foodSafety;
 
   return (
     <section
@@ -65,19 +78,19 @@ export function Hero() {
           <div className="order-2 lg:order-1 lg:col-span-6 space-y-6 text-left w-full">
             <ScrollReveal delay={50} direction="up" distance={15}>
               <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-bold tracking-wider uppercase">
-                {t.hero.badge}
+                {heroBadge}
               </span>
             </ScrollReveal>
 
             <ScrollReveal delay={120} direction="up" distance={20}>
               <h1 className="text-3xl sm:text-5xl lg:text-5xl font-black text-[#2B3A4E] tracking-tight leading-[1.15]">
-                {t.hero.headline}
+                {heroHeadline}
               </h1>
             </ScrollReveal>
 
             <ScrollReveal delay={180} direction="up" distance={20}>
               <p className="text-base sm:text-lg text-slate-700 leading-relaxed max-w-xl font-normal">
-                {t.hero.subheadline}
+                {heroSubheadline}
               </p>
             </ScrollReveal>
 
@@ -88,7 +101,7 @@ export function Hero() {
                   href="#products"
                   className="inline-flex items-center justify-center gap-2.5 bg-[#2B3A4E] hover:bg-[#E5A83B] hover:text-[#1E2B3A] text-white font-bold text-sm sm:text-base px-7 py-4 rounded-xl shadow-md transition-all group"
                 >
-                  <span>{t.hero.viewProductsBtn}</span>
+                  <span>{heroCatalogBtn}</span>
                   <ArrowRight className="w-4 h-4 text-[#E5A83B] group-hover:text-[#1E2B3A] group-hover:translate-x-1 transition-transform" />
                 </a>
 
@@ -97,7 +110,7 @@ export function Hero() {
                   className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FAF3E3] text-[#2B3A4E] border-2 border-[#E5A83B] font-bold text-sm sm:text-base px-6 py-4 rounded-xl transition-all shadow-xs"
                 >
                   <Sparkles className="w-4 h-4 text-[#E5A83B]" />
-                  <span>{t.hero.orderLogoBtn}</span>
+                  <span>{heroCalcBtn}</span>
                 </a>
               </div>
             </ScrollReveal>
@@ -107,37 +120,37 @@ export function Hero() {
               <div className="pt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="bg-white/95 p-4 rounded-2xl border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-colors">
                   <div className="text-2xl font-black text-[#2B3A4E]">
-                    {t.hero.stats.production.value}
+                    {statProd?.value || t.hero.stats.production.value}
                   </div>
                   <div className="text-xs font-bold text-[#C88D25] mt-0.5">
-                    {t.hero.stats.production.label}
+                    {statProd?.label?.[language] || t.hero.stats.production.label}
                   </div>
                 </div>
 
                 <div className="bg-white/95 p-4 rounded-2xl border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-colors">
                   <div className="text-2xl font-black text-[#2B3A4E]">
-                    {t.hero.stats.clients.value}
+                    {statClients?.value || t.hero.stats.clients.value}
                   </div>
                   <div className="text-xs font-bold text-[#C88D25] mt-0.5">
-                    {t.hero.stats.clients.label}
+                    {statClients?.label?.[language] || t.hero.stats.clients.label}
                   </div>
                 </div>
 
                 <div className="bg-white/95 p-4 rounded-2xl border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-colors">
                   <div className="text-2xl font-black text-[#2B3A4E]">
-                    {t.hero.stats.delivery.value}
+                    {statDelivery?.value || t.hero.stats.delivery.value}
                   </div>
                   <div className="text-xs font-bold text-[#C88D25] mt-0.5">
-                    {t.hero.stats.delivery.label}
+                    {statDelivery?.label?.[language] || t.hero.stats.delivery.label}
                   </div>
                 </div>
 
                 <div className="bg-white/95 p-4 rounded-2xl border border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-colors">
                   <div className="text-2xl font-black text-[#2B3A4E]">
-                    {t.hero.stats.quality.value}
+                    {statQuality?.value || t.hero.stats.quality.value}
                   </div>
                   <div className="text-xs font-bold text-[#C88D25] mt-0.5">
-                    {t.hero.stats.quality.label}
+                    {statQuality?.label?.[language] || t.hero.stats.quality.label}
                   </div>
                 </div>
               </div>

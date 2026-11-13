@@ -1,0 +1,74 @@
+"use client";
+
+import React, { createContext, useContext, useState, useEffect } from "react";
+import { defaultSiteContent, SiteContent } from "@/lib/defaultContent";
+import { ProductItem } from "@/data/products";
+import { FaqItem } from "@/data/faqs";
+
+interface SiteDataContextType {
+  content: SiteContent;
+  products: ProductItem[];
+  faqs: FaqItem[];
+  isLoading: boolean;
+  refreshContent: () => Promise<void>;
+  updateLocalContent: (newContent: Partial<SiteContent>) => void;
+}
+
+const SiteDataContext = createContext<SiteDataContextType | undefined>(undefined);
+
+export function SiteDataProvider({ children }: { children: React.ReactNode }) {
+  const [content, setContent] = useState<SiteContent>(defaultSiteContent);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const fetchContent = async () => {
+    try {
+      setIsLoading(true);
+      const res = await fetch("/api/content", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.contacts) {
+          setContent(data);
+        }
+      }
+    } catch (err) {
+      console.warn("Could not fetch remote content, using defaults:", err);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchContent();
+  }, []);
+
+  const updateLocalContent = (newContent: Partial<SiteContent>) => {
+    setContent((prev) => ({
+      ...prev,
+      ...newContent,
+    }));
+  };
+
+  return (
+    <SiteDataContext.Provider
+      value={{
+        content,
+        products: content.products || defaultSiteContent.products,
+        faqs: content.faqs || defaultSiteContent.faqs,
+        isLoading,
+        refreshContent: fetchContent,
+        updateLocalContent,
+      }}
+    >
+      {children}
+    </SiteDataContext.Provider>
+  );
+}
+
+export function useSiteData() {
+  const ctx = useContext(SiteDataContext);
+  if (!ctx) {
+    throw new Error("useSiteData must be used within a SiteDataProvider");
+  }
+  return ctx;
+}
+
