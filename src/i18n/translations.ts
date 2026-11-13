@@ -694,7 +694,7 @@ export const translations: Record<Language, TranslationContent> = {
       },
       sizeLabel: "Выбор размера / объема:",
       minOrderLabel: "Форма продажи:",
-      customLogoAvailable: "С логотипом / Без печати",
+      customLogoAvailable: "С лого / Без печати",
       inStockWholesaleRetail: "Оптом и в розницу",
       orderBtn: "Заказать",
       whatsappOrderPrefix: "Здравствуйте, SUNPAK MMC! Я хочу заказать этот товар:",

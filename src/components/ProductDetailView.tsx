@@ -109,7 +109,7 @@ export function ProductDetailView({
                   )}
 
                   {product.customLogo && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black bg-white/95 text-[#C88D25] border border-[#E5A83B]/40 shadow-sm backdrop-blur-xs">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black bg-white/95 text-[#C88D25] border border-[#E5A83B]/40 shadow-sm backdrop-blur-xs whitespace-nowrap shrink-0">
                       <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
                       {t.catalog.customLogoAvailable}
                     </span>

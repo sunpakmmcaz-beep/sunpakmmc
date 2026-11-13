@@ -48,7 +48,7 @@ export function ProductCard({ product }: ProductCardProps) {
           )}
 
           {product.customLogo && (
-            <span className="inline-flex items-center gap-1 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full text-xs sm:text-[11px] font-bold bg-white/95 backdrop-blur-xs text-[#C88D25] border border-[#E5A83B]/40 shadow-xs">
+            <span className="inline-flex items-center gap-1 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full text-xs sm:text-[11px] font-bold bg-white/95 backdrop-blur-xs text-[#C88D25] border border-[#E5A83B]/40 shadow-xs whitespace-nowrap shrink-0">
               <Sparkles className="w-3.5 h-3.5 sm:w-3 sm:h-3 text-[#E5A83B]" />
               {t.catalog.customLogoAvailable}
             </span>
