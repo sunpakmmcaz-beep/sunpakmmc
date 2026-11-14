@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
 import {
@@ -12,15 +11,15 @@ import {
   ShoppingCart,
   Calculator,
   Sparkles,
-  CheckCircle2,
   Check,
 } from "lucide-react";
 
-interface HeroSlide {
+interface HeroBannerSlide {
   id: string;
   sku: string;
   productId: string;
   price: number;
+  bannerImage: string;
   badge: {
     az: string;
     en: string;
@@ -36,22 +35,21 @@ interface HeroSlide {
     en: string;
     ru: string;
   };
-  mainImage: string;
-  secondaryImage?: string;
-  features: {
-    az: string[];
-    en: string[];
-    ru: string[];
+  tagline: {
+    az: string;
+    en: string;
+    ru: string;
   };
   targetAnchor: string;
 }
 
-const HERO_SLIDES: HeroSlide[] = [
+const HERO_SLIDES: HeroBannerSlide[] = [
   {
-    id: "all-packaging",
+    id: "banner-assortment",
     sku: "3738",
     productId: "12oz-coffee-cup-logo",
     price: 0.065,
+    bannerImage: "/images/hero-banner-assortment.jpg",
     badge: {
       az: "İstehsalat və Topdan Satış • Bakı",
       en: "Manufacturing & Wholesale • Baku",
@@ -63,28 +61,27 @@ const HERO_SLIDES: HeroSlide[] = [
       ru: "ПОЛНЫЕ РЕШЕНИЯ УПАКОВКИ ДЛЯ ВАШЕГО БИЗНЕСА",
     },
     description: {
-      az: "Qəhvəxanalar, restoranlar və fast-food brendləri üçün birbaşa fabrikdən kağız stəkanlar, pizza və burger qutuları, kraft çantalar. Fərdi loqo çapı və Bakı daxili operativ çatdırılma.",
-      en: "Paper cups, pizza & burger boxes, kraft bags directly from the factory for cafes and restaurants. Custom logo printing and fast Baku delivery.",
-      ru: "Бумажные стаканы, коробки для пиццы и бургеров, крафт-пакеты напрямую от производителя для кофеен и ресторанов. Фирменная печать логотипа и быстрая доставка по Баку.",
+      az: "Restoranlar, kafelər və çatdırılma xidmətləri üçün kağız stəkanlar, pizza və burger qutuları, kraft paketlər birbaşa fabrikdən.",
+      en: "Disposable paper cups, pizza and burger boxes, kraft bags directly from the manufacturer for restaurants, cafes and delivery.",
+      ru: "Бумажные стаканы, коробки для пиццы и бургеров, крафт-пакеты напрямую от производителя для ресторанов, кофеен и доставки.",
     },
-    mainImage: "/images/products/hero-coffee-white.jpg",
-    secondaryImage: "/images/products/hero-pizza-white.jpg",
-    features: {
-      az: ["Fabrik Qiymətləri", "Qida Sertifikatı", "Fərdi Loqo Çapı"],
-      en: ["Factory Direct", "Food-Grade Certified", "Custom Logo Print"],
-      ru: ["Фабричные цены", "Пищевой сертификат", "Печать логотипа"],
+    tagline: {
+      az: "Fabrik Qiymətləri • Qida Sertifikatı • Fərdi Loqo Çapı",
+      en: "Factory Prices • Food-Grade • Custom Logo Print",
+      ru: "Фабричные цены • Пищевой сертификат • Своя печать",
     },
     targetAnchor: "#bestsellers",
   },
   {
-    id: "coffee-cups-custom",
+    id: "banner-coffee",
     sku: "3737",
     productId: "double-wall-kraft-cup",
     price: 0.11,
+    bannerImage: "/images/hero-banner-coffee.jpg",
     badge: {
-      az: "Fərdi Brendinq • Qəhvəxana Həlləri",
-      en: "Custom Branding • Coffee Solutions",
-      ru: "Фирменный Брендинг • Для Кофеен",
+      az: "Qəhvəxanalar Üçün • Fərdi Loqo Çapı",
+      en: "For Artisan Cafes • Custom Logo Printing",
+      ru: "Для Кофеен • Фирменная Печать Логотипа",
     },
     headline: {
       az: "FƏRDİ LOQOLU VƏ İKİQATLI KOFE STƏKANLARI",
@@ -92,24 +89,23 @@ const HERO_SLIDES: HeroSlide[] = [
       ru: "КОФЕЙНЫЕ СТАКАНЫ С ЛОГОТИПОМ И DOUBLE-WALL",
     },
     description: {
-      az: "Əli yandırmayan termo ikiqat stəkanlar (Double Wall) və parlaq rəngli fleksopənah çap. 100% sızdırmazlıq və Avropa keyfiyyətli qida kartonu.",
-      en: "Heat-insulated Double Wall paper cups and vivid full-color printing. 100% leak-proof and European-grade virgin paperboard.",
-      ru: "Термостойкие двухслойные стаканы (Double Wall), не обжигающие руки, и яркая полноцветная печать. 100% герметичность и сертифицированный пищевой картон.",
+      az: "Əli yandırmayan termo ikiqat stəkanlar (Double Wall) və parlaq rəngli fleksopənah çap. 100% sızdırmazlıq və yüksək sıxlıqlı karton.",
+      en: "Heat-insulated Double Wall paper cups with vivid branding. 100% leak-proof European food-grade paperboard.",
+      ru: "Термостойкие двухслойные стаканы, не обжигающие руки, и яркая полноцветная печать логотипа. 100% герметичность.",
     },
-    mainImage: "/images/products/double-wall-white.jpg",
-    secondaryImage: "/images/products/ripple-wall-white.jpg",
-    features: {
-      az: ["Əli Yandırmayan Termo", "Sızdırmaz PE Qat", "500 ədəddən loqo"],
-      en: ["Heat-Insulated Wall", "Leakproof PE Lining", "Custom print from 500 pcs"],
-      ru: ["Не обжигает руки", "Надежная ламинация", "Печать от 500 шт."],
+    tagline: {
+      az: "Termo İkiqat • Sızdırmaz PE Qat • 500 ədəddən",
+      en: "Thermo Insulated • Leakproof • From 500 pcs",
+      ru: "Термозащита • Надежная ламинация • От 500 шт.",
     },
     targetAnchor: "#products",
   },
   {
-    id: "fast-food-pizza",
+    id: "banner-fastfood",
     sku: "3742",
     productId: "custom-pizza-box",
     price: 0.19,
+    bannerImage: "/images/hero-banner-fastfood.jpg",
     badge: {
       az: "Restoran və Çatdırılma Qablaşdırması",
       en: "Restaurant & Delivery Packaging",
@@ -121,24 +117,23 @@ const HERO_SLIDES: HeroSlide[] = [
       ru: "ВЕНТИЛИРУЕМЫЕ КОРОБКИ ДЛЯ ПИЦЦЫ И ФАСТ-ФУДА",
     },
     description: {
-      az: "Ventilyasiyalı xüsusi quruluşu ilə pizzanın və yeməklərin xırçıltısını və istiliyini qoruyur. Ağır yüklərə davamlı möhkəm karton və fərdi dizayn.",
-      en: "Engineered ventilation flaps that keep pizzas crisp and fresh during delivery across the city. Sturdy corrugated board and full custom graphics.",
-      ru: "Специальные вентиляционные клапаны сохраняют температуру и хрустящую корочку пиццы при доставке. Плотный микрогофрокартон и индивидуальный дизайн.",
+      az: "Ventilyasiyalı xüsusi quruluşu ilə pizzanın və yeməklərin xırçıltısını və istiliyini şəhər boyu çatdırılmada qoruyan möhkəm qutular.",
+      en: "Engineered ventilation flaps that keep pizzas and burgers hot and crisp during city-wide delivery.",
+      ru: "Вентиляционные клапаны сохраняют температуру и хрустящую корочку пиццы и бургеров при доставке по Баку.",
     },
-    mainImage: "/images/products/hero-pizza-white.jpg",
-    secondaryImage: "/images/products/burger-box-white.jpg",
-    features: {
-      az: ["Ventilyasiyalı Klapanlar", "Yağa Davamlı Qat", "İstiliyi Qoruyur"],
-      en: ["Ventilation Flaps", "Grease-Resistant", "Retains Heat"],
-      ru: ["Клапаны вентиляции", "Жиростойкий слой", "Держит тепло"],
+    tagline: {
+      az: "Ventilyasiyalı • Yağa Davamlı • İstiliyi Qoruyur",
+      en: "Ventilated • Grease-Proof • Retains Heat",
+      ru: "Клапаны вентиляции • Жиростойкость • Держит тепло",
     },
     targetAnchor: "#products",
   },
   {
-    id: "kraft-bags-collection",
+    id: "banner-bags",
     sku: "3745",
     productId: "kraft-bag-twisted",
     price: 0.18,
+    bannerImage: "/images/hero-banner-bags.jpg",
     badge: {
       az: "100% Ekoloji Təmiz • Kraft Çantalar",
       en: "100% Eco-Friendly • Kraft Bags",
@@ -150,16 +145,14 @@ const HERO_SLIDES: HeroSlide[] = [
       ru: "КРАФТ-ПАКЕТЫ С КРУЧЕНЫМИ РУЧКАМИ",
     },
     description: {
-      az: "Ağır çəkilərə davamlı gücləndirilmiş burulmuş saplar, geniş həcmli altlıq və butiklər, kafelər və supermarketlər üçün premium görünüş.",
-      en: "Reinforced twisted paper handles engineered to carry heavy loads, wide stable flat bottom, and premium aesthetic for boutiques and takeaway cafes.",
-      ru: "Усиленные крученые ручки, выдерживающие значительный вес, широкое устойчивое дно и презентабельный вид для бутиков, кафе и ресторанов.",
+      az: "Ağır çəkilərə davamlı burulmuş möhkəm saplar, geniş həcmli altlıq və butiklər, restoranlar üçün premium ekoloji görünüş.",
+      en: "Heavy-duty twisted paper handles, wide stable base, and premium eco-friendly aesthetic for boutiques and takeaways.",
+      ru: "Усиленные крученые ручки, выдерживающие большой вес, устойчивое дно и презентабельный вид для бутиков и ресторанов.",
     },
-    mainImage: "/images/products/hero-bag-white.jpg",
-    secondaryImage: "/images/products/kraft-bag-flat-white.jpg",
-    features: {
-      az: ["15 kq-a qədər davamlı", "Təbii Kraft Rəngi", "İki tərəfli loqo"],
-      en: ["Supports up to 15kg", "Natural Kraft Fiber", "Two-sided logo print"],
-      ru: ["Выдерживает до 15 кг", "Натуральный крафт", "Двусторонняя печать"],
+    tagline: {
+      az: "15 kq-a qədər davamlı • 100% Təbii Kraft • İki tərəfli loqo",
+      en: "Up to 15kg capacity • 100% Natural Kraft • 2-sided print",
+      ru: "До 15 кг нагрузки • Натуральный крафт • Двусторонняя печать",
     },
     targetAnchor: "#products",
   },
@@ -188,7 +181,7 @@ export function Hero() {
     if (isPaused) return;
     timerRef.current = setInterval(() => {
       nextSlide();
-    }, 5500);
+    }, 6000);
 
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
@@ -197,7 +190,7 @@ export function Hero() {
 
   const active = HERO_SLIDES[currentSlide];
 
-  const handleQuickAdd = (slide: HeroSlide) => {
+  const handleQuickAdd = (slide: HeroBannerSlide) => {
     addItem(
       {
         productId: slide.productId,
@@ -205,7 +198,7 @@ export function Hero() {
         title: slide.headline[language],
         price: slide.price,
         quantity: 1,
-        imageUrl: slide.mainImage,
+        imageUrl: slide.bannerImage,
         size: "Standard",
         customLogo: true,
       },
@@ -221,207 +214,143 @@ export function Hero() {
       id="home"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative overflow-hidden bg-gradient-to-b from-[#FAF8F5] via-[#F4EFE6] to-[#FAF8F5] py-8 sm:py-12 lg:py-14 border-b border-[#EAE2D5] select-none"
+      className="relative w-full overflow-hidden bg-[#FAF8F5] border-b border-[#EAE2D5] select-none"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        {/* Main Slide Card Container */}
-        <div className="relative min-h-[540px] sm:min-h-[500px] flex items-center">
-          <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Left Column: Headline, Description, Tags, CTAs */}
-            <div className="lg:col-span-6 space-y-5 text-left z-10">
-              {/* Category / Badge Pill */}
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1E2B3A] text-[#E5A83B] text-xs font-bold tracking-wider uppercase shadow-xs">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>{active.badge[language]}</span>
-                </span>
-                <span className="text-xs font-mono font-bold text-[#8A9BA8] bg-white px-2.5 py-1 rounded-full border border-[#EAE2D5]">
-                  #{active.sku}
-                </span>
-              </div>
+      {/* FULL-WIDTH WIDESCREEN BANNER STAGE */}
+      <div className="relative w-full h-[500px] sm:h-[540px] md:h-[580px] lg:h-[620px] overflow-hidden">
+        {/* Banner Images Layer with Crossfade */}
+        {HERO_SLIDES.map((slide, idx) => (
+          <div
+            key={slide.id}
+            className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${
+              idx === currentSlide ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+            }`}
+          >
+            {/* Widescreen Photography spanning full container */}
+            <Image
+              src={slide.bannerImage}
+              alt={slide.headline[language]}
+              fill
+              priority={idx === 0}
+              sizes="100vw"
+              className="object-cover object-center lg:object-right-center"
+            />
 
-              {/* Dynamic Headline with Transition */}
-              <h1 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[#1E2B3A] tracking-tight leading-[1.12] min-h-[80px] sm:min-h-[110px] transition-all duration-300">
-                {active.headline[language]}
-              </h1>
+            {/* Gradient Overlay for Text Readability on Left Side */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5]/98 via-[#FAF8F5]/90 sm:via-[#FAF8F5]/75 to-transparent w-full lg:w-3/5" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#FAF8F5]/50 via-transparent to-transparent" />
+          </div>
+        ))}
 
-              {/* Description */}
-              <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-xl font-normal min-h-[60px] sm:min-h-[70px]">
-                {active.description[language]}
-              </p>
+        {/* Floating Content Overlay Container */}
+        <div className="relative z-20 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center">
+          <div className="max-w-2xl space-y-4 sm:space-y-6 text-left py-6">
+            {/* Category Pill & SKU Badge */}
+            <div className="flex items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1E2B3A] text-[#E5A83B] text-xs font-bold tracking-wider uppercase shadow-xs">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{active.badge[language]}</span>
+              </span>
 
-              {/* Key Features Row */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                {active.features[language].map((feat, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-1.5 text-xs font-bold text-[#1E2B3A] bg-white/90 px-3 py-1.5 rounded-xl border border-[#EAE2D5] shadow-2xs"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#1FA65D] shrink-0" />
-                    <span>{feat}</span>
-                  </div>
-                ))}
-              </div>
-
-              {/* Action Buttons: "Daha ətraflı", "Səbətə at", "Kalkulyator" */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <a
-                  href={active.targetAnchor}
-                  className="inline-flex items-center justify-center gap-2 bg-[#1FA65D] hover:bg-[#18854A] text-white font-bold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-md transition-all group"
-                >
-                  <span>
-                    {language === "az" ? "Daha ətraflı" : language === "ru" ? "Подробнее" : "Learn More"}
-                  </span>
-                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => handleQuickAdd(active)}
-                  className={`inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-all cursor-pointer shadow-xs ${
-                    addedItem === active.id
-                      ? "bg-[#1FA65D] text-white"
-                      : "bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white"
-                  }`}
-                >
-                  {addedItem === active.id ? (
-                    <>
-                      <Check className="w-4 h-4" />
-                      <span>{language === "az" ? "Səbətdə!" : language === "ru" ? "В корзине!" : "In Cart!"}</span>
-                    </>
-                  ) : (
-                    <>
-                      <ShoppingCart className="w-4 h-4" />
-                      <span>{language === "az" ? "Səbətə at" : language === "ru" ? "В корзину" : "Add to Cart"}</span>
-                    </>
-                  )}
-                </button>
-
-                <a
-                  href="#calculator"
-                  className="inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FAF8F5] text-[#1E2B3A] border border-[#1E2B3A]/30 font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition-all shadow-2xs"
-                >
-                  <Calculator className="w-4 h-4 text-[#C88D25]" />
-                  <span>{language === "az" ? "Kalkulyator" : language === "ru" ? "Калькулятор" : "Calculator"}</span>
-                </a>
-              </div>
+              <span className="bg-[#C93B2B] text-white text-xs font-mono font-bold px-2.5 py-1 rounded-md shadow-2xs">
+                #{active.sku}
+              </span>
             </div>
 
-            {/* Right Column: Hero Showcase Visual with Dual Image Floating Stage */}
-            <div className="lg:col-span-6 w-full relative">
-              <div className="relative w-full h-[320px] sm:h-[400px] lg:h-[430px] rounded-3xl bg-white border-2 border-[#EAE2D5] shadow-xl p-4 sm:p-6 flex flex-col justify-between overflow-hidden group">
-                {/* Floating Badges */}
-                <div className="flex items-center justify-between z-10">
-                  <div className="flex items-center gap-2">
-                    <span className="bg-[#C93B2B] text-white text-xs font-mono font-bold px-3 py-1 rounded-lg shadow-sm">
-                      #{active.sku}
-                    </span>
-                    <span className="bg-[#E8F7EE] text-[#1FA65D] text-xs font-bold px-3 py-1 rounded-lg border border-[#1FA65D]/30">
-                      {language === "az" ? "Anbarda mövcuddur" : language === "ru" ? "В наличии на складе" : "In Stock"}
-                    </span>
-                  </div>
+            {/* Headline */}
+            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-5.5xl font-black text-[#1E2B3A] tracking-tight leading-[1.12]">
+              {active.headline[language]}
+            </h1>
 
-                  <div className="text-right">
-                    <span className="text-[10px] text-[#8A9BA8] block font-bold uppercase tracking-wider">
-                      {language === "az" ? "Qiymət" : language === "ru" ? "Цена" : "Price"}
-                    </span>
-                    <span className="text-base sm:text-lg font-black text-[#1E2B3A]">
-                      ~ {active.price.toFixed(3)} ₼
-                    </span>
-                  </div>
-                </div>
+            {/* Description */}
+            <p className="text-sm sm:text-base md:text-lg text-slate-700 leading-relaxed max-w-xl font-normal">
+              {active.description[language]}
+            </p>
 
-                {/* Central High-Res Product Visual Stage */}
-                <div className="relative w-full flex-1 flex items-center justify-center my-2">
-                  <div className="relative w-full h-full max-h-[280px] transition-transform duration-500 group-hover:scale-104">
-                    <Image
-                      key={active.mainImage}
-                      src={active.mainImage}
-                      alt={active.headline[language]}
-                      fill
-                      priority
-                      sizes="(max-width: 768px) 100vw, 550px"
-                      className="object-contain p-2"
-                    />
-                  </div>
-                </div>
+            {/* Tagline / Badges */}
+            <div className="text-xs sm:text-sm font-bold text-[#C88D25] flex items-center gap-2">
+              <span>{active.tagline[language]}</span>
+            </div>
 
-                {/* Bottom Thumbnail Strip for the 4 Slides */}
-                <div className="grid grid-cols-4 gap-2 pt-2 border-t border-[#F0EAE1] z-10">
-                  {HERO_SLIDES.map((slide, idx) => {
-                    const isSelected = idx === currentSlide;
-                    return (
-                      <button
-                        key={slide.id}
-                        type="button"
-                        onClick={() => setCurrentSlide(idx)}
-                        className={`p-1 rounded-xl border flex flex-col items-center justify-center transition-all cursor-pointer ${
-                          isSelected
-                            ? "bg-[#FAF8F5] border-[#1E2B3A] shadow-xs ring-2 ring-[#1E2B3A]/10 scale-102"
-                            : "bg-white border-[#EAE2D5] hover:border-slate-400 opacity-60 hover:opacity-100"
-                        }`}
-                      >
-                        <div className="relative w-10 h-10 sm:w-12 sm:h-12 overflow-hidden">
-                          <Image
-                            src={slide.mainImage}
-                            alt={slide.headline.az}
-                            fill
-                            sizes="48px"
-                            className="object-contain p-1"
-                          />
-                        </div>
-                        <span className="text-[9px] font-bold text-[#1E2B3A] truncate max-w-full px-1">
-                          #{slide.sku}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
+            {/* Action Buttons (Monopak Green Button + Cart + Calculator) */}
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href={active.targetAnchor}
+                className="inline-flex items-center justify-center gap-2 bg-[#1FA65D] hover:bg-[#18854A] text-white font-bold text-xs sm:text-base px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl shadow-md transition-all group cursor-pointer"
+              >
+                <span>
+                  {language === "az" ? "Daha ətraflı" : language === "ru" ? "Подробнее" : "Learn More"}
+                </span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+
+              <button
+                type="button"
+                onClick={() => handleQuickAdd(active)}
+                className={`inline-flex items-center justify-center gap-2 font-bold text-xs sm:text-sm px-5 sm:px-6 py-3.5 sm:py-4 rounded-xl transition-all cursor-pointer shadow-xs ${
+                  addedItem === active.id
+                    ? "bg-[#1FA65D] text-white"
+                    : "bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white"
+                }`}
+              >
+                {addedItem === active.id ? (
+                  <>
+                    <Check className="w-4 h-4" />
+                    <span>{language === "az" ? "Səbətdə!" : language === "ru" ? "В корзине!" : "In Cart!"}</span>
+                  </>
+                ) : (
+                  <>
+                    <ShoppingCart className="w-4 h-4" />
+                    <span>{language === "az" ? "Səbətə at" : language === "ru" ? "В корзину" : "Add to Cart"}</span>
+                  </>
+                )}
+              </button>
+
+              <a
+                href="#calculator"
+                className="hidden sm:inline-flex items-center justify-center gap-2 bg-white hover:bg-[#FAF8F5] text-[#1E2B3A] border-2 border-[#1E2B3A] font-bold text-xs sm:text-sm px-5 py-3.5 sm:py-4 rounded-xl transition-all shadow-xs"
+              >
+                <Calculator className="w-4 h-4 text-[#C88D25]" />
+                <span>{language === "az" ? "Kalkulyator" : language === "ru" ? "Калькулятор" : "Calculator"}</span>
+              </a>
             </div>
           </div>
         </div>
 
-        {/* Carousel Navigation Arrows (< and > on left & right) */}
+        {/* Circular Navigation Arrows at the screen edges (< and > Monopak Style) */}
         <button
           type="button"
           onClick={prevSlide}
           aria-label="Əvvəlki slayd"
-          className="absolute left-1 sm:left-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-white text-[#1E2B3A] border border-[#EAE2D5] shadow-lg flex items-center justify-center transition-all hover:scale-108 active:scale-95 cursor-pointer backdrop-blur-xs"
+          className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/85 hover:bg-white text-[#1E2B3A] border border-[#EAE2D5] shadow-xl flex items-center justify-center transition-all hover:scale-108 active:scale-95 cursor-pointer backdrop-blur-md"
         >
-          <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+          <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" />
         </button>
 
         <button
           type="button"
           onClick={nextSlide}
           aria-label="Növbəti slayd"
-          className="absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/95 hover:bg-white text-[#1E2B3A] border border-[#EAE2D5] shadow-lg flex items-center justify-center transition-all hover:scale-108 active:scale-95 cursor-pointer backdrop-blur-xs"
+          className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/85 hover:bg-white text-[#1E2B3A] border border-[#EAE2D5] shadow-xl flex items-center justify-center transition-all hover:scale-108 active:scale-95 cursor-pointer backdrop-blur-md"
         >
-          <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+          <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7" />
         </button>
 
-        {/* Bottom Pagination Dots & Counter */}
-        <div className="flex items-center justify-center gap-3 mt-6">
-          <div className="flex items-center gap-1.5">
-            {HERO_SLIDES.map((_, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => setCurrentSlide(idx)}
-                aria-label={`Slayd ${idx + 1}`}
-                className={`transition-all duration-300 rounded-full cursor-pointer ${
-                  idx === currentSlide
-                    ? "w-8 h-2.5 bg-[#1E2B3A]"
-                    : "w-2.5 h-2.5 bg-[#D5DCE4] hover:bg-[#8A9BA8]"
-                }`}
-              />
-            ))}
-          </div>
-
-          <span className="text-xs font-mono font-bold text-[#8A9BA8]">
-            0{currentSlide + 1} / 0{totalSlides}
-          </span>
+        {/* Bottom Pagination Dots & Live Pill Indicators */}
+        <div className="absolute bottom-5 left-0 right-0 z-30 flex items-center justify-center gap-2">
+          {HERO_SLIDES.map((_, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => setCurrentSlide(idx)}
+              aria-label={`Slayd ${idx + 1}`}
+              className={`transition-all duration-300 rounded-full cursor-pointer ${
+                idx === currentSlide
+                  ? "w-8 h-2.5 bg-[#1E2B3A] shadow-xs"
+                  : "w-2.5 h-2.5 bg-slate-400/60 hover:bg-[#1E2B3A]/60"
+              }`}
+            />
+          ))}
         </div>
       </div>
     </section>

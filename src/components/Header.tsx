@@ -15,25 +15,55 @@ import {
   LayoutGrid,
   Sparkles,
   ArrowRight,
+  Package,
+  Coffee,
+  UtensilsCrossed,
+  ShoppingBag,
+  CupSoda,
+  Layers,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useSiteData } from "@/context/SiteDataContext";
 import { useCart } from "@/context/CartContext";
 import { products, ProductItem } from "@/data/products";
 
-const LANGUAGES: { code: Language; label: string; flag: string }[] = [
-  { code: "az", label: "AZ", flag: "🇦🇿" },
-  { code: "en", label: "EN", flag: "🇬🇧" },
-  { code: "ru", label: "RU", flag: "🇷🇺" },
+const LANGUAGES: { code: Language; label: string }[] = [
+  { code: "az", label: "AZ" },
+  { code: "en", label: "EN" },
+  { code: "ru", label: "RU" },
 ];
 
 const CATEGORIES_LIST = [
-  { id: "all", name: { az: "Bütün məhsullar", en: "All Products", ru: "Все товары" }, icon: "📦" },
-  { id: "coffee-cups", name: { az: "Kofe və Çay stəkanları", en: "Coffee & Tea Cups", ru: "Кофейные стаканы" }, icon: "☕" },
-  { id: "fast-food", name: { az: "Fast-food qabları və qutuları", en: "Fast Food Packaging", ru: "Упаковка для фаст-фуда" }, icon: "🍔" },
-  { id: "kraft-bags", name: { az: "Kraft çantalar və paketlər", en: "Kraft Paper Bags", ru: "Крафт пакеты" }, icon: "🛍️" },
-  { id: "cold-cups", name: { az: "Soyuq içki stəkanları", en: "Cold Drink Cups", ru: "Стаканы для холодных напитков" }, icon: "🥤" },
-  { id: "accessories", name: { az: "Qapaqlar və Tutacaqlar", en: "Lids & Cup Holders", ru: "Крышки и капхолдеры" }, icon: "🏷️" },
+  {
+    id: "all",
+    name: { az: "Bütün məhsullar", en: "All Products", ru: "Все товары" },
+    Icon: Package,
+  },
+  {
+    id: "coffee-cups",
+    name: { az: "Kofe və Çay stəkanları", en: "Coffee & Tea Cups", ru: "Кофейные стаканы" },
+    Icon: Coffee,
+  },
+  {
+    id: "fast-food",
+    name: { az: "Fast-food qabları və qutuları", en: "Fast Food Packaging", ru: "Упаковка для фаст-фуда" },
+    Icon: UtensilsCrossed,
+  },
+  {
+    id: "kraft-bags",
+    name: { az: "Kraft çantalar və paketlər", en: "Kraft Paper Bags", ru: "Крафт пакеты" },
+    Icon: ShoppingBag,
+  },
+  {
+    id: "cold-cups",
+    name: { az: "Soyuq içki stəkanları", en: "Cold Drink Cups", ru: "Стаканы для холодных напитков" },
+    Icon: CupSoda,
+  },
+  {
+    id: "accessories",
+    name: { az: "Qapaqlar və Tutacaqlar", en: "Lids & Cup Holders", ru: "Крышки и капхолдеры" },
+    Icon: Layers,
+  },
 ];
 
 export function Header() {
@@ -148,7 +178,7 @@ export function Header() {
           />
         </a>
 
-        {/* Search Bar with Autocomplete (Monopak Style) */}
+        {/* Search Bar with Autocomplete */}
         <div ref={searchContainerRef} className="hidden md:flex flex-1 max-w-xl relative">
           <form
             onSubmit={(e) => {
@@ -216,7 +246,7 @@ export function Header() {
 
         {/* Right side controls: Language, Wishlist, Cart */}
         <div className="flex items-center gap-2 sm:gap-4 shrink-0">
-          {/* Language Switcher */}
+          {/* Clean Language Switcher */}
           <div className="flex items-center bg-[#F4EFE6] rounded-lg p-0.5 text-xs font-bold text-[#1E2B3A]">
             {LANGUAGES.map((lang) => (
               <button
@@ -233,7 +263,7 @@ export function Header() {
             ))}
           </div>
 
-          {/* Wishlist Button (Monopak Style) */}
+          {/* Wishlist Button */}
           <button
             onClick={() => setIsWishlistOpen(true)}
             className="relative flex items-center gap-2 px-2.5 py-2 rounded-lg text-[#1E2B3A] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
@@ -255,7 +285,7 @@ export function Header() {
             </div>
           </button>
 
-          {/* Cart Button (Monopak Style with Live Counter & Total AZN) */}
+          {/* Cart Button */}
           <button
             onClick={() => setIsCartOpen(true)}
             className="flex items-center gap-2.5 bg-[#FAF8F5] hover:bg-[#F2EDE4] border border-[#EAE2D5] px-3 sm:px-3.5 py-2 rounded-xl transition-all shadow-xs cursor-pointer group"
@@ -286,7 +316,7 @@ export function Header() {
         </div>
       </div>
 
-      {/* 3. NAVIGATION ROW WITH "BÜTÜN KATEQORİYALAR" (Monopak Red Dropdown + Menu Links) */}
+      {/* 3. NAVIGATION ROW WITH "BÜTÜN KATEQORİYALAR" (Red Dropdown + Menu Links) */}
       <div className="border-t border-[#EAE2D5] bg-[#FAF8F5] hidden lg:block">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-6">
@@ -307,20 +337,25 @@ export function Header() {
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${categoriesOpen ? "rotate-180" : ""}`} />
               </button>
 
-              {/* Category Dropdown Menu */}
+              {/* Category Dropdown Menu with Clean Minimalist Vector SVG Icons */}
               {categoriesOpen && (
-                <div className="absolute top-full left-0 w-72 bg-white rounded-b-xl shadow-2xl border border-[#EAE2D5] border-t-0 py-2 z-50">
-                  {CATEGORIES_LIST.map((cat) => (
-                    <a
-                      key={cat.id}
-                      href={`/#category-${cat.id}`}
-                      onClick={() => setCategoriesOpen(false)}
-                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#1E2B3A] hover:bg-[#FAF8F5] hover:text-[#C93B2B] font-semibold transition-colors"
-                    >
-                      <span className="text-base">{cat.icon}</span>
-                      <span>{cat.name[language]}</span>
-                    </a>
-                  ))}
+                <div className="absolute top-full left-0 w-80 bg-white rounded-b-xl shadow-2xl border border-[#EAE2D5] border-t-0 py-2.5 z-50">
+                  {CATEGORIES_LIST.map((cat) => {
+                    const Icon = cat.Icon;
+                    return (
+                      <a
+                        key={cat.id}
+                        href={`/#category-${cat.id}`}
+                        onClick={() => setCategoriesOpen(false)}
+                        className="flex items-center gap-3.5 px-4 py-2.5 text-sm text-[#1E2B3A] hover:bg-[#FAF8F5] hover:text-[#C93B2B] font-semibold transition-colors group"
+                      >
+                        <div className="w-8 h-8 rounded-lg bg-[#FAF8F5] group-hover:bg-[#F3EFE8] text-[#1E2B3A] group-hover:text-[#C93B2B] flex items-center justify-center transition-colors shrink-0 border border-[#EAE2D5]/70">
+                          <Icon className="w-4 h-4 text-[#C88D25] group-hover:text-[#C93B2B] transition-colors" />
+                        </div>
+                        <span>{cat.name[language]}</span>
+                      </a>
+                    );
+                  })}
                 </div>
               )}
             </div>
@@ -380,24 +415,28 @@ export function Header() {
             </button>
           </form>
 
-          {/* Mobile categories button */}
+          {/* Mobile categories header */}
           <div className="bg-[#C93B2B] text-white p-2.5 rounded-lg font-bold text-sm flex items-center justify-between">
             <span className="flex items-center gap-2">
               <LayoutGrid className="w-4 h-4" />
               {language === "az" ? "Kateqoriyalar" : language === "ru" ? "Категории" : "Categories"}
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-1.5 pl-2">
-            {CATEGORIES_LIST.map((cat) => (
-              <a
-                key={cat.id}
-                href={`/#category-${cat.id}`}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-xs text-[#5A6E82] hover:text-[#1E2B3A] py-1 font-medium"
-              >
-                {cat.icon} {cat.name[language]}
-              </a>
-            ))}
+          <div className="grid grid-cols-1 gap-1.5 pl-1">
+            {CATEGORIES_LIST.map((cat) => {
+              const Icon = cat.Icon;
+              return (
+                <a
+                  key={cat.id}
+                  href={`/#category-${cat.id}`}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center gap-2.5 text-xs text-[#5A6E82] hover:text-[#1E2B3A] py-1.5 font-semibold"
+                >
+                  <Icon className="w-4 h-4 text-[#C88D25]" />
+                  <span>{cat.name[language]}</span>
+                </a>
+              );
+            })}
           </div>
 
           <div className="border-t border-[#EAE2D5] pt-2 space-y-1">
