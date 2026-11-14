@@ -168,39 +168,40 @@ export function CartDrawer() {
       />
 
       {/* Cart Container: 
-          - On MOBILE: slides up from the BOTTOM (bottom sheet modal, rounded-t-3xl, 100% width, no side-overflow)
-          - On DESKTOP (md+): slides in from the RIGHT (side drawer)
+          Golden Ratio & Fibonacci Rhythm:
+          - Mobile: Bottom Sheet, max-h-[89vh], rounded-t-[34px], drag handle w-[55px] h-[5px]
+          - Desktop: Side Drawer, w-[420px], full height
       */}
       <div
-        className="fixed inset-x-0 bottom-0 z-[101] w-full max-h-[90vh] md:max-h-full md:inset-y-0 md:right-0 md:left-auto md:w-full md:max-w-md bg-white shadow-2xl flex flex-col rounded-t-3xl md:rounded-none border-t md:border-t-0 md:border-l border-[#EAE2D5] cart-bottom-sheet overflow-hidden"
+        className="fixed inset-x-0 bottom-0 z-[101] w-full max-h-[89vh] md:max-h-full md:inset-y-0 md:right-0 md:left-auto md:w-[420px] bg-white shadow-2xl flex flex-col rounded-t-[34px] md:rounded-none border-t md:border-t-0 md:border-l border-[#EAE2D5] cart-bottom-sheet overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Mobile drag handle bar */}
-        <div className="w-12 h-1.5 bg-[#D5DCE4] rounded-full mx-auto mt-2.5 mb-1 md:hidden shrink-0" />
+        {/* Mobile drag handle bar (Fibonacci: 55px width, 5px height, 8px margin) */}
+        <div className="w-[55px] h-[5px] bg-[#D5DCE4] rounded-full mx-auto my-[8px] md:hidden shrink-0" />
 
-        {/* Header */}
-        <div className="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-[#EAE2D5] flex items-center justify-between bg-[#FAF8F5] shrink-0">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-9 h-9 rounded-xl bg-[#2B3A4E] text-[#E5A83B] flex items-center justify-center font-bold shrink-0">
+        {/* Header (Fibonacci: px-[21px] sm:px-[34px], py-[13px] sm:py-[21px]) */}
+        <div className="px-[21px] sm:px-[34px] py-[13px] sm:py-[21px] border-b border-[#EAE2D5] flex items-center justify-between bg-[#FAF8F5] shrink-0">
+          <div className="flex items-center gap-[13px] min-w-0">
+            <div className="w-[42px] h-[42px] rounded-[13px] bg-[#2B3A4E] text-[#E5A83B] flex items-center justify-center font-bold shrink-0 shadow-xs">
               <ShoppingBag className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h2 className="text-base font-black text-[#2B3A4E] truncate">
+              <h2 className="text-[18px] sm:text-[21px] font-black text-[#2B3A4E] truncate leading-tight">
                 {t.title}
               </h2>
-              <p className="text-xs text-[#5A6E82] truncate">
+              <p className="text-[13px] font-semibold text-[#5A6E82] truncate mt-0.5">
                 {totalItems > 0 ? t.itemsCount(totalItems) : t.empty}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-1 shrink-0">
+          <div className="flex items-center gap-[8px] shrink-0">
             {items.length > 0 && (
               <button
                 type="button"
                 onClick={clearCart}
                 title={t.clearAll}
-                className="p-2 text-[#8A9BA8] hover:text-red-600 transition-colors cursor-pointer rounded-lg hover:bg-white"
+                className="p-[8px] text-[#8A9BA8] hover:text-red-600 transition-colors cursor-pointer rounded-[8px] hover:bg-white"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -208,7 +209,7 @@ export function CartDrawer() {
             <button
               type="button"
               onClick={() => setIsCartOpen(false)}
-              className="p-2 text-[#5A6E82] hover:text-[#2B3A4E] rounded-lg hover:bg-white transition-colors cursor-pointer"
+              className="p-[8px] text-[#5A6E82] hover:text-[#2B3A4E] rounded-[8px] hover:bg-white transition-colors cursor-pointer"
               aria-label="Bağla"
             >
               <X className="w-5 h-5" />
@@ -216,25 +217,25 @@ export function CartDrawer() {
           </div>
         </div>
 
-        {/* Items List */}
-        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-3">
+        {/* Items List (Fibonacci: px-[21px] sm:px-[34px], py-[21px], gap-[13px]) */}
+        <div className="flex-1 overflow-y-auto px-[21px] sm:px-[34px] py-[21px] space-y-[13px]">
           {items.length === 0 ? (
-            <div className="h-full min-h-[220px] flex flex-col items-center justify-center text-center p-6 space-y-4">
-              <div className="w-16 h-16 rounded-full bg-[#FAF8F5] border-2 border-dashed border-[#EAE2D5] flex items-center justify-center text-slate-300">
-                <ShoppingBag className="w-8 h-8 text-[#8A9BA8]" />
+            <div className="h-full min-h-[220px] flex flex-col items-center justify-center text-center p-[21px] space-y-[21px]">
+              <div className="w-[55px] h-[55px] rounded-full bg-[#FAF8F5] border-2 border-dashed border-[#EAE2D5] flex items-center justify-center text-slate-300">
+                <ShoppingBag className="w-7 h-7 text-[#8A9BA8]" />
               </div>
               <div>
-                <h3 className="text-sm sm:text-base font-bold text-[#2B3A4E]">
+                <h3 className="text-[16px] sm:text-[18px] font-black text-[#2B3A4E]">
                   {t.emptyTitle}
                 </h3>
-                <p className="text-xs text-[#5A6E82] mt-1 max-w-xs mx-auto">
+                <p className="text-[13px] text-[#5A6E82] mt-1 max-w-xs mx-auto">
                   {t.emptySub}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setIsCartOpen(false)}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2B3A4E] text-white text-xs font-bold hover:bg-[#1E2B3A] transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-[8px] px-[21px] py-[13px] rounded-[13px] bg-[#2B3A4E] text-white text-[13px] font-bold hover:bg-[#1E2B3A] transition-all cursor-pointer shadow-xs"
               >
                 <span>{t.viewCatalog}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#E5A83B]" />
@@ -244,10 +245,10 @@ export function CartDrawer() {
             items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 p-3 rounded-2xl bg-[#FAF8F5] border border-[#EAE2D5] relative group"
+                className="flex items-center gap-[13px] p-[13px] sm:p-[18px] rounded-[21px] bg-[#FAF8F5] border border-[#EAE2D5] relative group"
               >
-                {/* Thumbnail */}
-                <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-xl overflow-hidden bg-white border border-[#EAE2D5] shrink-0">
+                {/* Thumbnail: Fibonacci Golden ratio proportions */}
+                <div className="w-[72px] h-[72px] sm:w-[89px] sm:h-[89px] rounded-[13px] overflow-hidden bg-white border border-[#EAE2D5] shrink-0">
                   <img
                     src={item.imageUrl}
                     alt={item.title}
@@ -257,13 +258,13 @@ export function CartDrawer() {
 
                 {/* Info */}
                 <div className="flex-1 min-w-0 space-y-1">
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-start justify-between gap-[8px]">
                     <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="inline-block px-1.5 py-0.5 rounded-xs bg-[#2B3A4E] text-[#E5A83B] text-[9px] font-black shrink-0">
+                      <div className="flex items-center gap-[8px] flex-wrap">
+                        <span className="inline-block px-[8px] py-[2px] rounded-[5px] bg-[#2B3A4E] text-[#E5A83B] text-[10px] font-black shrink-0">
                           #{item.code}
                         </span>
-                        <h4 className="text-xs font-black text-[#2B3A4E] truncate">
+                        <h4 className="text-[13px] sm:text-[14px] font-black text-[#2B3A4E] truncate">
                           {item.title}
                         </h4>
                       </div>
@@ -275,7 +276,7 @@ export function CartDrawer() {
                     <button
                       type="button"
                       onClick={() => removeItem(item.id)}
-                      className="text-[#8A9BA8] hover:text-red-600 transition-colors cursor-pointer p-1 shrink-0"
+                      className="text-[#8A9BA8] hover:text-red-600 transition-colors cursor-pointer p-[5px] shrink-0"
                       title="Sil"
                     >
                       <X className="w-4 h-4" />
@@ -283,23 +284,23 @@ export function CartDrawer() {
                   </div>
 
                   <div className="flex items-center justify-between pt-1">
-                    {/* Stepper */}
-                    <div className="inline-flex items-center rounded-lg border border-[#EAE2D5] bg-white overflow-hidden shadow-2xs">
+                    {/* Stepper (Fibonacci: h-[34px], buttons w-[34px], rounded-[8px]) */}
+                    <div className="inline-flex items-center rounded-[8px] border border-[#EAE2D5] bg-white overflow-hidden shadow-2xs h-[34px]">
                       <button
                         type="button"
                         onClick={() => stepQuantity(item.id, item.quantity, "dec")}
-                        className="px-2 py-1 text-[#5A6E82] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+                        className="w-[34px] h-full flex items-center justify-center text-[#5A6E82] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
                         aria-label="Azalt"
                       >
                         <Minus className="w-3 h-3" />
                       </button>
-                      <span className="px-2.5 py-1 text-xs font-black text-[#2B3A4E] min-w-8 text-center">
+                      <span className="min-w-[34px] px-[8px] text-[13px] font-black text-[#2B3A4E] text-center">
                         {item.quantity}
                       </span>
                       <button
                         type="button"
                         onClick={() => stepQuantity(item.id, item.quantity, "inc")}
-                        className="px-2 py-1 text-[#5A6E82] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+                        className="w-[34px] h-full flex items-center justify-center text-[#5A6E82] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
                         aria-label="Artır"
                       >
                         <Plus className="w-3 h-3" />
@@ -308,7 +309,7 @@ export function CartDrawer() {
 
                     {/* Price */}
                     <div className="text-right shrink-0">
-                      <div className="text-xs sm:text-sm font-black text-[#2B3A4E]">
+                      <div className="text-[14px] sm:text-[16px] font-black text-[#2B3A4E]">
                         {(item.price * item.quantity).toFixed(2)} ₼
                       </div>
                       <div className="text-[10px] text-[#8A9BA8]">
@@ -322,10 +323,10 @@ export function CartDrawer() {
           )}
         </div>
 
-        {/* Footer Summary & Actions */}
+        {/* Footer Summary & Actions (Fibonacci: px-[21px] sm:px-[34px], py-[21px], pb-[34px], button h-[55px]) */}
         {items.length > 0 && (
-          <div className="px-4 sm:px-6 py-4 border-t border-[#EAE2D5] bg-white space-y-3 shrink-0 pb-6 sm:pb-5">
-            <div className="space-y-1.5 text-xs">
+          <div className="px-[21px] sm:px-[34px] py-[21px] border-t border-[#EAE2D5] bg-white space-y-[13px] shrink-0 pb-[34px]">
+            <div className="space-y-[8px] text-[13px]">
               <div className="flex justify-between text-[#5A6E82] font-medium">
                 <span>{t.totalUnits}</span>
                 <span className="font-bold text-[#2B3A4E]">
@@ -338,23 +339,23 @@ export function CartDrawer() {
                   {t.freeDelivery}
                 </span>
               </div>
-              <div className="pt-2 border-t border-[#EAE2D5] flex justify-between items-baseline">
-                <span className="text-sm font-black text-[#2B3A4E]">{t.orderTotal}</span>
-                <span className="text-xl sm:text-2xl font-black text-[#2B3A4E] text-right">
-                  ~ {totalAmount.toFixed(2)} <span className="text-sm text-[#E5A83B]">AZN</span>
+              <div className="pt-[13px] border-t border-[#EAE2D5] flex justify-between items-baseline">
+                <span className="text-[16px] font-black text-[#2B3A4E]">{t.orderTotal}</span>
+                <span className="text-[26px] sm:text-[34px] font-black text-[#2B3A4E] text-right">
+                  ~ {totalAmount.toFixed(2)} <span className="text-[16px] text-[#E5A83B]">AZN</span>
                 </span>
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="space-y-2 pt-1">
+            {/* Action Buttons (Fibonacci: h-[55px] and h-[50px], rounded-[13px]) */}
+            <div className="space-y-[8px] pt-1">
               <button
                 type="button"
                 onClick={() => {
                   setIsCartOpen(false);
                   setIsCheckoutOpen(true);
                 }}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#2B3A4E] hover:bg-[#1E2B3A] text-white font-extrabold text-sm py-3 sm:py-3.5 px-4 rounded-xl shadow-md transition-all cursor-pointer active:scale-[0.99]"
+                className="w-full h-[55px] inline-flex items-center justify-center gap-[8px] bg-[#2B3A4E] hover:bg-[#1E2B3A] text-white font-extrabold text-[16px] px-[21px] rounded-[13px] shadow-md transition-all cursor-pointer active:scale-[0.99]"
               >
                 <span>{t.checkoutBtn}</span>
                 <ArrowRight className="w-4 h-4 text-[#E5A83B]" />
@@ -363,19 +364,20 @@ export function CartDrawer() {
               <button
                 type="button"
                 onClick={handleWhatsAppDirectOrder}
-                className="w-full inline-flex items-center justify-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-xs sm:text-sm py-2.5 sm:py-3 px-4 rounded-xl shadow-xs transition-all cursor-pointer active:scale-[0.99]"
+                className="w-full h-[50px] inline-flex items-center justify-center gap-[8px] bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-[13px] sm:text-[14px] px-[21px] rounded-[13px] shadow-xs transition-all cursor-pointer active:scale-[0.99]"
               >
-                <WhatsAppIcon className="w-4 h-4 fill-current shrink-0" />
+                <WhatsAppIcon className="w-4.5 h-4.5 fill-current shrink-0" />
                 <span>{t.whatsappBtn}</span>
               </button>
             </div>
 
-            <div className="flex items-center justify-center gap-4 text-[10px] text-[#8A9BA8] pt-0.5">
-              <div className="flex items-center gap-1">
+            {/* Trust Badges */}
+            <div className="flex items-center justify-center gap-[21px] text-[11px] text-[#8A9BA8] pt-[8px]">
+              <div className="flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
                 <span>{t.foodSafe}</span>
               </div>
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5">
                 <Truck className="w-3.5 h-3.5 text-[#E5A83B] shrink-0" />
                 <span>{t.fastDelivery}</span>
               </div>
