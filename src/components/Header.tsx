@@ -26,6 +26,7 @@ import {
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useSiteData } from "@/context/SiteDataContext";
 import { useCart } from "@/context/CartContext";
+import { useUser } from "@/context/UserContext";
 import { products, ProductItem } from "@/data/products";
 
 const LANGUAGES: { code: Language; label: string }[] = [
@@ -71,6 +72,7 @@ export function Header() {
   const { language, setLanguage, t } = useLanguage();
   const { content } = useSiteData();
   const { totalItems, totalAmount, setIsCartOpen, wishlist, setIsWishlistOpen } = useCart();
+  const { user, openAuthModal } = useUser();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
@@ -264,6 +266,28 @@ export function Header() {
             ))}
           </div>
 
+          {/* User Account / Profile Button (Monopak style) */}
+          <button
+            type="button"
+            onClick={() => openAuthModal(user ? "profile" : "register")}
+            className="hidden lg:flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-[#1E2B3A] hover:bg-[#FAF8F5] transition-colors cursor-pointer group"
+            title={user ? user.name : (language === "az" ? "Daxil ol / Qeydiyyat" : language === "ru" ? "Вход / Регистрация" : "Sign in / Register")}
+          >
+            <div className="w-8 h-8 rounded-full bg-[#FAF8F5] border border-[#EAE2D5] flex items-center justify-center text-[#1E2B3A] group-hover:border-[#C93B2B] transition-colors">
+              <User className="w-4 h-4 text-[#1E2B3A]" />
+            </div>
+            <div className="flex flex-col text-left">
+              <span className="text-[10px] uppercase font-bold text-[#8A9BA8] leading-none">
+                {user
+                  ? (language === "az" ? "Profilim" : language === "ru" ? "Кабинет" : "Account")
+                  : (language === "az" ? "Daxil ol" : language === "ru" ? "Войти" : "Sign in")}
+              </span>
+              <span className="text-xs font-bold text-[#1E2B3A] leading-tight truncate max-w-[95px]">
+                {user ? user.name : (language === "az" ? "Qeydiyyat" : language === "ru" ? "Регистрация" : "Register")}
+              </span>
+            </div>
+          </button>
+
           {/* Wishlist Button */}
           <button
             onClick={() => setIsWishlistOpen(true)}
@@ -393,6 +417,50 @@ export function Header() {
       {/* MOBILE MENU ACCORDION */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-[#EAE2D5] bg-white px-4 pt-3 pb-6 space-y-3">
+          {/* User profile card or login / register buttons in mobile menu */}
+          {user ? (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                openAuthModal("profile");
+              }}
+              className="flex items-center gap-3 p-3 bg-[#FAF8F5] rounded-xl border border-[#EAE2D5] text-left w-full cursor-pointer hover:border-[#C93B2B] transition-colors"
+            >
+              <div className="w-9 h-9 rounded-xl bg-[#1E2B3A] text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs">
+                {user.name.slice(0, 2)}
+              </div>
+              <div className="flex-1 min-w-0">
+                <p className="text-xs font-bold text-[#1E2B3A] truncate">{user.name}</p>
+                <p className="text-[11px] text-[#5A6E82] truncate">{user.phone}</p>
+              </div>
+              <ArrowRight className="w-4 h-4 text-[#8A9BA8]" />
+            </button>
+          ) : (
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openAuthModal("login");
+                }}
+                className="py-2 px-3 text-xs font-bold text-center bg-[#FAF8F5] border border-[#EAE2D5] text-[#1E2B3A] rounded-xl hover:border-[#C93B2B] transition-colors cursor-pointer"
+              >
+                {language === "az" ? "Daxil ol" : language === "ru" ? "Войти" : "Sign in"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  openAuthModal("register");
+                }}
+                className="py-2 px-3 text-xs font-bold text-center bg-[#C93B2B] hover:bg-[#B02E20] text-white rounded-xl shadow-xs transition-colors cursor-pointer"
+              >
+                {language === "az" ? "Qeydiyyat" : language === "ru" ? "Регистрация" : "Register"}
+              </button>
+            </div>
+          )}
+
           {/* Mobile search */}
           <form
             onSubmit={(e) => {
@@ -489,16 +557,24 @@ export function Header() {
           </button>
 
           {/* 2. Account / Profile */}
-          <a
-            href="/admin/login"
+          <button
+            type="button"
+            onClick={() => openAuthModal(user ? "profile" : "register")}
             className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] transition-colors py-1 cursor-pointer"
             aria-label="Hesab"
           >
-            <User className="w-5 h-5 text-[#1E2B3A]" />
-            <span className="text-[10px] font-bold text-[#1E2B3A]">
-              {language === "az" ? "Giriş" : language === "ru" ? "Войти" : "Account"}
+            <div className="relative">
+              <User className="w-5 h-5 text-[#1E2B3A]" />
+              {user && (
+                <span className="absolute -top-0.5 -right-1 w-2.5 h-2.5 bg-[#1FA65D] rounded-full ring-2 ring-white" />
+              )}
+            </div>
+            <span className="text-[10px] font-bold text-[#1E2B3A] truncate max-w-[65px]">
+              {user
+                ? (language === "az" ? "Profil" : language === "ru" ? "Профиль" : "Profile")
+                : (language === "az" ? "Giriş" : language === "ru" ? "Войти" : "Account")}
             </span>
-          </a>
+          </button>
 
           {/* 3. Wishlist (Heart with green badge matching screenshot) */}
           <button

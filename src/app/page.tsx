@@ -14,6 +14,7 @@ import { Footer } from "@/components/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { CheckoutModal } from "@/components/cart/CheckoutModal";
 import { WishlistModal } from "@/components/cart/WishlistModal";
+import { AuthModal } from "@/components/auth/AuthModal";
 import { ToastNotification } from "@/components/ui/ToastNotification";
 
 export default function HomePage() {
@@ -22,10 +23,11 @@ export default function HomePage() {
       {/* 3-Tier E-commerce Navbar */}
       <Header />
 
-      {/* Cart, Checkout & Wishlist Modals */}
+      {/* Cart, Checkout, Wishlist & Auth Modals */}
       <CartDrawer />
       <CheckoutModal />
       <WishlistModal />
+      <AuthModal />
       <ToastNotification />
 
       <main className="flex-1">

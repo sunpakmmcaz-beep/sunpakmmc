@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useCart } from "@/context/CartContext";
 import { useSiteData } from "@/context/SiteDataContext";
+import { useUser } from "@/context/UserContext";
 import {
   X,
   CheckCircle2,
@@ -17,14 +18,23 @@ export function CheckoutModal() {
   const { isCheckoutOpen, setIsCheckoutOpen, items, totalAmount, totalItems, clearCart } =
     useCart();
   const { content } = useSiteData();
+  const { user, addOrder } = useUser();
 
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
-  const [address, setAddress] = useState("");
+  const [name, setName] = useState(user?.name || "");
+  const [phone, setPhone] = useState(user?.phone || "");
+  const [address, setAddress] = useState(user?.address || "");
   const [deliveryMethod, setDeliveryMethod] = useState<"delivery" | "pickup">("delivery");
   const [notes, setNotes] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
   const [orderId, setOrderId] = useState("");
+
+  useEffect(() => {
+    if (user) {
+      if (!name) setName(user.name);
+      if (!phone) setPhone(user.phone);
+      if (!address && user.address) setAddress(user.address);
+    }
+  }, [user]);
 
   if (!isCheckoutOpen) return null;
 
@@ -36,6 +46,21 @@ export function CheckoutModal() {
     const generatedId = `SPK-${Math.floor(10000 + Math.random() * 90000)}`;
     setOrderId(generatedId);
     setIsSuccess(true);
+
+    // Save to user orders history
+    addOrder({
+      customerName: name,
+      customerPhone: phone,
+      shippingAddress: address || (deliveryMethod === "pickup" ? "Fabrikdən təhvil" : "-"),
+      paymentMethod: "Nağd / Köçürmə (Qaimə-faktura)",
+      totalAmount,
+      items: items.map((i) => ({
+        title: i.title,
+        price: i.price,
+        quantity: i.quantity,
+        size: i.size,
+      })),
+    });
 
     const itemsSummary = items
       .map(

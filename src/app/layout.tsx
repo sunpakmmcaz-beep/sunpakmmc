@@ -4,6 +4,7 @@ import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { SiteDataProvider } from "@/context/SiteDataContext";
 import { CartProvider } from "@/context/CartContext";
+import { UserProvider } from "@/context/UserContext";
 
 const montserrat = Montserrat({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -36,7 +37,9 @@ export default function RootLayout({
       <body className="antialiased min-h-screen flex flex-col font-sans">
         <LanguageProvider>
           <SiteDataProvider>
-            <CartProvider>{children}</CartProvider>
+            <UserProvider>
+              <CartProvider>{children}</CartProvider>
+            </UserProvider>
           </SiteDataProvider>
         </LanguageProvider>
       </body>

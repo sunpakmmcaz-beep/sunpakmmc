@@ -107,6 +107,7 @@ export function PriceCalculator() {
   const titles = {
     az: {
       badge: "ONLAYN QİYMƏT KALKULYATORU",
+      calcTitle: "Kalkulyasiya",
       title: "Təxmini İstehsal Xərcini Hesablayın",
       subtitle:
         "Məhsulu, tirajı və loqolu/loqosuz çap seçimini qeyd edərək anlıq təxmini qiyməti hesablayın.",
@@ -129,6 +130,7 @@ export function PriceCalculator() {
     },
     en: {
       badge: "ONLINE COST CALCULATOR",
+      calcTitle: "Calculation",
       title: "Estimate Your Production Costs Instantly",
       subtitle:
         "Select your packaging product, volume, and choose with or without custom logo printing.",
@@ -151,6 +153,7 @@ export function PriceCalculator() {
     },
     ru: {
       badge: "ОНЛАЙН КАЛЬКУЛЯТОР СТОИМОСТИ",
+      calcTitle: "Калькуляция",
       title: "Рассчитайте ориентировочную стоимость тиража",
       subtitle:
         "Выберите вид упаковки, тираж и вариант с печатью логотипа или без нее для моментального расчета.",
@@ -365,13 +368,14 @@ export function PriceCalculator() {
             {/* Result Summary Box */}
             <div className="lg:col-span-5 bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xl border-2 border-[#E5A83B]">
               <div className="space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-white/15">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm sm:text-sm font-black text-[#E5A83B] uppercase tracking-wider">
-                      Kalkulyasiya
-                    </span>
+                {/* Header: Kalkulyasiya heading on top, badges below with clean margins */}
+                <div className="pb-3.5 border-b border-white/15">
+                  <div className="text-sm sm:text-base font-black text-[#E5A83B] uppercase tracking-wider">
+                    {titles.calcTitle}
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 mt-2.5">
                     <span
-                      className={`text-[11px] font-bold px-2 py-0.5 rounded-lg border ${
+                      className={`text-xs font-semibold px-2.5 py-1 rounded-lg border ${
                         colorsCount === 0
                           ? "bg-white/10 text-slate-200 border-white/20"
                           : "bg-[#E5A83B]/20 text-[#E5A83B] border-[#E5A83B]/40"
@@ -379,13 +383,13 @@ export function PriceCalculator() {
                     >
                       {colorsCount === 0 ? titles.selectedPlainBadge : titles.selectedLogoBadge}
                     </span>
+                    {quantity >= 5000 && (
+                      <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-300 bg-emerald-950/60 px-2.5 py-1 rounded-lg border border-emerald-500/30">
+                        <Check className="w-3.5 h-3.5 shrink-0 text-emerald-400" />
+                        <span>{titles.discountBadge}</span>
+                      </span>
+                    )}
                   </div>
-                  {quantity >= 5000 && (
-                    <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300 bg-emerald-950/60 px-2 py-0.5 rounded-lg border border-emerald-500/30">
-                      <Check className="w-3.5 h-3.5" />
-                      {titles.discountBadge}
-                    </span>
-                  )}
                 </div>
 
                 {/* Price per unit */}
