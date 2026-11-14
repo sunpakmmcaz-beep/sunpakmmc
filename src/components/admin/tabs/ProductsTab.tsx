@@ -58,6 +58,8 @@ export function ProductsTab({
     const newId = `product-${Date.now()}`;
     const emptyProduct: ProductItem = {
       id: newId,
+      code: "3749",
+      price: 0.10,
       category: "coffee-cups",
       imageUrl: "/images/products/hero-coffee-white.jpg",
       illustration: "coffee-cup-logo",
@@ -356,6 +358,43 @@ export function ProductsTab({
                       </option>
                     ))}
                   </select>
+                </div>
+              </div>
+
+              {/* SKU Code & Price in AZN */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-bold text-[#2B3A4E] mb-1">
+                    Artikul / SKU Kod (məsələn: 3738)
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={editingProduct.code || ""}
+                    onChange={(e) =>
+                      setEditingProduct({ ...editingProduct, code: e.target.value })
+                    }
+                    placeholder="3738"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-xs font-mono font-bold text-[#2B3A4E]"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#2B3A4E] mb-1">
+                    Qiymət (AZN / ədəd və ya paket)
+                  </label>
+                  <input
+                    type="number"
+                    step="0.001"
+                    min="0"
+                    required
+                    value={editingProduct.price ?? 0.065}
+                    onChange={(e) =>
+                      setEditingProduct({ ...editingProduct, price: parseFloat(e.target.value) || 0 })
+                    }
+                    placeholder="0.065"
+                    className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-xs font-bold text-[#2B3A4E]"
+                  />
                 </div>
               </div>
 

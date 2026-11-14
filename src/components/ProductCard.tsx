@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ProductItem } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
-import { Check, Sparkles, Layers, ArrowRight } from "lucide-react";
+import { useCart } from "@/context/CartContext";
+import { Check, Sparkles, Layers, ArrowRight, Heart, ShoppingCart } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 interface ProductCardProps {
@@ -14,56 +15,92 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { language, t } = useLanguage();
+  const { addItem, isWishlisted, toggleWishlist } = useCart();
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0]);
+  const [quantity, setQuantity] = useState<number>(1);
+  const [isAdded, setIsAdded] = useState<boolean>(false);
   const [imageError, setImageError] = useState<boolean>(false);
 
   const title = product.title[language];
   const description = product.description[language];
   const material = product.materialInfo[language];
   const badge = product.featuredBadge?.[language];
+  const isFav = isWishlisted(product.id);
 
-  const handleOrder = (e: React.MouseEvent) => {
+  const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    const message = `${t.catalog.whatsappOrderPrefix}\n• ${title}\n• ${t.catalog.sizeLabel} ${selectedSize}`;
+    addItem(
+      {
+        productId: product.id,
+        code: product.code,
+        title,
+        price: product.price,
+        quantity,
+        imageUrl: product.imageUrl,
+        size: selectedSize,
+        customLogo: product.customLogo,
+      },
+      quantity
+    );
+
+    setIsAdded(true);
+    setTimeout(() => setIsAdded(false), 1500);
+  };
+
+  const handleWhatsAppOrder = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    const message = `${t.catalog.whatsappOrderPrefix}\n• Kod: #${product.code}\n• Məhsul: ${title}\n• Ölçü: ${selectedSize}\n• Miqdar: ${quantity} ədəd`;
     const url = `https://wa.me/994507951787?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
-    <div className="group bg-white rounded-2xl border border-[#EAE2D5] hover:border-[#E5A83B] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden relative">
-      {/* Real Product Photography Container - Clickable Link */}
-      <Link
-        href={`/products/${product.id}`}
-        className="block relative h-60 w-full overflow-hidden bg-white border-b border-[#EAE2D5] focus:outline-none shrink-0"
-      >
-        {/* Badges Overlay */}
-        <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
-          {badge ? (
-            <span className="inline-flex items-center gap-1 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full text-xs sm:text-[11px] font-bold bg-[#2B3A4E]/90 backdrop-blur-xs text-[#E5A83B] shadow-sm">
-              {badge}
+    <div className="group bg-white rounded-2xl border border-[#EAE2D5] hover:border-[#1E2B3A] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden relative">
+      {/* Product Photography Container - Clickable Link */}
+      <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-white border-b border-[#EAE2D5] shrink-0">
+        {/* Top Badges & Wishlist Overlay */}
+        <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5">
+            {/* SKU Code (Monopak Red Pill) */}
+            <span className="bg-[#C93B2B] text-white text-xs font-mono font-bold px-2.5 py-0.5 rounded-md shadow-2xs">
+              {product.code}
             </span>
-          ) : (
-            <span />
-          )}
+            {badge && (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#1E2B3A] text-[#E5A83B]">
+                {badge}
+              </span>
+            )}
+          </div>
 
-          {product.customLogo && (
-            <span className="inline-flex items-center gap-1 px-3 py-1.5 sm:px-2.5 sm:py-1 rounded-full text-xs sm:text-[11px] font-bold bg-white/95 backdrop-blur-xs text-[#C88D25] border border-[#E5A83B]/40 shadow-xs whitespace-nowrap shrink-0">
-              <Sparkles className="w-3.5 h-3.5 sm:w-3 sm:h-3 text-[#E5A83B]" />
-              {t.catalog.customLogoAvailable}
-            </span>
-          )}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              toggleWishlist(product.id);
+            }}
+            aria-label="İstək siyahısına əlavə et"
+            className="w-8 h-8 rounded-full bg-white/90 backdrop-blur-xs border border-[#EAE2D5] flex items-center justify-center hover:bg-white transition-all shadow-xs cursor-pointer"
+          >
+            <Heart
+              className={`w-4 h-4 transition-transform ${
+                isFav ? "fill-[#C93B2B] text-[#C93B2B] scale-110" : "text-[#8A9BA8] hover:text-[#C93B2B]"
+              }`}
+            />
+          </button>
         </div>
 
-        {/* Product Photo on Pure White Background */}
-        <div className="relative w-full h-full group-hover:scale-106 transition-transform duration-500">
+        {/* Product Photo */}
+        <Link href={`/products/${product.id}`} className="block relative w-full h-full">
           {!imageError ? (
             <Image
               src={product.imageUrl}
               alt={title}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-              className="object-contain p-2.5"
+              className="object-contain p-4 group-hover:scale-106 transition-transform duration-500"
               onError={() => setImageError(true)}
             />
           ) : (
@@ -71,61 +108,47 @@ export function ProductCard({ product }: ProductCardProps) {
               <span className="text-xs font-bold text-[#C88D25]">{title}</span>
             </div>
           )}
-        </div>
-
-        {/* View Details Hover Overlay Button */}
-        <div className="absolute inset-0 bg-black/15 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
-          <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/95 text-[#2B3A4E] text-xs font-bold shadow-lg backdrop-blur-xs border border-[#EAE2D5] group-hover:scale-100 scale-90 transition-transform">
-            <span>{t.productDetail.viewDetails}</span>
-            <ArrowRight className="w-3.5 h-3.5 text-[#E5A83B]" />
-          </span>
-        </div>
-
-        {/* Selected Size Floating Pill */}
-        <div className="absolute bottom-2.5 right-3 z-10 bg-white/95 backdrop-blur-xs px-3 py-1 sm:px-2.5 sm:py-0.5 rounded-lg sm:rounded-md border border-[#EAE2D5] text-xs sm:text-[11px] font-extrabold text-[#2B3A4E] shadow-xs pointer-events-none">
-          {selectedSize}
-        </div>
-      </Link>
+        </Link>
+      </div>
 
       {/* Card Body */}
-      <div className="p-5 flex-1 flex flex-col justify-between">
-        <Link href={`/products/${product.id}`} className="space-y-2 block focus:outline-none">
-          <div className="flex items-center gap-1.5 text-xs sm:text-[11px] font-bold text-[#C88D25] min-h-[1.25rem]">
-            <Layers className="w-4 h-4 sm:w-3.5 sm:h-3.5 shrink-0" />
+      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+        <div>
+          {/* Material Info */}
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8A9BA8] mb-1.5">
+            <Layers className="w-3.5 h-3.5 text-[#C88D25] shrink-0" />
             <span className="truncate">{material}</span>
           </div>
 
-          <h3 className="text-lg sm:text-lg font-black sm:font-extrabold text-[#2B3A4E] group-hover:text-[#C88D25] transition-colors leading-snug line-clamp-2 min-h-[3rem]">
-            {title}
-          </h3>
+          {/* Title */}
+          <Link href={`/products/${product.id}`}>
+            <h3 className="text-base font-bold text-[#1E2B3A] group-hover:text-[#C93B2B] transition-colors leading-snug line-clamp-2 min-h-[2.5rem]">
+              {title}
+            </h3>
+          </Link>
 
-          <p className="text-sm sm:text-sm text-slate-600 line-clamp-2 leading-relaxed min-h-[2.5rem]">
+          {/* Description */}
+          <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed mt-1">
             {description}
           </p>
-        </Link>
 
-        {/* Size / Volume Selector & Bottom CTA */}
-        <div className="space-y-3.5 sm:space-y-3 pt-3 border-t border-slate-100 mt-4">
-          <div>
-            <span className="block text-sm sm:text-xs font-extrabold sm:font-bold text-slate-700 mb-2.5 sm:mb-2">
+          {/* Size Pills */}
+          <div className="mt-3">
+            <span className="block text-[11px] font-bold text-slate-500 mb-1.5 uppercase tracking-wider">
               {t.catalog.sizeLabel}
             </span>
-            <div className="flex flex-wrap gap-2 sm:gap-1.5 min-h-[52px] sm:min-h-[58px] items-start content-start">
+            <div className="flex flex-wrap gap-1.5">
               {product.sizes.map((size) => {
                 const isSelected = selectedSize === size;
                 return (
                   <button
                     key={size}
                     type="button"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setSelectedSize(size);
-                    }}
-                    className={`px-3.5 py-2 sm:px-2.5 sm:py-1 rounded-xl sm:rounded-lg text-sm sm:text-xs font-extrabold sm:font-bold transition-all cursor-pointer border ${
+                    onClick={() => setSelectedSize(size)}
+                    className={`px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer border ${
                       isSelected
-                        ? "bg-[#2B3A4E] text-[#E5A83B] border-[#2B3A4E] shadow-xs"
-                        : "bg-[#FAF8F5] text-[#2B3A4E] border-[#EAE2D5] hover:border-[#E5A83B] hover:bg-[#FAF3E3]"
+                        ? "bg-[#1E2B3A] text-white border-[#1E2B3A] shadow-2xs"
+                        : "bg-[#FAF8F5] text-[#1E2B3A] border-[#EAE2D5] hover:border-[#1E2B3A]"
                     }`}
                   >
                     {size}
@@ -134,27 +157,75 @@ export function ProductCard({ product }: ProductCardProps) {
               })}
             </div>
           </div>
+        </div>
 
-          {/* Wholesale / Retail Availability Tag */}
-          <div className="flex items-center justify-between text-sm sm:text-xs text-slate-500 pt-1 font-medium">
-            <span>{t.catalog.minOrderLabel}</span>
-            <span className="inline-flex items-center gap-1 font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 sm:px-2 sm:py-0.5 rounded-lg sm:rounded-md text-xs sm:text-xs">
-              <Check className="w-3.5 h-3.5 sm:w-3 sm:h-3" />
-              {t.catalog.inStockWholesaleRetail}
-            </span>
+        {/* Bottom E-commerce Controls: Price, Stepper, Səbətə at, WhatsApp */}
+        <div className="mt-4 pt-3 border-t border-[#F0EAE1] space-y-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <div className="text-lg font-black text-[#1E2B3A] tracking-tight">
+                {product.price >= 1 ? `${product.price.toFixed(2)} ₼` : `${product.price.toFixed(3)} ₼`}
+              </div>
+              <div className="text-[10px] text-[#8A9BA8] font-medium">
+                {language === "az" ? "ədəd üçün" : language === "ru" ? "за штуку" : "per piece"}
+              </div>
+            </div>
+
+            {/* Stepper */}
+            <div className="flex items-center border border-[#D5DCE4] rounded-lg bg-[#FAF8F5] overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                className="w-7 h-7 flex items-center justify-center text-xs font-bold text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+              >
+                -
+              </button>
+              <span className="w-8 text-center text-xs font-bold text-[#1E2B3A] select-none">
+                {quantity}
+              </span>
+              <button
+                type="button"
+                onClick={() => setQuantity((q) => q + 1)}
+                className="w-7 h-7 flex items-center justify-center text-xs font-bold text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+              >
+                +
+              </button>
+            </div>
           </div>
 
-          {/* Order CTA Button */}
-          <button
-            type="button"
-            onClick={handleOrder}
-            className="w-full inline-flex items-center justify-center gap-2.5 bg-[#2B3A4E] hover:bg-[#1FA65D] hover:text-white text-white font-black sm:font-bold text-base sm:text-sm py-3.5 sm:py-3 px-4 rounded-2xl sm:rounded-xl shadow-xs hover:shadow-md transition-all cursor-pointer active:scale-[0.99] group/btn"
-          >
-            <WhatsAppIcon className="w-5 h-5 sm:w-4 sm:h-4 fill-current text-[#1FA65D] group-hover/btn:text-white transition-colors" />
-            <span>
-              {t.catalog.orderBtn} ({selectedSize})
-            </span>
-          </button>
+          {/* Action Buttons: Səbətə at + WhatsApp */}
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              className={`py-2.5 px-2 rounded-xl font-bold text-xs flex items-center justify-center gap-1.5 transition-all cursor-pointer shadow-xs ${
+                isAdded
+                  ? "bg-[#1FA65D] text-white"
+                  : "bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white"
+              }`}
+            >
+              {isAdded ? (
+                <>
+                  <Check className="w-3.5 h-3.5" />
+                  <span>{language === "az" ? "Səbətdə!" : language === "ru" ? "В корзине!" : "In Cart!"}</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingCart className="w-3.5 h-3.5" />
+                  <span>{language === "az" ? "Səbətə at" : language === "ru" ? "В корзину" : "Add to cart"}</span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleWhatsAppOrder}
+              className="py-2.5 px-2 rounded-xl font-bold text-xs bg-[#E8F7EE] hover:bg-[#D5F2E1] text-[#1FA65D] flex items-center justify-center gap-1.5 transition-all cursor-pointer border border-[#1FA65D]/20"
+            >
+              <WhatsAppIcon className="w-3.5 h-3.5 fill-current text-[#1FA65D]" />
+              <span>WhatsApp</span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

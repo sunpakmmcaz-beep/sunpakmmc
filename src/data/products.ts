@@ -16,6 +16,8 @@ export type ProductIllustrationType =
 
 export interface ProductItem {
   id: string;
+  code: string;
+  price: number; // In AZN
   category: Exclude<CategoryId, "all">;
   imageUrl: string;
   illustration: ProductIllustrationType;
@@ -26,16 +28,22 @@ export interface ProductItem {
   description: Record<Language, string>;
   sizes: string[];
   materialInfo: Record<Language, string>;
+  inStock?: boolean;
+  minOrder?: number;
 }
 
 export const products: ProductItem[] = [
   {
     id: "12oz-coffee-cup-logo",
+    code: "3738",
+    price: 0.065,
     category: "coffee-cups",
     imageUrl: "/images/products/hero-coffee-white.jpg",
     illustration: "coffee-cup-logo",
     accentTone: "kraft",
     customLogo: true,
+    inStock: true,
+    minOrder: 500,
     featuredBadge: {
       az: "Ən Çox Satılan",
       en: "Best Seller",
@@ -60,11 +68,15 @@ export const products: ProductItem[] = [
   },
   {
     id: "double-wall-kraft-cup",
+    code: "3737",
+    price: 0.11,
     category: "coffee-cups",
     imageUrl: "/images/products/double-wall-white.jpg",
     illustration: "double-wall-cup",
     accentTone: "navy",
     customLogo: true,
+    inStock: true,
+    minOrder: 500,
     featuredBadge: {
       az: "İkiqatlı Termo",
       en: "Double Wall",
@@ -89,11 +101,15 @@ export const products: ProductItem[] = [
   },
   {
     id: "ripple-wall-cup",
+    code: "3739",
+    price: 0.095,
     category: "coffee-cups",
     imageUrl: "/images/products/ripple-wall-white.jpg",
     illustration: "ripple-cup",
     accentTone: "kraft",
     customLogo: true,
+    inStock: true,
+    minOrder: 500,
     title: {
       az: "Qofro (Ripple Wall) Kofe Stəkanı",
       en: "Ripple Wall Corrugated Coffee Cup",
@@ -113,11 +129,15 @@ export const products: ProductItem[] = [
   },
   {
     id: "custom-pizza-box",
+    code: "3741",
+    price: 0.38,
     category: "cardboard-boxes",
     imageUrl: "/images/products/hero-pizza-white.jpg",
     illustration: "pizza-box",
     accentTone: "kraft",
     customLogo: true,
+    inStock: true,
+    minOrder: 200,
     featuredBadge: {
       az: "İstehsalçı Qiyməti",
       en: "Factory Direct",
@@ -142,11 +162,15 @@ export const products: ProductItem[] = [
   },
   {
     id: "kraft-burger-box",
+    code: "3740",
+    price: 0.16,
     category: "cardboard-boxes",
     imageUrl: "/images/products/burger-box-white.jpg",
     illustration: "burger-box",
     accentTone: "kraft",
     customLogo: true,
+    inStock: true,
+    minOrder: 500,
     featuredBadge: {
       az: "Yağburaxmayan",
       en: "Grease-Resistant",
@@ -171,11 +195,15 @@ export const products: ProductItem[] = [
   },
   {
     id: "french-fries-box",
+    code: "3742",
+    price: 0.12,
     category: "cardboard-boxes",
     imageUrl: "/images/products/french-fries-white.jpg",
     illustration: "fries-box",
     accentTone: "white",
     customLogo: true,
+    inStock: true,
+    minOrder: 500,
     title: {
       az: "Kartof Fri və Naggets Qutusu",
       en: "French Fries & Nuggets Scoop Box",
@@ -195,11 +223,15 @@ export const products: ProductItem[] = [
   },
   {
     id: "kraft-bag-twisted",
+    code: "3743",
+    price: 0.28,
     category: "kraft-bags",
     imageUrl: "/images/products/hero-bag-white.jpg",
     illustration: "kraft-bag-twisted",
     accentTone: "kraft",
     customLogo: true,
+    inStock: true,
+    minOrder: 250,
     featuredBadge: {
       az: "Eko Seçim",
       en: "Eco Choice",
@@ -224,11 +256,15 @@ export const products: ProductItem[] = [
   },
   {
     id: "kraft-bag-flat-takeaway",
+    code: "3744",
+    price: 0.22,
     category: "kraft-bags",
     imageUrl: "/images/products/kraft-bag-flat-white.jpg",
     illustration: "kraft-bag-flat",
     accentTone: "white",
     customLogo: true,
+    inStock: true,
+    minOrder: 500,
     title: {
       az: "Dibi Geniş Çatdırılma Kraft Paketi",
       en: "Wide-Gusset Takeaway Kraft Bag",
@@ -248,11 +284,15 @@ export const products: ProductItem[] = [
   },
   {
     id: "pet-dome-cocktail-cup",
+    code: "3745",
+    price: 0.12,
     category: "cocktail-cups",
     imageUrl: "/images/products/hero-pet-white.jpg",
     illustration: "cocktail-pet-cup",
     accentTone: "navy",
     customLogo: true,
+    inStock: true,
+    minOrder: 500,
     featuredBadge: {
       az: "Yay Mövsümü",
       en: "Cold Drinks",
@@ -277,11 +317,15 @@ export const products: ProductItem[] = [
   },
   {
     id: "paper-cold-cocktail-cup",
+    code: "3746",
+    price: 0.09,
     category: "cocktail-cups",
     imageUrl: "/images/products/paper-cold-cup-white.jpg",
     illustration: "cocktail-paper-cup",
     accentTone: "white",
     customLogo: true,
+    inStock: true,
+    minOrder: 500,
     title: {
       az: "Kağız Kokteyl və Milkşeyk Stəkanı - Loqolu",
       en: "Double-PE Paper Milkshake & Cocktail Cup",
@@ -301,11 +345,15 @@ export const products: ProductItem[] = [
   },
   {
     id: "cardboard-cup-holder",
+    code: "3747",
+    price: 0.14,
     category: "accessories",
     imageUrl: "/images/products/cup-holder-white.jpg",
     illustration: "cup-holder",
     accentTone: "kraft",
     customLogo: false,
+    inStock: true,
+    minOrder: 250,
     title: {
       az: "Karton Stəkan Tutacağı (Cup Holder)",
       en: "Molded Pulp & Cardboard Cup Carrier",
@@ -316,7 +364,7 @@ export const products: ProductItem[] = [
       en: "Sturdy 2-cup and 4-cup carriers providing secure stability for takeaway hot and cold beverage orders.",
       ru: "Надежные картонные переноски-держатели на 2 и 4 стакана для удобной выдачи заказов навынос и доставки.",
     },
-    sizes: ["2 Yerlİ (2-Cup)", "4 Yerlİ (4-Cup)"],
+    sizes: ["2 Yerli", "4 Yerli"],
     materialInfo: {
       az: "Preslənmiş eko-karton / mikroqofro",
       en: "Recycled molded fiber / micro-flute",
@@ -325,11 +373,15 @@ export const products: ProductItem[] = [
   },
   {
     id: "cup-lids-and-sleeves",
+    code: "3748",
+    price: 0.035,
     category: "accessories",
     imageUrl: "/images/products/cup-lids-white.jpg",
     illustration: "cup-lids",
     accentTone: "navy",
     customLogo: true,
+    inStock: true,
+    minOrder: 1000,
     title: {
       az: "Stəkan Qapaqları və Karton Manjetlər (Sleeve)",
       en: "Sip-Through Cup Lids & Branded Kraft Sleeves",

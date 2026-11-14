@@ -1,23 +1,53 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { Language } from "@/i18n/translations";
-import { Menu, X, Phone } from "lucide-react";
+import {
+  Menu,
+  X,
+  Phone,
+  Search,
+  Heart,
+  ShoppingCart,
+  ChevronDown,
+  LayoutGrid,
+  Sparkles,
+  ArrowRight,
+} from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useSiteData } from "@/context/SiteDataContext";
+import { useCart } from "@/context/CartContext";
+import { products, ProductItem } from "@/data/products";
 
-const LANGUAGES: { code: Language; label: string }[] = [
-  { code: "az", label: "AZ" },
-  { code: "en", label: "EN" },
-  { code: "ru", label: "RU" },
+const LANGUAGES: { code: Language; label: string; flag: string }[] = [
+  { code: "az", label: "AZ", flag: "🇦🇿" },
+  { code: "en", label: "EN", flag: "🇬🇧" },
+  { code: "ru", label: "RU", flag: "🇷🇺" },
+];
+
+const CATEGORIES_LIST = [
+  { id: "all", name: { az: "Bütün məhsullar", en: "All Products", ru: "Все товары" }, icon: "📦" },
+  { id: "coffee-cups", name: { az: "Kofe və Çay stəkanları", en: "Coffee & Tea Cups", ru: "Кофейные стаканы" }, icon: "☕" },
+  { id: "fast-food", name: { az: "Fast-food qabları və qutuları", en: "Fast Food Packaging", ru: "Упаковка для фаст-фуда" }, icon: "🍔" },
+  { id: "kraft-bags", name: { az: "Kraft çantalar və paketlər", en: "Kraft Paper Bags", ru: "Крафт пакеты" }, icon: "🛍️" },
+  { id: "cold-cups", name: { az: "Soyuq içki stəkanları", en: "Cold Drink Cups", ru: "Стаканы для холодных напитков" }, icon: "🥤" },
+  { id: "accessories", name: { az: "Qapaqlar və Tutacaqlar", en: "Lids & Cup Holders", ru: "Крышки и капхолдеры" }, icon: "🏷️" },
 ];
 
 export function Header() {
   const { language, setLanguage, t } = useLanguage();
   const { content } = useSiteData();
+  const { totalItems, totalAmount, setIsCartOpen, wishlist, setIsWishlistOpen } = useCart();
+
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchFocused, setSearchFocused] = useState(false);
+  const [searchResults, setSearchResults] = useState<ProductItem[]>([]);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+  const catMenuRef = useRef<HTMLDivElement>(null);
 
   const phonePrimary = content.contacts?.phonePrimary || "+994 50 795 17 87";
   const phoneSecondary = content.contacts?.phoneSecondary || "+994 55 395 17 87";
@@ -25,39 +55,77 @@ export function Header() {
   const cleanPhoneSecondary = phoneSecondary.replace(/[^0-9+]/g, "");
   const whatsappNum = content.contacts?.whatsappNumber || "994507951787";
 
-  const navItems = [
-    { href: "/#home", label: t.header.nav.home },
-    { href: "/#products", label: t.header.nav.products },
-    { href: "/#about", label: t.header.nav.about },
-    { href: "/#branding", label: t.header.nav.branding },
-    { href: "/#contacts", label: t.header.nav.contacts },
+  // Filter products when search changes
+  useEffect(() => {
+    if (!searchQuery.trim()) {
+      setSearchResults([]);
+      return;
+    }
+    const q = searchQuery.toLowerCase();
+    const matches = products.filter(
+      (p) =>
+        p.code.toLowerCase().includes(q) ||
+        p.title[language].toLowerCase().includes(q) ||
+        p.description[language].toLowerCase().includes(q)
+    );
+    setSearchResults(matches.slice(0, 5));
+  }, [searchQuery, language]);
+
+  // Click outside to close search and category dropdown
+  useEffect(() => {
+    function handleClickOutside(e: MouseEvent) {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setSearchFocused(false);
+      }
+      if (catMenuRef.current && !catMenuRef.current.contains(e.target as Node)) {
+        setCategoriesOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const navLinks = [
+    { href: "/#home", label: language === "az" ? "Əsas səhifə" : language === "ru" ? "Главная" : "Home" },
+    { href: "/#bestsellers", label: language === "az" ? "Ən çox satılanlar" : language === "ru" ? "Хиты продаж" : "Bestsellers" },
+    { href: "/#categories", label: language === "az" ? "Kateqoriyalar" : language === "ru" ? "Категории" : "Categories" },
+    { href: "/#about", label: language === "az" ? "Haqqımızda" : language === "ru" ? "О компании" : "About Us" },
+    { href: "/#calculator", label: language === "az" ? "Kalkulyator" : language === "ru" ? "Калькулятор" : "Calculator" },
+    { href: "/#news", label: language === "az" ? "Xəbərlər" : language === "ru" ? "Новости" : "News" },
+    { href: "/#contacts", label: language === "az" ? "Əlaqə" : language === "ru" ? "Контакты" : "Contacts" },
   ];
 
-  const whatsappUrl = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(
-    "Salam SUNPAK MMC! Qablaşdırma məhsulları və qiymətlər barədə məlumat almaq istəyirəm."
-  )}`;
-
   return (
-    <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#EAE2D5] shadow-xs">
-      {/* Top thin info bar in Sunpak Brand Navy */}
-      <div className="bg-[#2B3A4E] text-white text-xs py-1.5 px-4 hidden md:block">
+    <header className="sticky top-0 z-50 w-full bg-white shadow-xs">
+      {/* 1. TOP ANNOUNCEMENT & CONTACT BAR */}
+      <div className="bg-[#1E2B3A] text-white text-xs py-1.5 px-4 border-b border-[#2B3A4E]">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-4 text-[#E5A83B]">
-            <span className="font-semibold tracking-wide">
-              {content.hero?.badge?.[language] || t.hero.badge}
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 bg-[#C93B2B] text-white text-[11px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider">
+              <Sparkles className="w-3 h-3" />
+              {language === "az" ? "Topdan & Fərdi Loqo" : language === "ru" ? "Опт & Свой Логотип" : "Wholesale & Custom Logo"}
+            </span>
+            <span className="hidden sm:inline text-white/80">
+              {language === "az"
+                ? "Bakı daxili sürətli çatdırılma və fabrik qiymətləri"
+                : language === "ru"
+                ? "Быстрая доставка по Баку и фабричные цены"
+                : "Fast Baku delivery & factory prices"}
             </span>
           </div>
-          <div className="flex items-center gap-6">
+
+          <div className="flex items-center gap-5 text-white/90">
             <a
               href={`tel:${cleanPhonePrimary}`}
-              className="flex items-center gap-1.5 hover:text-[#E5A83B] transition-colors font-medium"
+              className="flex items-center gap-1.5 hover:text-[#E5A83B] transition-colors font-semibold"
             >
               <Phone className="w-3.5 h-3.5 text-[#E5A83B]" />
               <span>{phonePrimary}</span>
             </a>
+            <span className="text-white/30 hidden md:inline">|</span>
             <a
               href={`tel:${cleanPhoneSecondary}`}
-              className="flex items-center gap-1.5 hover:text-[#E5A83B] transition-colors font-medium"
+              className="hidden md:flex items-center gap-1.5 hover:text-[#E5A83B] transition-colors font-semibold"
             >
               <Phone className="w-3.5 h-3.5 text-[#E5A83B]" />
               <span>{phoneSecondary}</span>
@@ -66,134 +134,303 @@ export function Header() {
         </div>
       </div>
 
-      {/* Main Navigation Row */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-        {/* Brand Logo */}
-        <a
-          href="/#home"
-          className="flex items-center group focus:outline-none"
-        >
-          <div className="relative h-12 sm:h-14 w-auto flex items-center">
-            <Image
-              src="/sunpak-logo.png"
-              alt="SUNPAK MMC"
-              width={180}
-              height={56}
-              className="h-11 sm:h-13 w-auto object-contain transition-transform group-hover:scale-102"
-              priority
-            />
-          </div>
+      {/* 2. MAIN HEADER (Logo, Search Bar, Wishlist, Cart) */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 md:gap-8">
+        {/* Logo */}
+        <a href="/#home" className="flex items-center shrink-0">
+          <Image
+            src="/sunpak-logo.png"
+            alt="SUNPAK MMC"
+            width={175}
+            height={52}
+            className="h-10 sm:h-12 w-auto object-contain"
+            priority
+          />
         </a>
 
-        {/* Desktop Nav Links */}
-        <nav className="hidden lg:flex items-center gap-7">
-          {navItems.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm font-bold text-[#2B3A4E] hover:text-[#C88D25] transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-[#E5A83B] hover:after:w-full after:transition-all"
-            >
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Right Controls: Language Switcher + WhatsApp CTA */}
-        <div className="flex items-center gap-3">
-          {/* Language Switcher (AZ / EN / RU) */}
-          <div
-            role="group"
-            aria-label="Language Switcher"
-            className="inline-flex items-center bg-[#FAF3E3] p-1 rounded-lg border border-[#EAE2D5]"
+        {/* Search Bar with Autocomplete (Monopak Style) */}
+        <div ref={searchContainerRef} className="hidden md:flex flex-1 max-w-xl relative">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (searchQuery.trim()) {
+                window.location.href = `/#catalog?q=${encodeURIComponent(searchQuery)}`;
+              }
+            }}
+            className="w-full flex items-center rounded-lg border border-[#D5DCE4] bg-[#FAF8F5] focus-within:border-[#1E2B3A] focus-within:ring-2 focus-within:ring-[#1E2B3A]/10 transition-all overflow-hidden"
           >
-            {LANGUAGES.map((lang) => {
-              const active = language === lang.code;
-              return (
-                <button
-                  key={lang.code}
-                  type="button"
-                  onClick={() => setLanguage(lang.code)}
-                  className={`px-2.5 py-1 text-xs font-bold rounded-md transition-all cursor-pointer ${
-                    active
-                      ? "bg-[#2B3A4E] text-[#E5A83B] shadow-xs"
-                      : "text-[#2B3A4E] hover:text-[#C88D25] hover:bg-white/60"
-                  }`}
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setSearchFocused(true)}
+              placeholder={
+                language === "az"
+                  ? "Məhsul üzrə axtarış (ad və ya kod)..."
+                  : language === "ru"
+                  ? "Поиск по названию или коду товара..."
+                  : "Search products by name or code..."
+              }
+              className="flex-1 px-4 py-2.5 text-sm bg-transparent outline-none text-[#1E2B3A] placeholder-[#8A9BA8]"
+            />
+            <button
+              type="submit"
+              className="bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white px-5 py-2.5 text-sm font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
+            >
+              <Search className="w-4 h-4" />
+              <span>{language === "az" ? "Axtar" : language === "ru" ? "Искать" : "Search"}</span>
+            </button>
+          </form>
+
+          {/* Autocomplete Dropdown */}
+          {searchFocused && searchResults.length > 0 && (
+            <div className="absolute top-full left-0 right-0 mt-1 bg-white rounded-xl shadow-xl border border-[#EAE2D5] py-2 z-50 overflow-hidden">
+              <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#8A9BA8] border-b border-[#F0EAE1]">
+                {language === "az" ? "Tapılan məhsullar" : language === "ru" ? "Найденные товары" : "Products found"}
+              </div>
+              {searchResults.map((item) => (
+                <a
+                  key={item.id}
+                  href={`/#product-${item.id}`}
+                  onClick={() => setSearchFocused(false)}
+                  className="flex items-center gap-3 px-3 py-2.5 hover:bg-[#FAF8F5] transition-colors border-b border-[#F7F4EE] last:border-0"
                 >
-                  {lang.label}
-                </button>
-              );
-            })}
+                  <div className="w-10 h-10 rounded-md bg-[#F4EFE6] relative overflow-hidden shrink-0">
+                    <Image src={item.imageUrl} alt={item.title[language]} fill className="object-cover" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-mono font-bold bg-[#EAE2D5] text-[#1E2B3A] px-1.5 py-0.5 rounded">
+                        #{item.code}
+                      </span>
+                      <p className="text-xs font-bold text-[#1E2B3A] truncate">{item.title[language]}</p>
+                    </div>
+                    <p className="text-[11px] text-[#C88D25] font-semibold">{item.price.toFixed(3)} ₼ / ədəd</p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#8A9BA8]" />
+                </a>
+              ))}
+            </div>
+          )}
+        </div>
+
+        {/* Right side controls: Language, Wishlist, Cart */}
+        <div className="flex items-center gap-2 sm:gap-4 shrink-0">
+          {/* Language Switcher */}
+          <div className="flex items-center bg-[#F4EFE6] rounded-lg p-0.5 text-xs font-bold text-[#1E2B3A]">
+            {LANGUAGES.map((lang) => (
+              <button
+                key={lang.code}
+                onClick={() => setLanguage(lang.code)}
+                className={`px-2 py-1 rounded transition-colors ${
+                  language === lang.code
+                    ? "bg-[#1E2B3A] text-white shadow-xs"
+                    : "text-[#5A6E82] hover:text-[#1E2B3A]"
+                }`}
+              >
+                {lang.label}
+              </button>
+            ))}
           </div>
 
-          {/* WhatsApp CTA Button */}
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm hover:shadow-md transition-all active:scale-[0.99]"
-          >
-            <WhatsAppIcon className="w-4 h-4 fill-current" />
-            <span>WhatsApp</span>
-          </a>
-
-          {/* Mobile Menu Toggle */}
+          {/* Wishlist Button (Monopak Style) */}
           <button
-            type="button"
+            onClick={() => setIsWishlistOpen(true)}
+            className="relative flex items-center gap-2 px-2.5 py-2 rounded-lg text-[#1E2B3A] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+            title={language === "az" ? "İstək siyahısı" : language === "ru" ? "Избранное" : "Wishlist"}
+          >
+            <div className="relative">
+              <Heart className={`w-5 h-5 ${wishlist.length > 0 ? "fill-[#C93B2B] text-[#C93B2B]" : "text-[#1E2B3A]"}`} />
+              {wishlist.length > 0 && (
+                <span className="absolute -top-2 -right-2 bg-[#C93B2B] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+                  {wishlist.length}
+                </span>
+              )}
+            </div>
+            <div className="hidden xl:flex flex-col text-left">
+              <span className="text-[11px] text-[#8A9BA8] leading-none">
+                {language === "az" ? "Seçilmişlər" : language === "ru" ? "Избранное" : "Wishlist"}
+              </span>
+              <span className="text-xs font-bold text-[#1E2B3A] leading-tight">({wishlist.length})</span>
+            </div>
+          </button>
+
+          {/* Cart Button (Monopak Style with Live Counter & Total AZN) */}
+          <button
+            onClick={() => setIsCartOpen(true)}
+            className="flex items-center gap-2.5 bg-[#FAF8F5] hover:bg-[#F2EDE4] border border-[#EAE2D5] px-3 sm:px-3.5 py-2 rounded-xl transition-all shadow-xs cursor-pointer group"
+          >
+            <div className="relative">
+              <ShoppingCart className="w-5 h-5 text-[#1E2B3A] group-hover:scale-105 transition-transform" />
+              <span className="absolute -top-2.5 -right-2.5 bg-[#1FA65D] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center ring-2 ring-white">
+                {totalItems}
+              </span>
+            </div>
+            <div className="hidden sm:flex flex-col text-left">
+              <span className="text-[10px] uppercase font-bold text-[#8A9BA8] leading-none">
+                {language === "az" ? "Səbət" : language === "ru" ? "Корзина" : "Cart"}
+              </span>
+              <span className="text-xs font-bold text-[#1FA65D] leading-tight">
+                {totalAmount.toFixed(2)} ₼
+              </span>
+            </div>
+          </button>
+
+          {/* Mobile menu trigger */}
+          <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle Menu"
-            className="lg:hidden p-2 rounded-lg text-[#2B3A4E] hover:bg-[#FAF3E3] border border-[#EAE2D5]"
+            className="lg:hidden p-2 rounded-lg text-[#1E2B3A] hover:bg-[#FAF8F5]"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* 3. NAVIGATION ROW WITH "BÜTÜN KATEQORİYALAR" (Monopak Red Dropdown + Menu Links) */}
+      <div className="border-t border-[#EAE2D5] bg-[#FAF8F5] hidden lg:block">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          <div className="flex items-center gap-6">
+            {/* Red "Bütün kateqoriyalar" Dropdown Button */}
+            <div ref={catMenuRef} className="relative">
+              <button
+                onClick={() => setCategoriesOpen(!categoriesOpen)}
+                className="bg-[#C93B2B] hover:bg-[#B32F20] text-white font-bold text-sm px-5 py-3 flex items-center gap-3 transition-colors rounded-t-sm shadow-xs cursor-pointer"
+              >
+                <LayoutGrid className="w-4 h-4" />
+                <span>
+                  {language === "az"
+                    ? "Bütün kateqoriyalar"
+                    : language === "ru"
+                    ? "Все категории"
+                    : "All Categories"}
+                </span>
+                <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${categoriesOpen ? "rotate-180" : ""}`} />
+              </button>
+
+              {/* Category Dropdown Menu */}
+              {categoriesOpen && (
+                <div className="absolute top-full left-0 w-72 bg-white rounded-b-xl shadow-2xl border border-[#EAE2D5] border-t-0 py-2 z-50">
+                  {CATEGORIES_LIST.map((cat) => (
+                    <a
+                      key={cat.id}
+                      href={`/#category-${cat.id}`}
+                      onClick={() => setCategoriesOpen(false)}
+                      className="flex items-center gap-3 px-4 py-2.5 text-sm text-[#1E2B3A] hover:bg-[#FAF8F5] hover:text-[#C93B2B] font-semibold transition-colors"
+                    >
+                      <span className="text-base">{cat.icon}</span>
+                      <span>{cat.name[language]}</span>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Main Nav Links */}
+            <nav className="flex items-center gap-7">
+              {navLinks.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-sm font-bold text-[#1E2B3A] hover:text-[#C93B2B] transition-colors py-3 relative"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+          </div>
+
+          {/* Quick WhatsApp Action Button */}
+          <a
+            href={`https://wa.me/${whatsappNum}?text=${encodeURIComponent(
+              "Salam SUNPAK MMC! Saytdan məhsul sifarişi barədə yazmaq istəyirəm."
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 text-xs font-bold text-[#1FA65D] hover:text-[#18854A] transition-colors bg-[#E8F7EE] px-3.5 py-1.5 rounded-full"
+          >
+            <WhatsAppIcon className="w-4 h-4 text-[#1FA65D]" />
+            <span>{language === "az" ? "WhatsApp Sifariş" : language === "ru" ? "Заказ в WhatsApp" : "Order via WhatsApp"}</span>
+          </a>
+        </div>
+      </div>
+
+      {/* MOBILE MENU ACCORDION */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-[#EAE2D5] px-4 pt-3 pb-6 space-y-3 shadow-lg">
-          <nav className="flex flex-col space-y-1">
-            {navItems.map((item) => (
+        <div className="lg:hidden border-t border-[#EAE2D5] bg-white px-4 pt-3 pb-6 space-y-3">
+          {/* Mobile search */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (searchQuery.trim()) {
+                window.location.href = `/#catalog?q=${encodeURIComponent(searchQuery)}`;
+                setMobileMenuOpen(false);
+              }
+            }}
+            className="flex items-center rounded-lg border border-[#D5DCE4] bg-[#FAF8F5] overflow-hidden"
+          >
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={language === "az" ? "Məhsul axtar..." : language === "ru" ? "Поиск товара..." : "Search..."}
+              className="flex-1 px-3 py-2 text-sm bg-transparent outline-none text-[#1E2B3A]"
+            />
+            <button type="submit" className="bg-[#1E2B3A] text-white p-2">
+              <Search className="w-4 h-4" />
+            </button>
+          </form>
+
+          {/* Mobile categories button */}
+          <div className="bg-[#C93B2B] text-white p-2.5 rounded-lg font-bold text-sm flex items-center justify-between">
+            <span className="flex items-center gap-2">
+              <LayoutGrid className="w-4 h-4" />
+              {language === "az" ? "Kateqoriyalar" : language === "ru" ? "Категории" : "Categories"}
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-1.5 pl-2">
+            {CATEGORIES_LIST.map((cat) => (
+              <a
+                key={cat.id}
+                href={`/#category-${cat.id}`}
+                onClick={() => setMobileMenuOpen(false)}
+                className="text-xs text-[#5A6E82] hover:text-[#1E2B3A] py-1 font-medium"
+              >
+                {cat.icon} {cat.name[language]}
+              </a>
+            ))}
+          </div>
+
+          <div className="border-t border-[#EAE2D5] pt-2 space-y-1">
+            {navLinks.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2.5 rounded-lg text-base font-bold text-[#2B3A4E] hover:bg-[#FAF3E3] hover:text-[#C88D25] transition-colors"
+                className="block py-2 text-sm font-bold text-[#1E2B3A] hover:text-[#C93B2B]"
               >
                 {item.label}
               </a>
             ))}
-          </nav>
+          </div>
 
-          <div className="pt-3 border-t border-[#EAE2D5] flex flex-col gap-2.5">
+          <div className="pt-2 border-t border-[#EAE2D5] flex flex-col gap-2">
             <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full inline-flex items-center justify-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white text-base font-bold px-4 py-3.5 rounded-xl shadow-sm active:scale-[0.99] transition-all"
+              href={`tel:${cleanPhonePrimary}`}
+              className="flex items-center gap-2 text-xs font-semibold text-[#1E2B3A]"
             >
-              <WhatsAppIcon className="w-5 h-5 fill-current" />
-              <span>WhatsApp</span>
+              <Phone className="w-4 h-4 text-[#C88D25]" />
+              <span>{phonePrimary}</span>
             </a>
-            <div className="flex flex-col gap-2 pt-1">
-              <a
-                href={`tel:${cleanPhonePrimary}`}
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] text-base font-black py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
-              >
-                <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
-                <span>{phonePrimary}</span>
-              </a>
-              <a
-                href={`tel:${cleanPhoneSecondary}`}
-                className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] text-base font-black py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
-              >
-                <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
-                <span>{phoneSecondary}</span>
-              </a>
-            </div>
+            <a
+              href={`tel:${cleanPhoneSecondary}`}
+              className="flex items-center gap-2 text-xs font-semibold text-[#1E2B3A]"
+            >
+              <Phone className="w-4 h-4 text-[#C88D25]" />
+              <span>{phoneSecondary}</span>
+            </a>
           </div>
         </div>
       )}
     </header>
   );
 }
-

@@ -3,6 +3,7 @@ import { Montserrat, Manrope } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { SiteDataProvider } from "@/context/SiteDataContext";
+import { CartProvider } from "@/context/CartContext";
 
 const montserrat = Montserrat({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -34,7 +35,9 @@ export default function RootLayout({
     <html lang="az" className={`${montserrat.variable} ${manrope.variable}`}>
       <body className="antialiased min-h-screen flex flex-col font-sans">
         <LanguageProvider>
-          <SiteDataProvider>{children}</SiteDataProvider>
+          <SiteDataProvider>
+            <CartProvider>{children}</CartProvider>
+          </SiteDataProvider>
         </LanguageProvider>
       </body>
     </html>
