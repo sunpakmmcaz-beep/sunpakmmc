@@ -164,6 +164,8 @@ export function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [addedItem, setAddedItem] = useState<string | null>(null);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
   const totalSlides = HERO_SLIDES.length;
@@ -175,6 +177,28 @@ export function Hero() {
   const prevSlide = useCallback(() => {
     setCurrentSlide((prev) => (prev - 1 + totalSlides) % totalSlides);
   }, [totalSlides]);
+
+  // Touch swipe handling for mobile
+  const onTouchStart = (e: React.TouchEvent) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > 45;
+    const isRightSwipe = distance < -45;
+    if (isLeftSwipe) {
+      nextSlide();
+    } else if (isRightSwipe) {
+      prevSlide();
+    }
+  };
 
   // Autoplay timer
   useEffect(() => {
@@ -217,7 +241,12 @@ export function Hero() {
       className="relative w-full overflow-hidden bg-[#FAF8F5] border-b border-[#EAE2D5] select-none"
     >
       {/* FULL-WIDTH WIDESCREEN BANNER STAGE */}
-      <div className="relative w-full h-[500px] sm:h-[540px] md:h-[580px] lg:h-[620px] overflow-hidden">
+      <div
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+        className="relative w-full h-[500px] sm:h-[540px] md:h-[580px] lg:h-[620px] overflow-hidden"
+      >
         {/* Banner Images Layer with Crossfade */}
         {HERO_SLIDES.map((slide, idx) => (
           <div
@@ -317,12 +346,12 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Circular Navigation Arrows at the screen edges (< and > Monopak Style) */}
+        {/* Circular Navigation Arrows at the screen edges (< and > Monopak Style) - Desktop / Tablet only */}
         <button
           type="button"
           onClick={prevSlide}
           aria-label="Əvvəlki slayd"
-          className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/85 hover:bg-white text-[#1E2B3A] border border-[#EAE2D5] shadow-xl flex items-center justify-center transition-all hover:scale-108 active:scale-95 cursor-pointer backdrop-blur-md"
+          className="hidden md:flex absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/85 hover:bg-white text-[#1E2B3A] border border-[#EAE2D5] shadow-xl items-center justify-center transition-all hover:scale-108 active:scale-95 cursor-pointer backdrop-blur-md"
         >
           <ChevronLeft className="w-6 h-6 sm:w-7 sm:h-7" />
         </button>
@@ -331,7 +360,7 @@ export function Hero() {
           type="button"
           onClick={nextSlide}
           aria-label="Növbəti slayd"
-          className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/85 hover:bg-white text-[#1E2B3A] border border-[#EAE2D5] shadow-xl flex items-center justify-center transition-all hover:scale-108 active:scale-95 cursor-pointer backdrop-blur-md"
+          className="hidden md:flex absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-11 h-11 sm:w-14 sm:h-14 rounded-full bg-white/85 hover:bg-white text-[#1E2B3A] border border-[#EAE2D5] shadow-xl items-center justify-center transition-all hover:scale-108 active:scale-95 cursor-pointer backdrop-blur-md"
         >
           <ChevronRight className="w-6 h-6 sm:w-7 sm:h-7" />
         </button>
