@@ -1,0 +1,321 @@
+"use client";
+
+import React, { useState, useMemo } from "react";
+import Link from "next/link";
+import { ProductCard } from "@/components/ProductCard";
+import { useLanguage } from "@/context/LanguageContext";
+import { useSiteData } from "@/context/SiteDataContext";
+import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import {
+  CATEGORIES_CATALOG,
+  resolveCategory,
+  CategoryDefinition,
+} from "@/data/categories";
+import {
+  Coffee,
+  Box,
+  ShoppingBag,
+  CupSoda,
+  Layers,
+  LayoutGrid,
+  ChevronRight,
+  Search,
+  Sparkles,
+  Phone,
+  Package,
+} from "lucide-react";
+
+export interface CategoryDetailViewProps {
+  categorySlug: string;
+}
+
+const ICON_MAP: Record<CategoryDefinition["iconName"], React.ComponentType<{ className?: string }>> = {
+  coffee: Coffee,
+  box: Box,
+  "shopping-bag": ShoppingBag,
+  "cup-soda": CupSoda,
+  layers: Layers,
+  grid: LayoutGrid,
+};
+
+export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
+  const { language } = useLanguage();
+  const { products, content } = useSiteData();
+  const [searchQuery, setSearchQuery] = useState("");
+
+  const currentCategory = useMemo(() => resolveCategory(categorySlug), [categorySlug]);
+  const whatsappNumber = content.contacts?.whatsappNumber || "994507951787";
+
+  // Filter products by category & search
+  const filteredProducts = useMemo(() => {
+    return products.filter((p) => {
+      const matchesCategory =
+        currentCategory.id === "all" ||
+        p.category === currentCategory.canonicalCategory;
+      if (!matchesCategory) return false;
+
+      if (!searchQuery.trim()) return true;
+      const q = searchQuery.toLowerCase().trim();
+      return (
+        p.title[language].toLowerCase().includes(q) ||
+        p.description[language].toLowerCase().includes(q) ||
+        p.code.toLowerCase().includes(q) ||
+        p.sizes.some((s) => s.toLowerCase().includes(q))
+      );
+    });
+  }, [products, currentCategory, searchQuery, language]);
+
+  const IconComponent = ICON_MAP[currentCategory.iconName] || LayoutGrid;
+
+  const tLocal = {
+    az: {
+      home: "Ana səhifə",
+      categories: "Kateqoriyalar",
+      searchPlaceholder: `${currentCategory.name.az} bölməsində axtar...`,
+      itemsFound: (n: number) => `${n} məhsul tapıldı`,
+      resetSearch: "Axtarışı sıfırla",
+      noProducts: "Bu axtarış üzrə heç bir məhsul tapılmadı",
+      noProductsDesc: "Zəhmət olmasa başqa axtarış sözü daxil edin və ya bütün çeşidlərə baxın.",
+      b2bTitle: "Topdan Satış və Fərdi Loqo Çapı",
+      b2bDesc: "Kafeniz və ya restoranınız üçün böyük tirajla sifariş etmək istəyirsiniz? Fabrikimiz sizə ən sərfəli topdan qiymətləri təklif edir.",
+      whatsappOrder: "WhatsApp ilə Topdan Sifariş",
+      callUs: "Zəng et",
+      qualityBadge: "100% Qida Sertifikatlı İstehsal",
+    },
+    ru: {
+      home: "Главная",
+      categories: "Категории",
+      searchPlaceholder: `Поиск в разделе ${currentCategory.name.ru}...`,
+      itemsFound: (n: number) => `Найдено ${n} товаров`,
+      resetSearch: "Сбросить поиск",
+      noProducts: "По вашему запросу ничего не найдено",
+      noProductsDesc: "Попробуйте изменить поисковый запрос или просмотрите все категории.",
+      b2bTitle: "Оптовые Поставки и Печать Логотипа",
+      b2bDesc: "Хотите заказать продукцию оптом со своим брендингом для кафе или ресторана? Наша фабрика предложит вам лучшие фабричные цены в Баку.",
+      whatsappOrder: "Заказ оптом в WhatsApp",
+      callUs: "Позвонить",
+      qualityBadge: "100% Сертифицированное пищевое производство",
+    },
+    en: {
+      home: "Home",
+      categories: "Categories",
+      searchPlaceholder: `Search in ${currentCategory.name.en}...`,
+      itemsFound: (n: number) => `${n} products found`,
+      resetSearch: "Reset search",
+      noProducts: "No products found for this search",
+      noProductsDesc: "Please try another keyword or browse all catalog categories.",
+      b2bTitle: "Wholesale & Custom Logo Printing",
+      b2bDesc: "Need large volume packaging for your cafe, restaurant or delivery brand? Our factory provides the best direct manufacturer rates.",
+      whatsappOrder: "Order Wholesale via WhatsApp",
+      callUs: "Call us",
+      qualityBadge: "100% Food-Grade Certified Manufacturing",
+    },
+  }[language];
+
+  const handleWhatsAppCategoryOrder = () => {
+    const message = `Salam SUNPAK MMC! "${currentCategory.name.az}" kateqoriyasından məhsullar və topdan/loqolu sifariş barədə məlumat almaq istəyirəm.`;
+    window.open(
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FAF8F5]">
+      {/* 1. Breadcrumbs (Golden Ratio / Fibonacci: px-[21px] sm:px-[34px], py-[13px]) */}
+      <nav
+        aria-label="Breadcrumb"
+        className="bg-white border-b border-[#EAE2D5] px-[21px] sm:px-[34px] py-[13px]"
+      >
+        <div className="max-w-7xl mx-auto flex items-center gap-[8px] text-[13px] font-semibold text-[#5A6E82] overflow-x-auto whitespace-nowrap">
+          <Link
+            href="/"
+            className="hover:text-[#2B3A4E] transition-colors flex items-center gap-1.5"
+          >
+            <span>{tLocal.home}</span>
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-[#8A9BA8] shrink-0" />
+          <Link
+            href="/categories/all"
+            className="hover:text-[#2B3A4E] transition-colors"
+          >
+            <span>{tLocal.categories}</span>
+          </Link>
+          <ChevronRight className="w-3.5 h-3.5 text-[#8A9BA8] shrink-0" />
+          <span className="font-extrabold text-[#2B3A4E]">
+            {currentCategory.name[language]}
+          </span>
+        </div>
+      </nav>
+
+      {/* 2. Category Hero Section (Fibonacci padding py-[34px] lg:py-[55px]) */}
+      <section className="bg-gradient-to-b from-white to-[#FAF8F5] border-b border-[#EAE2D5] px-[21px] sm:px-[34px] py-[34px] lg:py-[55px]">
+        <div className="max-w-7xl mx-auto space-y-[21px]">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-[21px]">
+            {/* Left: Icon, Title, Description */}
+            <div className="flex items-start gap-[21px] max-w-3xl">
+              <div className="w-[55px] h-[55px] sm:w-[68px] sm:h-[68px] rounded-[21px] bg-[#2B3A4E] text-[#E5A83B] flex items-center justify-center shrink-0 shadow-md">
+                <IconComponent className="w-7 h-7 sm:w-8 sm:h-8" />
+              </div>
+
+              <div className="space-y-[8px]">
+                <div className="flex flex-wrap items-center gap-[8px]">
+                  <span className="px-[13px] py-[3px] rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-[11px] font-extrabold uppercase tracking-wider">
+                    {currentCategory.badge[language]}
+                  </span>
+                  <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-[10px] py-[3px] rounded-full">
+                    {tLocal.qualityBadge}
+                  </span>
+                </div>
+
+                <h1 className="text-[26px] sm:text-[34px] lg:text-[42px] font-black text-[#2B3A4E] leading-tight tracking-tight">
+                  {currentCategory.name[language]}
+                </h1>
+
+                <p className="text-[14px] sm:text-[16px] text-[#5A6E82] leading-relaxed">
+                  {currentCategory.description[language]}
+                </p>
+              </div>
+            </div>
+
+            {/* Right: Quick WhatsApp Inquiry CTA Button */}
+            <div className="shrink-0 flex items-center">
+              <button
+                type="button"
+                onClick={handleWhatsAppCategoryOrder}
+                className="w-full sm:w-auto h-[50px] inline-flex items-center justify-center gap-[8px] bg-[#1FA65D] hover:bg-[#178C4D] text-white font-extrabold text-[14px] px-[21px] rounded-[13px] shadow-md transition-all cursor-pointer active:scale-[0.99]"
+              >
+                <WhatsAppIcon className="w-4.5 h-4.5 fill-current" />
+                <span>{tLocal.whatsappOrder}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Category Switcher Tabs (Fibonacci rhythm, smooth horizontal scroll) */}
+          <div className="pt-[13px] border-t border-[#EAE2D5]">
+            <div className="flex items-center gap-[8px] overflow-x-auto pb-2 scrollbar-none">
+              {CATEGORIES_CATALOG.map((cat) => {
+                const isActive = cat.id === currentCategory.id;
+                const CatIcon = ICON_MAP[cat.iconName] || LayoutGrid;
+                return (
+                  <Link
+                    key={cat.id}
+                    href={cat.id === "all" ? "/categories/all" : `/categories/${cat.id}`}
+                    className={`inline-flex items-center gap-[8px] px-[16px] h-[42px] rounded-[13px] text-[13px] font-extrabold whitespace-nowrap transition-all cursor-pointer border select-none shrink-0 ${
+                      isActive
+                        ? "bg-[#2B3A4E] text-[#E5A83B] border-[#2B3A4E] shadow-sm scale-[1.02]"
+                        : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:bg-[#FAF3E3] hover:border-[#E5A83B]"
+                    }`}
+                  >
+                    <CatIcon className={`w-4 h-4 ${isActive ? "text-[#E5A83B]" : "text-[#C88D25]"}`} />
+                    <span>{cat.name[language]}</span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Product Catalog Grid Section (Fibonacci: py-[34px] sm:py-[55px]) */}
+      <section className="max-w-7xl mx-auto px-[21px] sm:px-[34px] py-[34px] sm:py-[55px] space-y-[34px]">
+        {/* Controls Bar: Search & Count */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[13px] bg-white p-[13px] sm:p-[16px] rounded-[21px] border border-[#EAE2D5] shadow-xs">
+          <div className="text-[14px] font-bold text-[#2B3A4E] flex items-center gap-[8px]">
+            <span className="w-[8px] h-[8px] rounded-full bg-[#1FA65D]" />
+            <span>{tLocal.itemsFound(filteredProducts.length)}</span>
+          </div>
+
+          <div className="relative w-full sm:w-[320px]">
+            <Search className="w-4 h-4 text-[#8A9BA8] absolute left-[13px] top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={tLocal.searchPlaceholder}
+              className="w-full pl-[38px] pr-[16px] py-[10px] text-[13px] font-medium bg-[#FAF8F5] border border-[#EAE2D5] rounded-[13px] focus:bg-white focus:border-[#E5A83B] focus:ring-1 focus:ring-[#E5A83B] outline-none transition-all placeholder:text-[#8A9BA8]"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="absolute right-[13px] top-1/2 -translate-y-1/2 text-[11px] font-bold text-[#8A9BA8] hover:text-[#2B3A4E]"
+              >
+                ✕
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Product Cards Grid (Fibonacci gap: gap-[13px] sm:gap-[21px]) */}
+        {filteredProducts.length > 0 ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-[13px] sm:gap-[21px]">
+            {filteredProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        ) : (
+          /* Empty state */
+          <div className="text-center py-[55px] bg-white rounded-[21px] border border-[#EAE2D5] p-[21px] sm:p-[34px] space-y-[21px]">
+            <div className="w-[68px] h-[68px] rounded-full bg-[#FAF3E3] text-[#C88D25] flex items-center justify-center mx-auto shadow-xs">
+              <Package className="w-8 h-8" />
+            </div>
+            <div className="space-y-[8px]">
+              <h3 className="text-[18px] sm:text-[21px] font-black text-[#2B3A4E]">
+                {tLocal.noProducts}
+              </h3>
+              <p className="text-[13px] text-[#5A6E82] max-w-md mx-auto">
+                {tLocal.noProductsDesc}
+              </p>
+            </div>
+            <div>
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="h-[46px] px-[21px] rounded-[13px] bg-[#2B3A4E] text-[#E5A83B] font-extrabold text-[13px] hover:bg-[#1E2B3A] transition-all cursor-pointer shadow-xs"
+              >
+                {tLocal.resetSearch}
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* 4. Bottom B2B Consultation Banner (Fibonacci: p-[21px] sm:p-[34px], rounded-[21px]) */}
+        <div className="bg-[#1E2B3A] text-white rounded-[21px] sm:rounded-[34px] p-[21px] sm:p-[34px] shadow-xl border-2 border-[#E5A83B] flex flex-col lg:flex-row items-center justify-between gap-[21px]">
+          <div className="space-y-[8px] max-w-2xl text-center lg:text-left">
+            <div className="inline-flex items-center gap-1.5 px-[13px] py-[3px] rounded-full bg-[#FAF3E3]/15 text-[#E5A83B] border border-[#E5A83B]/30 text-[11px] font-extrabold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>{tLocal.b2bTitle}</span>
+            </div>
+            <h2 className="text-[21px] sm:text-[26px] font-black text-white leading-tight">
+              {currentCategory.name[language]} — Xüsusi Loqo Çapı və Fabrik Qiymətləri
+            </h2>
+            <p className="text-[13px] sm:text-[14px] text-slate-300 leading-relaxed">
+              {tLocal.b2bDesc}
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-[13px] shrink-0 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={handleWhatsAppCategoryOrder}
+              className="w-full sm:w-auto h-[50px] inline-flex items-center justify-center gap-[8px] bg-[#1FA65D] hover:bg-[#178C4D] text-white font-extrabold text-[14px] px-[21px] rounded-[13px] shadow-lg transition-all cursor-pointer active:scale-[0.99]"
+            >
+              <WhatsAppIcon className="w-5 h-5 fill-current" />
+              <span>{tLocal.whatsappOrder}</span>
+            </button>
+
+            <a
+              href="tel:+994507951787"
+              className="w-full sm:w-auto h-[50px] inline-flex items-center justify-center gap-[8px] bg-white/10 hover:bg-white/20 text-white font-bold text-[14px] px-[21px] rounded-[13px] transition-all cursor-pointer border border-white/20"
+            >
+              <Phone className="w-4 h-4 text-[#E5A83B]" />
+              <span>+994 50 795 17 87</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

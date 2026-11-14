@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { ArrowRight, Grid, Sparkles } from "lucide-react";
 
@@ -128,20 +129,20 @@ export function CategoryCardsSection() {
             </h2>
           </div>
 
-          <a
-            href="#products"
+          <Link
+            href="/categories/all"
             className="text-xs sm:text-sm font-bold text-[#1FA65D] hover:text-[#18854A] transition-colors underline underline-offset-4 decoration-2"
           >
             {language === "az" ? "Hamısına bax →" : language === "ru" ? "Смотреть все →" : "View all →"}
-          </a>
+          </Link>
         </div>
 
         {/* 2 COLUMNS ON MOBILE (grid-cols-2), 4 COLUMNS ON DESKTOP (lg:grid-cols-4) with Fibonacci gap */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-[13px] sm:gap-[21px]">
           {CATEGORIES.map((cat) => (
-            <a
+            <Link
               key={cat.id}
-              href={`#products`}
+              href={`/categories/${cat.targetCategory}`}
               className="group bg-white rounded-[21px] border border-[#EAE2D5] hover:border-[#1E2B3A] p-[13px] sm:p-[21px] flex flex-col justify-between transition-all duration-300 hover:shadow-lg relative overflow-hidden shadow-2xs"
             >
               {/* Top: Title & Count */}
@@ -174,7 +175,7 @@ export function CategoryCardsSection() {
                   <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0 group-hover:translate-x-0.5 transition-transform" />
                 </span>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </div>

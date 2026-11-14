@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSiteData } from "@/context/SiteDataContext";
 import { MapPin, Phone, Lock } from "lucide-react";
@@ -83,29 +84,29 @@ export function Footer() {
               </h4>
               <ul className="space-y-2.5 text-sm">
                 <li>
-                  <a href="#products" className="hover:text-[#E5A83B] transition-colors">
+                  <Link href="/categories/coffee-cups" className="hover:text-[#E5A83B] transition-colors">
                     {t.catalog.categories["coffee-cups"]}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-[#E5A83B] transition-colors">
+                  <Link href="/categories/cardboard-boxes" className="hover:text-[#E5A83B] transition-colors">
                     {t.catalog.categories["cardboard-boxes"]}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-[#E5A83B] transition-colors">
+                  <Link href="/categories/kraft-bags" className="hover:text-[#E5A83B] transition-colors">
                     {t.catalog.categories["kraft-bags"]}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-[#E5A83B] transition-colors">
+                  <Link href="/categories/cocktail-cups" className="hover:text-[#E5A83B] transition-colors">
                     {t.catalog.categories["cocktail-cups"]}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-[#E5A83B] transition-colors">
+                  <Link href="/categories/accessories" className="hover:text-[#E5A83B] transition-colors">
                     {t.catalog.categories["accessories"]}
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

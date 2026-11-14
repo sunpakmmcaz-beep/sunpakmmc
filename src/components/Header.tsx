@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { Language } from "@/i18n/translations";
 import {
@@ -381,9 +382,9 @@ export function Header() {
                   {CATEGORIES_LIST.map((cat) => {
                     const Icon = cat.Icon;
                     return (
-                      <a
+                      <Link
                         key={cat.id}
-                        href={`/#category-${cat.id}`}
+                        href={cat.id === "all" ? "/categories/all" : `/categories/${cat.id}`}
                         onClick={() => setCategoriesOpen(false)}
                         className="flex items-center gap-3.5 px-4 py-2.5 text-sm text-[#1E2B3A] hover:bg-[#FAF8F5] hover:text-[#C93B2B] font-semibold transition-colors group"
                       >
@@ -391,7 +392,7 @@ export function Header() {
                           <Icon className="w-4 h-4 text-[#C88D25] group-hover:text-[#C93B2B] transition-colors" />
                         </div>
                         <span>{cat.name[language]}</span>
-                      </a>
+                      </Link>
                     );
                   })}
                 </div>
@@ -575,9 +576,9 @@ export function Header() {
                   {CATEGORIES_LIST.map((cat) => {
                     const Icon = cat.Icon;
                     return (
-                      <a
+                      <Link
                         key={cat.id}
-                        href={`/#category-${cat.id}`}
+                        href={cat.id === "all" ? "/categories/all" : `/categories/${cat.id}`}
                         onClick={() => setMobileMenuOpen(false)}
                         className="flex items-center gap-[13px] p-[13px] rounded-[13px] bg-[#FAF8F5] hover:bg-[#FAF3E3] border border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] transition-all cursor-pointer group"
                       >
@@ -588,7 +589,7 @@ export function Header() {
                           {cat.name[language]}
                         </span>
                         <ArrowRight className="w-4 h-4 text-[#8A9BA8] group-hover:text-[#C93B2B] group-hover:translate-x-0.5 transition-all" />
-                      </a>
+                      </Link>
                     );
                   })}
                 </div>
