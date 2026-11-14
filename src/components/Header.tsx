@@ -25,6 +25,7 @@ import {
   User,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { FlagIcon } from "@/components/icons/FlagIcons";
 import { useSiteData } from "@/context/SiteDataContext";
 import { useCart } from "@/context/CartContext";
 import { useUser } from "@/context/UserContext";
@@ -251,14 +252,12 @@ export function Header() {
             <button
               type="button"
               onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-              className="h-[34px] px-[10px] rounded-[10px] bg-[#FAF8F5] hover:bg-[#F2EDE4] border border-[#EAE2D5] flex items-center gap-1.5 text-xs font-black text-[#1E2B3A] transition-all cursor-pointer active:scale-95 shadow-xs"
+              className="h-[34px] px-[10px] rounded-[10px] bg-[#FAF8F5] hover:bg-[#F2EDE4] border border-[#EAE2D5] flex items-center gap-2 text-xs font-black text-[#1E2B3A] transition-all cursor-pointer active:scale-95 shadow-xs"
               aria-expanded={langDropdownOpen}
               aria-label="Dili dəyiş"
             >
-              <span className="text-[12px]">
-                {LANGUAGES.find((l) => l.code === language)?.flag || "🌐"}
-              </span>
-              <span className="uppercase tracking-wider">{language}</span>
+              <FlagIcon lang={language} className="w-[18px] h-[12px]" />
+              <span className="uppercase tracking-wider font-extrabold">{language}</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-[#8A9BA8] transition-transform duration-200 ${
                   langDropdownOpen ? "rotate-180 text-[#C93B2B]" : ""
@@ -285,8 +284,8 @@ export function Header() {
                           : "text-[#1E2B3A] hover:bg-[#FAF8F5] hover:text-[#C93B2B]"
                       }`}
                     >
-                      <span className="flex items-center gap-2">
-                        <span className="text-sm">{lang.flag}</span>
+                      <span className="flex items-center gap-2.5">
+                        <FlagIcon lang={lang.code} className="w-[18px] h-[12px]" />
                         <span>{lang.full}</span>
                       </span>
                       {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#C93B2B]" />}
