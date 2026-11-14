@@ -154,3 +154,4 @@ export function NewsSection() {
     </section>
   );
 }
+
