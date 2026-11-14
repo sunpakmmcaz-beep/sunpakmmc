@@ -166,13 +166,13 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Floating WhatsApp Direct Integration Button */}
+      {/* Floating WhatsApp Direct Integration Button (positioned above mobile bottom nav) */}
       <a
         href={`https://wa.me/${whatsappNumber}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp Order"
-        className="fixed bottom-5 right-5 z-50 flex items-center gap-2.5 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-lg hover:shadow-xl transition-all border-2 border-white active:scale-95"
+        className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-xs sm:text-sm p-3.5 sm:px-4 sm:py-3 rounded-full shadow-xl hover:shadow-2xl transition-all border-2 border-white active:scale-95"
       >
         <WhatsAppIcon className="w-5 h-5 fill-current" />
         <span className="hidden sm:inline">WhatsApp</span>

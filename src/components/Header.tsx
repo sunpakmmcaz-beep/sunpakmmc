@@ -21,6 +21,7 @@ import {
   ShoppingBag,
   CupSoda,
   Layers,
+  User,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { useSiteData } from "@/context/SiteDataContext";
@@ -470,6 +471,76 @@ export function Header() {
           </div>
         </div>
       )}
+
+      {/* 4. MOBILE BOTTOM NAVIGATION BAR (Matches user screenshot: Menu, Account, Wishlist, Cart) */}
+      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EAE2D5] shadow-lg md:hidden">
+        <div className="grid grid-cols-4 h-14 max-w-md mx-auto items-center">
+          {/* 1. Menu (Toggles Mobile Menu / Categories) */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] transition-colors py-1 cursor-pointer"
+            aria-label="Menyu"
+          >
+            <Menu className="w-5 h-5 text-[#1E2B3A]" />
+            <span className="text-[10px] font-bold text-[#1E2B3A]">
+              {language === "az" ? "Menyu" : language === "ru" ? "Меню" : "Menu"}
+            </span>
+          </button>
+
+          {/* 2. Account / Profile */}
+          <a
+            href="/admin/login"
+            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] transition-colors py-1 cursor-pointer"
+            aria-label="Hesab"
+          >
+            <User className="w-5 h-5 text-[#1E2B3A]" />
+            <span className="text-[10px] font-bold text-[#1E2B3A]">
+              {language === "az" ? "Giriş" : language === "ru" ? "Войти" : "Account"}
+            </span>
+          </a>
+
+          {/* 3. Wishlist (Heart with green badge matching screenshot) */}
+          <button
+            type="button"
+            onClick={() => setIsWishlistOpen(true)}
+            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] transition-colors py-1 relative cursor-pointer"
+            aria-label="Seçilmişlər"
+          >
+            <div className="relative">
+              <Heart
+                className={`w-5 h-5 ${
+                  wishlist.length > 0 ? "fill-[#C93B2B] text-[#C93B2B]" : "text-[#1E2B3A]"
+                }`}
+              />
+              <span className="absolute -top-1.5 -right-2 bg-[#1FA65D] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
+                {wishlist.length}
+              </span>
+            </div>
+            <span className="text-[10px] font-bold text-[#1E2B3A]">
+              {language === "az" ? "İstək" : language === "ru" ? "Избранное" : "Wishlist"}
+            </span>
+          </button>
+
+          {/* 4. Cart (ShoppingCart with green badge matching screenshot) */}
+          <button
+            type="button"
+            onClick={() => setIsCartOpen(true)}
+            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] transition-colors py-1 relative cursor-pointer"
+            aria-label="Səbət"
+          >
+            <div className="relative">
+              <ShoppingCart className="w-5 h-5 text-[#1E2B3A]" />
+              <span className="absolute -top-1.5 -right-2 bg-[#1FA65D] text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center shadow-xs">
+                {totalItems}
+              </span>
+            </div>
+            <span className="text-[10px] font-bold text-[#1E2B3A]">
+              {language === "az" ? "Səbət" : language === "ru" ? "Корзина" : "Cart"}
+            </span>
+          </button>
+        </div>
+      </nav>
     </header>
   );
 }

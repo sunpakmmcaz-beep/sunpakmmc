@@ -18,7 +18,7 @@ import { ToastNotification } from "@/components/ui/ToastNotification";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5] pb-16 md:pb-0">
       {/* 3-Tier E-commerce Navbar */}
       <Header />
 
