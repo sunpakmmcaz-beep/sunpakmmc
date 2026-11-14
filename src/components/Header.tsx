@@ -310,10 +310,11 @@ export function Header() {
             </div>
           </button>
 
-          {/* Cart Button */}
+          {/* Cart Button (hidden on mobile since it's in the fixed bottom bar) */}
           <button
+            type="button"
             onClick={() => setIsCartOpen(true)}
-            className="flex items-center gap-2.5 bg-[#FAF8F5] hover:bg-[#F2EDE4] border border-[#EAE2D5] px-3 sm:px-3.5 py-2 rounded-xl transition-all shadow-xs cursor-pointer group"
+            className="hidden md:flex items-center gap-2.5 bg-[#FAF8F5] hover:bg-[#F2EDE4] border border-[#EAE2D5] px-3 sm:px-3.5 py-2 rounded-xl transition-all shadow-xs cursor-pointer group"
           >
             <div className="relative">
               <ShoppingCart className="w-5 h-5 text-[#1E2B3A] group-hover:scale-105 transition-transform" />
