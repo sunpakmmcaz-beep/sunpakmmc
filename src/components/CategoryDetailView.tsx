@@ -128,7 +128,7 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
         aria-label="Breadcrumb"
         className="bg-white border-b border-[#EAE2D5] px-[21px] sm:px-[34px] py-[13px]"
       >
-        <div className="max-w-7xl mx-auto flex items-center gap-[8px] text-[13px] font-semibold text-[#5A6E82] overflow-x-auto whitespace-nowrap">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-[8px] text-[13px] font-semibold text-[#5A6E82]">
           <Link
             href="/"
             className="hover:text-[#2B3A4E] transition-colors flex items-center gap-1.5"
@@ -192,9 +192,9 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
             </div>
           </div>
 
-          {/* Category Switcher Tabs (Fibonacci rhythm, smooth horizontal scroll) */}
+          {/* Category Switcher Tabs (Fibonacci rhythm, multi-row flex-wrap, no horizontal scroll) */}
           <div className="pt-[13px] border-t border-[#EAE2D5]">
-            <div className="flex items-center gap-[8px] overflow-x-auto pb-2 scrollbar-none">
+            <div className="flex flex-wrap items-center gap-[8px]">
               {CATEGORIES_CATALOG.map((cat) => {
                 const isActive = cat.id === currentCategory.id;
                 const CatIcon = ICON_MAP[cat.iconName] || LayoutGrid;

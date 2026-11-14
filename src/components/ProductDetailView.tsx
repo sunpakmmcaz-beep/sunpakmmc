@@ -65,7 +65,7 @@ export function ProductDetailView({
         {/* Breadcrumb Navigation & Back Link */}
         <ScrollReveal direction="up" distance={15}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EAE2D5]">
-            <nav className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium overflow-x-auto">
+            <nav className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium">
               <Link
                 href="/#home"
                 className="hover:text-[#C88D25] transition-colors shrink-0"

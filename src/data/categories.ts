@@ -153,3 +153,4 @@ export function resolveCategory(slug: string): CategoryDefinition {
   const found = CATEGORIES_CATALOG.find((c) => c.id === normalized);
   return found || CATEGORIES_CATALOG[0];
 }
+
