@@ -15,13 +15,13 @@ export function AboutSection() {
   const phoneSecondary = content.contacts?.phoneSecondary || "+994 55 395 17 87";
 
   return (
-    <section id="about" className="py-20 bg-white border-b border-[#EAE2D5]">
+    <section id="about" className="section-phi bg-white border-b border-[#EAE2D5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Visual Column */}
-          <div className="lg:col-span-5">
-            <ScrollReveal direction="up" distance={25}>
-              <div className="bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] rounded-3xl p-8 text-white shadow-xl relative overflow-hidden border-2 border-[#E5A83B]">
+        <div className="golden-grid-reverse gap-[21px] lg:gap-[34px] items-center">
+          {/* Left Visual Column (Golden Minor: 38.2%) */}
+          <div>
+            <ScrollReveal direction="up" distance={21}>
+              <div className="bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] rounded-[21px] p-[21px] sm:p-[34px] text-white shadow-xl relative overflow-hidden border-2 border-[#E5A83B]">
                 <div className="space-y-6 relative z-10">
                   <div className="flex items-center justify-between">
                     <Image
@@ -75,14 +75,14 @@ export function AboutSection() {
             </ScrollReveal>
           </div>
 
-          {/* Right Content Column */}
-          <div className="lg:col-span-7 space-y-6">
-            <ScrollReveal delay={120} direction="up" distance={25}>
-              <span className="inline-block px-3.5 py-1 rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-xs font-extrabold tracking-wider uppercase">
+          {/* Right Content Column (Golden Major: 61.8%) */}
+          <div className="space-y-[21px]">
+            <ScrollReveal delay={120} direction="up" distance={21}>
+              <span className="inline-block px-[13px] py-[5px] rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-xs font-extrabold tracking-wider uppercase">
                 {t.about.sectionBadge}
               </span>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight leading-tight mt-3">
+              <h2 className="section-title-phi font-extrabold text-[#2B3A4E] tracking-tight leading-tight mt-3">
                 {t.about.title}
               </h2>
 

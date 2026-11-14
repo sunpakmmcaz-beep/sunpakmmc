@@ -62,19 +62,19 @@ export function ContactsSection() {
   return (
     <section
       id="contacts"
-      className="py-20 bg-gradient-to-b from-[#FAF8F5] to-[#F3EBDD]"
+      className="section-phi bg-gradient-to-b from-[#FAF8F5] to-[#F3EBDD]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
-        <ScrollReveal direction="up" distance={24}>
-          <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
+        {/* Heading (Golden Ratio Typography & Fibonacci Spacing) */}
+        <ScrollReveal direction="up" distance={21}>
+          <div className="text-center max-w-3xl mx-auto space-y-3 mb-[34px] lg:mb-[55px]">
+            <span className="inline-block px-[13px] py-[5px] rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
               {t.contacts.sectionBadge}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
+            <h2 className="section-title-phi font-extrabold text-[#2B3A4E] tracking-tight">
               {t.contacts.title}
             </h2>
-            <p className="text-base text-slate-700 leading-relaxed">
+            <p className="text-base text-slate-700 leading-relaxed max-w-2xl mx-auto">
               {t.contacts.subtitle}
             </p>
           </div>
@@ -82,8 +82,8 @@ export function ContactsSection() {
 
         {/* Quick WhatsApp Inquiry Form (Centered) */}
         <div className="max-w-3xl mx-auto">
-          <ScrollReveal delay={120} direction="up" distance={24}>
-            <div className="bg-white rounded-3xl p-7 sm:p-10 border-2 border-[#EAE2D5] shadow-lg">
+          <ScrollReveal delay={120} direction="up" distance={21}>
+            <div className="bg-white rounded-[21px] p-[21px] sm:p-[34px] border-2 border-[#EAE2D5] shadow-lg">
               <div className="mb-6">
                 <h3 className="text-2xl font-extrabold text-[#2B3A4E]">
                   {t.contacts.form.title}

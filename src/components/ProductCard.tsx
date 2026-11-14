@@ -57,7 +57,7 @@ export function ProductCard({ product }: ProductCardProps) {
   };
 
   return (
-    <div className="group bg-white rounded-2xl border border-[#EAE2D5] hover:border-[#1E2B3A] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden relative">
+    <div className="group bg-white rounded-[21px] border border-[#EAE2D5] hover:border-[#1E2B3A] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden relative">
       {/* Product Photography Container - Clickable Link */}
       <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-white border-b border-[#EAE2D5] shrink-0">
         {/* Top Badges & Wishlist Overlay */}
@@ -111,8 +111,8 @@ export function ProductCard({ product }: ProductCardProps) {
         </Link>
       </div>
 
-      {/* Card Body */}
-      <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between">
+      {/* Card Body (Fibonacci padding) */}
+      <div className="p-[21px] flex-1 flex flex-col justify-between">
         <div>
           {/* Material Info */}
           <div className="flex items-center gap-1.5 text-xs font-semibold text-[#8A9BA8] mb-1.5">

@@ -229,29 +229,29 @@ export function PriceCalculator() {
   };
 
   return (
-    <section id="calculator" className="py-20 bg-gradient-to-b from-[#F3EBDD] to-[#FAF8F5] border-b border-[#EAE2D5]">
+    <section id="calculator" className="section-phi bg-gradient-to-b from-[#F3EBDD] to-[#FAF8F5] border-b border-[#EAE2D5]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading */}
-        <ScrollReveal direction="up" distance={24}>
-          <div className="text-center max-w-3xl mx-auto space-y-3 mb-12">
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
+        {/* Section Heading (Divine Proportion typography & Fibonacci spacing) */}
+        <ScrollReveal direction="up" distance={21}>
+          <div className="text-center max-w-3xl mx-auto space-y-3 mb-[34px] lg:mb-[55px]">
+            <span className="inline-flex items-center gap-1.5 px-[13px] py-[5px] rounded-full bg-[#2B3A4E] text-[#E5A83B] text-xs font-extrabold tracking-wider uppercase">
               <Calculator className="w-3.5 h-3.5 text-[#E5A83B]" />
               {titles.badge}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
+            <h2 className="section-title-phi font-extrabold text-[#2B3A4E] tracking-tight">
               {titles.title}
             </h2>
-            <p className="text-base text-slate-700 leading-relaxed">
+            <p className="text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl mx-auto">
               {titles.subtitle}
             </p>
           </div>
         </ScrollReveal>
 
-        {/* Main Calculator Card */}
-        <ScrollReveal delay={150} direction="up" distance={30}>
-          <div className="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border-2 border-[#EAE2D5] shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Controls Column */}
-            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+        {/* Main Calculator Card: Golden Split (61.8% controls, 38.2% result) */}
+        <ScrollReveal delay={150} direction="up" distance={34}>
+          <div className="bg-white rounded-[21px] p-[21px] sm:p-[34px] border-2 border-[#EAE2D5] shadow-xl golden-grid gap-[21px] lg:gap-[34px] items-stretch">
+            {/* Controls Column (Golden Section Major: 61.8%) */}
+            <div className="space-y-[21px]">
               {/* 1. Custom Styled Product Select Dropdown in Sunpak Theme */}
               <div className="relative" ref={dropdownRef}>
                 <label className="block text-sm sm:text-sm font-black uppercase tracking-wider text-[#2B3A4E] mb-2.5 sm:mb-2">
@@ -365,8 +365,8 @@ export function PriceCalculator() {
               </div>
             </div>
 
-            {/* Result Summary Box */}
-            <div className="lg:col-span-5 bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] text-white rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-5 shadow-xl border-2 border-[#E5A83B]">
+            {/* Result Summary Box (Golden Section Minor: 38.2%) */}
+            <div className="bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] text-white rounded-[21px] p-[21px] sm:p-[26px] flex flex-col justify-between space-y-[21px] shadow-xl border-2 border-[#E5A83B]">
               <div className="space-y-4">
                 {/* Header: Kalkulyasiya heading on top, badges below with clean margins */}
                 <div className="pb-3.5 border-b border-white/15">

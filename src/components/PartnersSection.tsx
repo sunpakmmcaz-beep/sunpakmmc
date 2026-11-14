@@ -19,7 +19,7 @@ export function PartnersSection() {
   const { language } = useLanguage();
 
   return (
-    <section className="py-12 bg-white border-b border-[#EAE2D5] overflow-hidden">
+    <section className="section-phi bg-white border-b border-[#EAE2D5] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C88D25] mb-2">
           <Handshake className="w-4 h-4 text-[#C88D25]" />
@@ -27,7 +27,7 @@ export function PartnersSection() {
             {language === "az" ? "Etibarlı Tərəfdaşlar" : language === "ru" ? "Надежные партнеры" : "Trusted Partners"}
           </span>
         </div>
-        <h2 className="text-xl sm:text-2xl font-extrabold text-[#1E2B3A] mb-8">
+        <h2 className="section-title-phi font-extrabold text-[#1E2B3A] mb-[34px]">
           {language === "az"
             ? "Bizi seçən aparıcı brendlər və şirkətlər"
             : language === "ru"
@@ -35,8 +35,8 @@ export function PartnersSection() {
             : "Leading brands and companies who choose us"}
         </h2>
 
-        {/* Brand Badges Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
+        {/* Brand Badges Grid (Fibonacci gap) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-[13px] sm:gap-[21px]">
           {PARTNERS.map((partner, idx) => (
             <div
               key={idx}

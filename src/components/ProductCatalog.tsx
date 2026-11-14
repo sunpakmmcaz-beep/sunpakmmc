@@ -48,15 +48,15 @@ export function ProductCatalog() {
   }, [selectedCategory, searchQuery, language, products]);
 
   return (
-    <section id="products" className="py-20 bg-white border-b border-[#EAE2D5]">
+    <section id="products" className="section-phi bg-white border-b border-[#EAE2D5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <ScrollReveal direction="up" distance={24}>
-          <div className="text-center max-w-3xl mx-auto space-y-3 mb-10">
-            <span className="inline-block px-3.5 py-1 rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-xs font-extrabold tracking-wider uppercase">
+        <ScrollReveal direction="up" distance={21}>
+          <div className="text-center max-w-3xl mx-auto space-y-3 mb-[34px] lg:mb-[55px]">
+            <span className="inline-block px-[13px] py-[5px] rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-xs font-extrabold tracking-wider uppercase">
               {t.catalog.sectionBadge}
             </span>
-            <h2 className="text-3xl sm:text-4xl font-extrabold text-[#2B3A4E] tracking-tight">
+            <h2 className="section-title-phi font-extrabold text-[#2B3A4E] tracking-tight">
               {t.catalog.title}
             </h2>
             <p className="text-base text-slate-600 leading-relaxed">
@@ -135,8 +135,8 @@ export function ProductCatalog() {
           </div>
         </ScrollReveal>
 
-        {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 items-stretch">
+        {/* Product Grid (Fibonacci gap) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-[21px] lg:gap-[34px] items-stretch">
           {filteredProducts.map((product, idx) => (
             <ScrollReveal
               key={product.id}

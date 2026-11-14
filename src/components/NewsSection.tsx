@@ -73,10 +73,10 @@ export function NewsSection() {
   const { language } = useLanguage();
 
   return (
-    <section id="news" className="py-12 lg:py-16 bg-[#FAF8F5] border-b border-[#EAE2D5]">
+    <section id="news" className="section-phi bg-[#FAF8F5] border-b border-[#EAE2D5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between mb-[34px]">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C93B2B] mb-1">
               <Newspaper className="w-3.5 h-3.5" />
@@ -84,18 +84,18 @@ export function NewsSection() {
                 {language === "az" ? "Bloq və Məqalələr" : language === "ru" ? "Блог и Статьи" : "Blog & Articles"}
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E2B3A] tracking-tight">
+            <h2 className="section-title-phi font-extrabold text-[#1E2B3A] tracking-tight">
               {language === "az" ? "Son xəbərlər" : language === "ru" ? "Последние новости" : "Latest News"}
             </h2>
           </div>
         </div>
 
-        {/* 3 News Cards Grid (Monopak Screenshot 5 Style) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {/* 3 News Cards Grid (Fibonacci spacing & Divine Proportion) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[21px] lg:gap-[34px]">
           {NEWS.map((item) => (
             <article
               key={item.id}
-              className="bg-white rounded-2xl border border-[#EAE2D5] hover:border-[#1E2B3A] overflow-hidden transition-all duration-300 hover:shadow-lg flex flex-col justify-between group"
+              className="bg-white rounded-[21px] border border-[#EAE2D5] hover:border-[#1E2B3A] overflow-hidden transition-all duration-300 hover:shadow-lg flex flex-col justify-between group"
             >
               <div>
                 {/* Photo */}

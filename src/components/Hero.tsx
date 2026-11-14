@@ -240,12 +240,12 @@ export function Hero() {
       onMouseLeave={() => setIsPaused(false)}
       className="relative w-full overflow-hidden bg-[#FAF8F5] border-b border-[#EAE2D5] select-none"
     >
-      {/* FULL-WIDTH WIDESCREEN BANNER STAGE */}
+      {/* FULL-WIDTH WIDESCREEN BANNER STAGE (Golden Height: 618px on desktop) */}
       <div
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
-        className="relative w-full h-[500px] sm:h-[540px] md:h-[580px] lg:h-[620px] overflow-hidden"
+        className="relative w-full h-[480px] sm:h-[530px] md:h-[570px] lg:h-[618px] overflow-hidden"
       >
         {/* Banner Images Layer with Crossfade */}
         {HERO_SLIDES.map((slide, idx) => (
@@ -265,29 +265,29 @@ export function Hero() {
               className="object-cover object-center lg:object-right-center"
             />
 
-            {/* Gradient Overlay for Text Readability on Left Side */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5]/98 via-[#FAF8F5]/90 sm:via-[#FAF8F5]/75 to-transparent w-full lg:w-3/5" />
+            {/* Gradient Overlay for Text Readability on Left Side (Golden Split: 61.8%) */}
+            <div className="absolute inset-0 bg-gradient-to-r from-[#FAF8F5]/98 via-[#FAF8F5]/90 sm:via-[#FAF8F5]/75 to-transparent w-full lg:w-[61.8%]" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#FAF8F5]/50 via-transparent to-transparent" />
           </div>
         ))}
 
-        {/* Floating Content Overlay Container */}
+        {/* Floating Content Overlay Container (Golden Section Major) */}
         <div className="relative z-20 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center">
-          <div className="max-w-2xl space-y-4 sm:space-y-6 text-left py-6">
+          <div className="max-w-2xl lg:max-w-[61.8%] space-y-[21px] text-left py-6">
             {/* Category Pill & SKU Badge */}
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#1E2B3A] text-[#E5A83B] text-xs font-bold tracking-wider uppercase shadow-xs">
+            <div className="flex items-center gap-[13px]">
+              <span className="inline-flex items-center gap-1.5 px-[13px] py-[5px] rounded-full bg-[#1E2B3A] text-[#E5A83B] text-xs font-bold tracking-wider uppercase shadow-xs">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{active.badge[language]}</span>
               </span>
 
-              <span className="bg-[#C93B2B] text-white text-xs font-mono font-bold px-2.5 py-1 rounded-md shadow-2xs">
+              <span className="bg-[#C93B2B] text-white text-xs font-mono font-bold px-[13px] py-[5px] rounded-md shadow-2xs">
                 #{active.sku}
               </span>
             </div>
 
-            {/* Headline */}
-            <h1 className="text-2xl sm:text-4xl md:text-5xl lg:text-5.5xl font-black text-[#1E2B3A] tracking-tight leading-[1.12]">
+            {/* Headline with Golden Ratio Typography Scale */}
+            <h1 className="hero-title-phi font-black text-[#1E2B3A] tracking-tight">
               {active.headline[language]}
             </h1>
 
@@ -301,11 +301,11 @@ export function Hero() {
               <span>{active.tagline[language]}</span>
             </div>
 
-            {/* Action Buttons (Monopak Green Button + Cart + Calculator) */}
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            {/* Action Buttons (Fibonacci padding 21px / 13px) */}
+            <div className="flex flex-wrap items-center gap-[13px] pt-1">
               <a
                 href={active.targetAnchor}
-                className="inline-flex items-center justify-center gap-2 bg-[#1FA65D] hover:bg-[#18854A] text-white font-bold text-xs sm:text-base px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl shadow-md transition-all group cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-[#1FA65D] hover:bg-[#18854A] text-white font-bold text-xs sm:text-base px-[21px] sm:px-[34px] py-[13px] sm:py-[15px] rounded-[13px] shadow-md transition-all group cursor-pointer"
               >
                 <span>
                   {language === "az" ? "Daha ətraflı" : language === "ru" ? "Подробнее" : "Learn More"}

@@ -53,3 +53,72 @@ button, .btn, nav a {
   }
 }
 
+/* ==========================================================================
+   THE DIVINE PROPORTION / GOLDEN RATIO (φ ≈ 1.618034) AESTHETICS SYSTEM
+   - Harmonies derived from the Golden Ratio φ = (1 + √5) / 2 ≈ 1.618034
+   - Fibonacci sequence spacing rhythm: 5, 8, 13, 21, 34, 55, 89, 144px
+   - Modular typography scale based on φ
+   - Golden split grid (61.8% / 38.2%)
+   ========================================================================== */
+:root {
+  --phi: 1.618034;
+  --phi-inv: 0.618034;
+  --phi-sq: 2.618034;
+
+  /* Fibonacci Spacing Rhythm */
+  --fib-1: 5px;
+  --fib-2: 8px;
+  --fib-3: 13px;
+  --fib-4: 21px;
+  --fib-5: 34px;
+  --fib-6: 55px;
+  --fib-7: 89px;
+  --fib-8: 144px;
+
+  /* Golden Section Paddings & Gaps */
+  --section-py: clamp(55px, 6.18vw, 89px);
+  --section-mb: clamp(34px, 3.82vw, 55px);
+  --card-p: clamp(21px, 2.62vw, 34px);
+  --grid-gap: clamp(13px, 1.62vw, 34px);
+}
+
+/* Golden Split Grids: Exact 61.803% / 38.197% ratio */
+.golden-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 1024px) {
+  .golden-grid {
+    grid-template-columns: 1.618fr 1fr;
+  }
+  .golden-grid-reverse {
+    grid-template-columns: 1fr 1.618fr;
+  }
+}
+
+/* Golden Aspect Ratios */
+.aspect-golden {
+  aspect-ratio: 1.618 / 1;
+}
+
+.aspect-golden-portrait {
+  aspect-ratio: 1 / 1.618;
+}
+
+/* Section vertical rhythm */
+.section-phi {
+  padding-top: var(--section-py);
+  padding-bottom: var(--section-py);
+}
+
+.section-title-phi {
+  font-size: clamp(26px, 2.62vw, 34px);
+  line-height: 1.236;
+}
+
+.hero-title-phi {
+  font-size: clamp(30px, 3.82vw, 55px);
+  line-height: 1.146;
+}
+
+

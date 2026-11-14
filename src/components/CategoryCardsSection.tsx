@@ -112,10 +112,10 @@ export function CategoryCardsSection() {
   const { language } = useLanguage();
 
   return (
-    <section id="categories" className="py-10 sm:py-14 lg:py-16 bg-[#FAF8F5] border-b border-[#EAE2D5]">
+    <section id="categories" className="section-phi bg-[#FAF8F5] border-b border-[#EAE2D5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex items-center justify-between mb-6 sm:mb-8">
+        <div className="flex items-center justify-between mb-[34px]">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C93B2B] mb-1">
               <Grid className="w-3.5 h-3.5" />
@@ -123,7 +123,7 @@ export function CategoryCardsSection() {
                 {language === "az" ? "Kataloq Bölmələri" : language === "ru" ? "Разделы каталога" : "Catalog Sections"}
               </span>
             </div>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#1E2B3A] tracking-tight">
+            <h2 className="section-title-phi font-extrabold text-[#1E2B3A] tracking-tight">
               {language === "az" ? "Kateqoriyalar" : language === "ru" ? "Категории" : "Categories"}
             </h2>
           </div>
@@ -136,13 +136,13 @@ export function CategoryCardsSection() {
           </a>
         </div>
 
-        {/* 2 COLUMNS ON MOBILE (grid-cols-2), 4 COLUMNS ON DESKTOP (lg:grid-cols-4) */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4 md:gap-5">
+        {/* 2 COLUMNS ON MOBILE (grid-cols-2), 4 COLUMNS ON DESKTOP (lg:grid-cols-4) with Fibonacci gap */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-[13px] sm:gap-[21px]">
           {CATEGORIES.map((cat) => (
             <a
               key={cat.id}
               href={`#products`}
-              className="group bg-white rounded-2xl border border-[#EAE2D5] hover:border-[#1E2B3A] p-3 sm:p-4 md:p-5 flex flex-col justify-between transition-all duration-300 hover:shadow-lg relative overflow-hidden shadow-2xs"
+              className="group bg-white rounded-[21px] border border-[#EAE2D5] hover:border-[#1E2B3A] p-[13px] sm:p-[21px] flex flex-col justify-between transition-all duration-300 hover:shadow-lg relative overflow-hidden shadow-2xs"
             >
               {/* Top: Title & Count */}
               <div>

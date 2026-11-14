@@ -59,10 +59,10 @@ export function BestsellersSection() {
   };
 
   return (
-    <section id="bestsellers" className="py-12 lg:py-16 bg-[#FAF8F5] border-b border-[#EAE2D5]">
+    <section id="bestsellers" className="section-phi bg-[#FAF8F5] border-b border-[#EAE2D5]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="flex items-center justify-between mb-8">
+        <div className="flex items-center justify-between mb-[34px]">
           <div>
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C93B2B] mb-1">
               <Sparkles className="w-3.5 h-3.5" />
@@ -70,7 +70,7 @@ export function BestsellersSection() {
                 {language === "az" ? "Populyar Seçimlər" : language === "ru" ? "Популярный выбор" : "Popular Choices"}
               </span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E2B3A] tracking-tight">
+            <h2 className="section-title-phi font-extrabold text-[#1E2B3A] tracking-tight">
               {language === "az"
                 ? "Ən çox satılan məhsullar"
                 : language === "ru"
@@ -98,10 +98,10 @@ export function BestsellersSection() {
           </div>
         </div>
 
-        {/* Product Cards Row (Scrollable Carousel) */}
+        {/* Product Cards Row (Scrollable Carousel with Fibonacci spacing) */}
         <div
           ref={scrollContainerRef}
-          className="flex gap-4 sm:gap-5 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scrollbar-none scroll-smooth"
+          className="flex gap-[21px] overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scrollbar-none scroll-smooth"
           style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
         >
           {bestsellers.map((item) => {
@@ -112,7 +112,7 @@ export function BestsellersSection() {
             return (
               <div
                 key={item.id}
-                className="w-[240px] sm:w-[260px] md:w-[275px] shrink-0 snap-start bg-white rounded-2xl border border-[#EAE2D5] hover:border-[#C88D25]/60 hover:shadow-lg transition-all duration-300 p-4 flex flex-col justify-between group"
+                className="w-[260px] sm:w-[280px] shrink-0 snap-start bg-white rounded-[21px] border border-[#EAE2D5] hover:border-[#C88D25]/60 hover:shadow-lg transition-all duration-300 p-[21px] flex flex-col justify-between group"
               >
                 <div>
                   {/* Top Bar: SKU code badge & Wishlist Heart */}
