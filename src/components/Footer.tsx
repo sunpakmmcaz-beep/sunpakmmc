@@ -22,7 +22,7 @@ export function Footer() {
   return (
     <>
       <footer className="bg-[#1E2B3A] text-slate-300 border-t-4 border-[#E5A83B]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-[55px] lg:py-[89px]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[34px] sm:pt-[55px] lg:pt-[89px] pb-[89px] sm:pb-[55px] lg:pb-[89px]">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[21px] lg:gap-[34px]">
             {/* Col 1: Brand Info */}
             <div className="space-y-4">
@@ -145,8 +145,8 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
-            <div>
+          <div className="mt-12 pt-6 pb-[21px] sm:pb-0 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div className="text-center sm:text-left">
               © {new Date().getFullYear()} SUNPAK MMC. {t.footer.rights}
             </div>
             <div className="flex items-center gap-4">

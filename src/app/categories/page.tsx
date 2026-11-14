@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function CategoriesIndexPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
       <Header />
       <main className="flex-1">
         <CategoryDetailView categorySlug="all" />

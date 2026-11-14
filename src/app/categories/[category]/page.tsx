@@ -45,7 +45,7 @@ export default async function CategoryPage({ params }: PageProps) {
   const { category } = await params;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
       <Header />
       <main className="flex-1">
         <CategoryDetailView categorySlug={category} />

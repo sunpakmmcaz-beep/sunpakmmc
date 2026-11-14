@@ -14,7 +14,7 @@ import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
       {/* 3-Tier E-commerce Navbar */}
       <Header />
 

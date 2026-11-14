@@ -59,7 +59,7 @@ export default function AccountPage() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5] pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
       <Header />
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-4 py-8 sm:py-12">
