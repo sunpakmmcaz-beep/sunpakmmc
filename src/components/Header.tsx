@@ -288,10 +288,10 @@ export function Header() {
             </div>
           </button>
 
-          {/* Wishlist Button */}
+          {/* Wishlist Button (hidden on mobile header since it's in the fixed bottom bar) */}
           <button
             onClick={() => setIsWishlistOpen(true)}
-            className="relative flex items-center gap-2 px-2.5 py-2 rounded-lg text-[#1E2B3A] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+            className="hidden md:flex relative items-center gap-2 px-2.5 py-2 rounded-lg text-[#1E2B3A] hover:bg-[#FAF8F5] transition-colors cursor-pointer"
             title={language === "az" ? "İstək siyahısı" : language === "ru" ? "Избранное" : "Wishlist"}
           >
             <div className="relative">
@@ -310,7 +310,7 @@ export function Header() {
             </div>
           </button>
 
-          {/* Cart Button (hidden on mobile since it's in the fixed bottom bar) */}
+          {/* Cart Button (hidden on mobile header since it's in the fixed bottom bar) */}
           <button
             type="button"
             onClick={() => setIsCartOpen(true)}
@@ -332,10 +332,10 @@ export function Header() {
             </div>
           </button>
 
-          {/* Mobile menu trigger */}
+          {/* Mobile menu trigger (hidden on mobile since bottom bar has Menyu button) */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 rounded-lg text-[#1E2B3A] hover:bg-[#FAF8F5]"
+            className="hidden md:flex lg:hidden p-2 rounded-lg text-[#1E2B3A] hover:bg-[#FAF8F5]"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -542,13 +542,13 @@ export function Header() {
       )}
 
       {/* 4. MOBILE BOTTOM NAVIGATION BAR (Matches user screenshot: Menu, Account, Wishlist, Cart) */}
-      <nav className="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-[#EAE2D5] shadow-lg md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-[60] bg-white/95 backdrop-blur-md border-t border-[#EAE2D5] shadow-lg md:hidden">
         <div className="grid grid-cols-4 h-14 max-w-md mx-auto items-center">
           {/* 1. Menu (Toggles Mobile Menu / Categories) */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] transition-colors py-1 cursor-pointer"
+            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] active:scale-95 transition-all py-1 cursor-pointer touch-manipulation"
             aria-label="Menyu"
           >
             <Menu className="w-5 h-5 text-[#1E2B3A]" />
@@ -561,7 +561,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => openAuthModal(user ? "profile" : "register")}
-            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] transition-colors py-1 cursor-pointer"
+            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] active:scale-95 transition-all py-1 cursor-pointer touch-manipulation"
             aria-label="Hesab"
           >
             <div className="relative">
@@ -581,7 +581,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setIsWishlistOpen(true)}
-            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] transition-colors py-1 relative cursor-pointer"
+            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] active:scale-95 transition-all py-1 relative cursor-pointer touch-manipulation"
             aria-label="Seçilmişlər"
           >
             <div className="relative">
@@ -602,8 +602,12 @@ export function Header() {
           {/* 4. Cart (ShoppingCart with green badge matching screenshot) */}
           <button
             type="button"
-            onClick={() => setIsCartOpen(true)}
-            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] transition-colors py-1 relative cursor-pointer"
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              setIsCartOpen(true);
+            }}
+            className="flex flex-col items-center justify-center gap-1 text-[#1E2B3A] hover:text-[#C93B2B] active:scale-95 transition-all py-1 relative cursor-pointer touch-manipulation"
             aria-label="Səbət"
           >
             <div className="relative">

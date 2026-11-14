@@ -106,7 +106,7 @@ export function CheckoutModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-[100] overflow-y-auto bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-white rounded-3xl w-full max-w-2xl shadow-2xl border-2 border-[#E5A83B] overflow-hidden my-8">
         {/* Header */}
         <div className="px-6 py-4 border-b border-[#EAE2D5] bg-[#FAF8F5] flex items-center justify-between">

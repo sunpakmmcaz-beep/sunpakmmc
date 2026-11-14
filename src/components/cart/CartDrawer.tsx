@@ -160,11 +160,11 @@ export function CartDrawer() {
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-hidden">
+    <div className="fixed inset-0 z-[100] overflow-hidden" role="dialog" aria-modal="true">
       {/* Dimmed Backdrop */}
       <div
         onClick={() => setIsCartOpen(false)}
-        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity animate-in fade-in duration-200"
+        className="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300"
       />
 
       {/* Cart Container: 
@@ -172,7 +172,7 @@ export function CartDrawer() {
           - On DESKTOP (md+): slides in from the RIGHT (side drawer)
       */}
       <div
-        className="fixed inset-x-0 bottom-0 z-50 w-full max-h-[90vh] md:max-h-full md:inset-y-0 md:right-0 md:left-auto md:w-full md:max-w-md bg-white shadow-2xl flex flex-col rounded-t-3xl md:rounded-none border-t md:border-t-0 md:border-l border-[#EAE2D5] animate-in slide-in-from-bottom md:slide-in-from-right duration-300 overflow-hidden"
+        className="fixed inset-x-0 bottom-0 z-[101] w-full max-h-[90vh] md:max-h-full md:inset-y-0 md:right-0 md:left-auto md:w-full md:max-w-md bg-white shadow-2xl flex flex-col rounded-t-3xl md:rounded-none border-t md:border-t-0 md:border-l border-[#EAE2D5] cart-bottom-sheet overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Mobile drag handle bar */}

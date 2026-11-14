@@ -11,24 +11,12 @@ import { NewsSection } from "@/components/NewsSection";
 import { ContactsSection } from "@/components/ContactsSection";
 import { MapSection } from "@/components/MapSection";
 import { Footer } from "@/components/Footer";
-import { CartDrawer } from "@/components/cart/CartDrawer";
-import { CheckoutModal } from "@/components/cart/CheckoutModal";
-import { WishlistModal } from "@/components/cart/WishlistModal";
-import { AuthModal } from "@/components/auth/AuthModal";
-import { ToastNotification } from "@/components/ui/ToastNotification";
 
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F5] pb-16 md:pb-0">
       {/* 3-Tier E-commerce Navbar */}
       <Header />
-
-      {/* Cart, Checkout, Wishlist & Auth Modals */}
-      <CartDrawer />
-      <CheckoutModal />
-      <WishlistModal />
-      <AuthModal />
-      <ToastNotification />
 
       <main className="flex-1">
         {/* 1. Hero E-Commerce Banner */}

@@ -5,6 +5,11 @@ import { LanguageProvider } from "@/context/LanguageContext";
 import { SiteDataProvider } from "@/context/SiteDataContext";
 import { CartProvider } from "@/context/CartContext";
 import { UserProvider } from "@/context/UserContext";
+import { CartDrawer } from "@/components/cart/CartDrawer";
+import { CheckoutModal } from "@/components/cart/CheckoutModal";
+import { WishlistModal } from "@/components/cart/WishlistModal";
+import { AuthModal } from "@/components/auth/AuthModal";
+import { ToastNotification } from "@/components/ui/ToastNotification";
 
 const montserrat = Montserrat({
   subsets: ["latin", "latin-ext", "cyrillic"],
@@ -38,7 +43,14 @@ export default function RootLayout({
         <LanguageProvider>
           <SiteDataProvider>
             <UserProvider>
-              <CartProvider>{children}</CartProvider>
+              <CartProvider>
+                {children}
+                <CartDrawer />
+                <CheckoutModal />
+                <WishlistModal />
+                <AuthModal />
+                <ToastNotification />
+              </CartProvider>
             </UserProvider>
           </SiteDataProvider>
         </LanguageProvider>

@@ -121,4 +121,37 @@ button, .btn, nav a {
   line-height: 1.146;
 }
 
+/* ==========================================================================
+   CART & MODAL ANIMATIONS (Rock-solid across all mobile and desktop browsers)
+   ========================================================================== */
+@keyframes slideUpModal {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideRightDrawer {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.cart-bottom-sheet {
+  animation: slideUpModal 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .cart-bottom-sheet {
+    animation: slideRightDrawer 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+
 
