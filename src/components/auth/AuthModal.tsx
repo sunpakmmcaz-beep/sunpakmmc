@@ -70,6 +70,30 @@ export function AuthModal() {
     }
   }, [user]);
 
+  // Prevent background scroll when auth modal is open
+  React.useEffect(() => {
+    if (isAuthModalOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [isAuthModalOpen]);
+
+  // Strictly reset registration and login fields when modal opens or tab changes so no autofilled admin credentials linger
+  React.useEffect(() => {
+    if (isAuthModalOpen) {
+      setRegAddress("");
+      setRegPassword("");
+      setLoginIdentifier("");
+      setLoginPassword("");
+      setRegError("");
+      setLoginError("");
+    }
+  }, [isAuthModalOpen, authModalTab]);
+
   if (!isAuthModalOpen) return null;
 
   const t = {
@@ -204,15 +228,18 @@ export function AuthModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+    <div
+      className="fixed inset-0 z-[101] flex items-center justify-center p-[13px] sm:p-[21px] bg-black/60 backdrop-blur-xs animate-in fade-in duration-200 overflow-y-auto"
+      onClick={closeAuthModal}
+    >
       <div
-        className="bg-white rounded-2xl shadow-2xl border border-[#EAE2D5] w-full max-w-lg overflow-hidden flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200"
+        className="bg-white rounded-[21px] sm:rounded-[34px] shadow-2xl border-2 border-[#E5A83B] w-full max-w-[500px] overflow-hidden flex flex-col max-h-[89vh] my-auto animate-in zoom-in-95 duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="bg-[#FAF8F5] border-b border-[#EAE2D5] p-5 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#1E2B3A] text-white flex items-center justify-center font-bold shadow-xs">
+        <div className="bg-[#FAF8F5] border-b border-[#EAE2D5] px-[21px] sm:px-[34px] py-[13px] sm:py-[21px] flex items-center justify-between shrink-0">
+          <div className="flex items-center gap-[13px] min-w-0">
+            <div className="w-[42px] h-[42px] rounded-[13px] bg-[#1E2B3A] text-white flex items-center justify-center font-bold shadow-xs shrink-0">
               {user ? (
                 <span className="text-sm uppercase tracking-wider">
                   {user.name.slice(0, 2)}
@@ -221,15 +248,15 @@ export function AuthModal() {
                 <User className="w-5 h-5 text-[#E5A83B]" />
               )}
             </div>
-            <div>
-              <h3 className="text-base font-extrabold text-[#1E2B3A]">
+            <div className="min-w-0">
+              <h3 className="text-[18px] sm:text-[21px] font-black text-[#1E2B3A] leading-tight truncate">
                 {user
                   ? t.profileTitle
                   : authModalTab === "register"
                   ? t.regTitle
                   : t.loginTitle}
               </h3>
-              <p className="text-xs text-[#5A6E82]">
+              <p className="text-[13px] font-medium text-[#5A6E82] truncate mt-0.5">
                 {user
                   ? user.name
                   : authModalTab === "register"
@@ -242,7 +269,7 @@ export function AuthModal() {
           <button
             type="button"
             onClick={closeAuthModal}
-            className="p-2 text-[#5A6E82] hover:text-[#1E2B3A] hover:bg-white rounded-lg transition-colors cursor-pointer"
+            className="p-[8px] text-[#8A9BA8] hover:text-[#1E2B3A] hover:bg-white rounded-[8px] transition-colors cursor-pointer shrink-0"
             aria-label="Bağla"
           >
             <X className="w-5 h-5" />
@@ -250,7 +277,7 @@ export function AuthModal() {
         </div>
 
         {/* Modal Body */}
-        <div className="p-5 sm:p-6 overflow-y-auto flex-1">
+        <div className="p-[21px] sm:p-[34px] overflow-y-auto flex-1">
           {user ? (
             /* ================= LOGGED IN: PROFILE & ORDERS ================= */
             <div className="space-y-5">
@@ -455,120 +482,154 @@ export function AuthModal() {
             </div>
           ) : authModalTab === "register" ? (
             /* ================= NOT LOGGED IN: REGISTRATION ================= */
-            <form onSubmit={handleRegisterSubmit} className="space-y-3.5">
+            <form onSubmit={handleRegisterSubmit} className="space-y-[13px]" autoComplete="off">
+              {/* Decoy hidden inputs to prevent browser password managers from auto-filling credentials */}
+              <input
+                type="text"
+                name="fake_user_prevent_autofill"
+                style={{ position: "absolute", opacity: 0, height: 0, width: 0, pointerEvents: "none" }}
+                tabIndex={-1}
+                autoComplete="off"
+              />
+              <input
+                type="password"
+                name="fake_pass_prevent_autofill"
+                style={{ position: "absolute", opacity: 0, height: 0, width: 0, pointerEvents: "none" }}
+                tabIndex={-1}
+                autoComplete="new-password"
+              />
+
               {regError && (
-                <div className="p-3 bg-red-50 border border-red-200 text-red-800 text-xs font-semibold rounded-xl flex items-center gap-2">
+                <div className="p-[13px] bg-red-50 border border-red-200 text-red-800 text-[13px] font-semibold rounded-[13px] flex items-center gap-[8px]">
                   <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
                   <span>{regError}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-[#1E2B3A] mb-1">
+                <label className="block text-[13px] font-bold text-[#1E2B3A] mb-[5px]">
                   {t.fullName} *
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-[#8A9BA8] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-[#8A9BA8] absolute left-[13px] top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
+                    name="sunpak_reg_fullname"
+                    id="sunpak_reg_fullname"
+                    autoComplete="off"
                     value={regName}
                     onChange={(e) => setRegName(e.target.value)}
                     placeholder="Məs: Rəşad Əliyev"
-                    className="w-full pl-9 pr-3 py-2 text-sm border border-[#EAE2D5] rounded-xl focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none"
+                    className="w-full pl-[42px] pr-[16px] py-[10px] text-[14px] bg-[#FAF8F5] border border-[#EAE2D5] rounded-[13px] focus:bg-white focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none transition-all"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1E2B3A] mb-1">
+                <label className="block text-[13px] font-bold text-[#1E2B3A] mb-[5px]">
                   {t.phone} *
                 </label>
                 <div className="relative">
-                  <Phone className="w-4 h-4 text-[#8A9BA8] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Phone className="w-4 h-4 text-[#8A9BA8] absolute left-[13px] top-1/2 -translate-y-1/2" />
                   <input
                     type="tel"
+                    name="sunpak_reg_phone"
+                    id="sunpak_reg_phone"
+                    autoComplete="off"
                     value={regPhone}
                     onChange={(e) => setRegPhone(e.target.value)}
                     placeholder="+994 50 123 45 67"
-                    className="w-full pl-9 pr-3 py-2 text-sm border border-[#EAE2D5] rounded-xl focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none"
+                    className="w-full pl-[42px] pr-[16px] py-[10px] text-[14px] bg-[#FAF8F5] border border-[#EAE2D5] rounded-[13px] focus:bg-white focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none transition-all"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1E2B3A] mb-1">
+                <label className="block text-[13px] font-bold text-[#1E2B3A] mb-[5px]">
                   {t.email}
                 </label>
                 <div className="relative">
-                  <Mail className="w-4 h-4 text-[#8A9BA8] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Mail className="w-4 h-4 text-[#8A9BA8] absolute left-[13px] top-1/2 -translate-y-1/2" />
                   <input
                     type="email"
+                    name="sunpak_reg_email"
+                    id="sunpak_reg_email"
+                    autoComplete="off"
                     value={regEmail}
                     onChange={(e) => setRegEmail(e.target.value)}
                     placeholder="nümunə@shirket.az"
-                    className="w-full pl-9 pr-3 py-2 text-sm border border-[#EAE2D5] rounded-xl focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none"
+                    className="w-full pl-[42px] pr-[16px] py-[10px] text-[14px] bg-[#FAF8F5] border border-[#EAE2D5] rounded-[13px] focus:bg-white focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1E2B3A] mb-1">
+                <label className="block text-[13px] font-bold text-[#1E2B3A] mb-[5px]">
                   {t.company}
                 </label>
                 <div className="relative">
-                  <Building2 className="w-4 h-4 text-[#8A9BA8] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Building2 className="w-4 h-4 text-[#8A9BA8] absolute left-[13px] top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
+                    name="sunpak_reg_company"
+                    id="sunpak_reg_company"
+                    autoComplete="off"
                     value={regCompany}
                     onChange={(e) => setRegCompany(e.target.value)}
                     placeholder="Kafe, restoran və ya şirkət adı"
-                    className="w-full pl-9 pr-3 py-2 text-sm border border-[#EAE2D5] rounded-xl focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none"
+                    className="w-full pl-[42px] pr-[16px] py-[10px] text-[14px] bg-[#FAF8F5] border border-[#EAE2D5] rounded-[13px] focus:bg-white focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1E2B3A] mb-1">
+                <label className="block text-[13px] font-bold text-[#1E2B3A] mb-[5px]">
                   {t.address}
                 </label>
                 <div className="relative">
-                  <MapPin className="w-4 h-4 text-[#8A9BA8] absolute left-3 top-2.5" />
+                  <MapPin className="w-4 h-4 text-[#8A9BA8] absolute left-[13px] top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
+                    name="sunpak_client_delivery_address"
+                    id="sunpak_client_delivery_address"
+                    autoComplete="new-password"
                     value={regAddress}
                     onChange={(e) => setRegAddress(e.target.value)}
                     placeholder="Bakı ş., Nərimanov r."
-                    className="w-full pl-9 pr-3 py-2 text-sm border border-[#EAE2D5] rounded-xl focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none"
+                    className="w-full pl-[42px] pr-[16px] py-[10px] text-[14px] bg-[#FAF8F5] border border-[#EAE2D5] rounded-[13px] focus:bg-white focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none transition-all"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1E2B3A] mb-1">
+                <label className="block text-[13px] font-bold text-[#1E2B3A] mb-[5px]">
                   {t.password}
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#8A9BA8] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#8A9BA8] absolute left-[13px] top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
+                    name="sunpak_client_secret_code"
+                    id="sunpak_client_secret_code"
+                    autoComplete="new-password"
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-3 py-2 text-sm border border-[#EAE2D5] rounded-xl focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none"
+                    className="w-full pl-[42px] pr-[16px] py-[10px] text-[14px] bg-[#FAF8F5] border border-[#EAE2D5] rounded-[13px] focus:bg-white focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none transition-all"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-[#C93B2B] hover:bg-[#B02E20] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md transition-all cursor-pointer text-center mt-2"
+                className="w-full h-[50px] bg-[#C93B2B] hover:bg-[#B02E20] text-white font-extrabold text-[15px] px-[21px] rounded-[13px] shadow-md transition-all cursor-pointer text-center mt-[8px] active:scale-[0.99]"
               >
                 {t.registerBtn}
               </button>
 
-              <div className="text-center pt-2 text-xs text-[#5A6E82]">
+              <div className="text-center pt-[5px] text-[13px] text-[#5A6E82]">
                 {t.haveAccount}{" "}
                 <button
                   type="button"
@@ -581,55 +642,61 @@ export function AuthModal() {
             </form>
           ) : (
             /* ================= NOT LOGGED IN: LOGIN ================= */
-            <form onSubmit={handleLoginSubmit} className="space-y-4">
+            <form onSubmit={handleLoginSubmit} className="space-y-[13px]" autoComplete="off">
               {loginError && (
-                <div className="p-3 bg-red-50 border border-red-200 text-red-800 text-xs font-semibold rounded-xl flex items-center gap-2">
+                <div className="p-[13px] bg-red-50 border border-red-200 text-red-800 text-[13px] font-semibold rounded-[13px] flex items-center gap-[8px]">
                   <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
                   <span>{loginError}</span>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-[#1E2B3A] mb-1">
+                <label className="block text-[13px] font-bold text-[#1E2B3A] mb-[5px]">
                   {t.phone} / {t.email}
                 </label>
                 <div className="relative">
-                  <User className="w-4 h-4 text-[#8A9BA8] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <User className="w-4 h-4 text-[#8A9BA8] absolute left-[13px] top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
+                    name="sunpak_login_user"
+                    id="sunpak_login_user"
+                    autoComplete="off"
                     value={loginIdentifier}
                     onChange={(e) => setLoginIdentifier(e.target.value)}
                     placeholder="+994 50 123 45 67 və ya email"
-                    className="w-full pl-9 pr-3 py-2 text-sm border border-[#EAE2D5] rounded-xl focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none"
+                    className="w-full pl-[42px] pr-[16px] py-[10px] text-[14px] bg-[#FAF8F5] border border-[#EAE2D5] rounded-[13px] focus:bg-white focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none transition-all"
                     required
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#1E2B3A] mb-1">
+                <label className="block text-[13px] font-bold text-[#1E2B3A] mb-[5px]">
                   {t.password}
                 </label>
                 <div className="relative">
-                  <Lock className="w-4 h-4 text-[#8A9BA8] absolute left-3 top-1/2 -translate-y-1/2" />
+                  <Lock className="w-4 h-4 text-[#8A9BA8] absolute left-[13px] top-1/2 -translate-y-1/2" />
                   <input
                     type="password"
+                    name="sunpak_login_secret"
+                    id="sunpak_login_secret"
+                    autoComplete="current-password"
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-3 py-2 text-sm border border-[#EAE2D5] rounded-xl focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none"
+                    className="w-full pl-[42px] pr-[16px] py-[10px] text-[14px] bg-[#FAF8F5] border border-[#EAE2D5] rounded-[13px] focus:bg-white focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none transition-all"
                   />
                 </div>
               </div>
 
               <button
                 type="submit"
-                className="w-full bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md transition-all cursor-pointer text-center"
+                className="w-full h-[50px] bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white font-extrabold text-[15px] px-[21px] rounded-[13px] shadow-md transition-all cursor-pointer text-center mt-[8px] active:scale-[0.99]"
               >
                 {t.loginBtn}
               </button>
 
-              <div className="text-center pt-2 text-xs text-[#5A6E82]">
+              <div className="text-center pt-[5px] text-[13px] text-[#5A6E82]">
                 {t.noAccount}{" "}
                 <button
                   type="button"
