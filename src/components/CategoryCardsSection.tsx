@@ -154,14 +154,14 @@ export function CategoryCardsSection() {
                 </span>
               </div>
 
-              {/* Photo Stage in soft container */}
-              <div className="relative w-full h-24 sm:h-36 md:h-40 my-2 sm:my-3 rounded-xl bg-[#FAF8F5] group-hover:bg-[#F5EFE6] flex items-center justify-center overflow-hidden transition-colors">
+              {/* Photo Stage filling the container completely */}
+              <div className="relative w-full aspect-square sm:aspect-[4/3] my-2 sm:my-3 rounded-xl overflow-hidden bg-white border border-[#F0EAE1] flex items-center justify-center">
                 <Image
                   src={cat.image}
                   alt={cat.title[language]}
                   fill
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 280px"
-                  className="object-contain p-2 group-hover:scale-108 transition-transform duration-300"
+                  className="object-cover group-hover:scale-106 transition-transform duration-500"
                 />
               </div>
 
