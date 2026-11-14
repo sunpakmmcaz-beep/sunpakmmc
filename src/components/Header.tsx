@@ -88,6 +88,18 @@ export function Header() {
   const cleanPhoneSecondary = phoneSecondary.replace(/[^0-9+]/g, "");
   const whatsappNum = content.contacts?.whatsappNumber || "994507951787";
 
+  // Prevent background scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
   // Filter products when search changes
   useEffect(() => {
     if (!searchQuery.trim()) {
@@ -415,130 +427,175 @@ export function Header() {
         </div>
       </div>
 
-      {/* MOBILE MENU ACCORDION */}
+      {/* MOBILE MENU BOTTOM SHEET (Slides up from the bottom with Golden Ratio & Fibonacci proportions) */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-[#EAE2D5] bg-white px-4 pt-3 pb-6 space-y-3">
-          {/* User profile card or login / register buttons in mobile menu */}
-          {user ? (
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                openAuthModal("profile");
-              }}
-              className="flex items-center gap-3 p-3 bg-[#FAF8F5] rounded-xl border border-[#EAE2D5] text-left w-full cursor-pointer hover:border-[#C93B2B] transition-colors"
-            >
-              <div className="w-9 h-9 rounded-xl bg-[#1E2B3A] text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs">
-                {user.name.slice(0, 2)}
+        <>
+          {/* Backdrop */}
+          <div
+            className="fixed inset-0 bg-black/60 backdrop-blur-xs z-[70] transition-opacity duration-300 lg:hidden"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+
+          {/* Bottom Sheet Container */}
+          <div
+            className="fixed inset-x-0 bottom-0 z-[71] w-full max-h-[89vh] bg-white rounded-t-[34px] shadow-2xl border-t border-[#EAE2D5] flex flex-col overflow-hidden cart-bottom-sheet lg:hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Mobile drag handle bar (Fibonacci: 55px width, 5px height, 8px margin) */}
+            <div className="w-[55px] h-[5px] bg-[#D5DCE4] rounded-full mx-auto my-[8px] shrink-0" />
+
+            {/* Header (Fibonacci: px-[21px] sm:px-[34px], py-[13px] sm:py-[21px]) */}
+            <div className="px-[21px] sm:px-[34px] py-[13px] sm:py-[21px] border-b border-[#EAE2D5] bg-[#FAF8F5] flex items-center justify-between shrink-0">
+              <div className="flex items-center gap-[13px] min-w-0">
+                <div className="w-[42px] h-[42px] rounded-[13px] bg-[#C93B2B] text-white flex items-center justify-center font-bold shrink-0 shadow-xs">
+                  <LayoutGrid className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-[18px] sm:text-[21px] font-black text-[#2B3A4E] leading-tight truncate">
+                    {language === "az" ? "Kateqoriyalar" : language === "ru" ? "Категории" : "Categories"}
+                  </h3>
+                  <p className="text-[13px] font-semibold text-[#5A6E82] truncate mt-0.5">
+                    {language === "az"
+                      ? "Məhsul kataloqu və axtarış"
+                      : language === "ru"
+                      ? "Каталог товаров и поиск"
+                      : "Product catalog & search"}
+                  </p>
+                </div>
               </div>
-              <div className="flex-1 min-w-0">
-                <p className="text-xs font-bold text-[#1E2B3A] truncate">{user.name}</p>
-                <p className="text-[11px] text-[#5A6E82] truncate">{user.phone}</p>
-              </div>
-              <ArrowRight className="w-4 h-4 text-[#8A9BA8]" />
-            </button>
-          ) : (
-            <div className="grid grid-cols-2 gap-2">
+
               <button
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  openAuthModal("login");
-                }}
-                className="py-2 px-3 text-xs font-bold text-center bg-[#FAF8F5] border border-[#EAE2D5] text-[#1E2B3A] rounded-xl hover:border-[#C93B2B] transition-colors cursor-pointer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="p-[8px] rounded-[8px] text-[#8A9BA8] hover:text-[#2B3A4E] hover:bg-white transition-all cursor-pointer shrink-0"
+                aria-label="Bağla"
               >
-                {language === "az" ? "Daxil ol" : language === "ru" ? "Войти" : "Sign in"}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  openAuthModal("register");
-                }}
-                className="py-2 px-3 text-xs font-bold text-center bg-[#C93B2B] hover:bg-[#B02E20] text-white rounded-xl shadow-xs transition-colors cursor-pointer"
-              >
-                {language === "az" ? "Qeydiyyat" : language === "ru" ? "Регистрация" : "Register"}
+                <X className="w-5 h-5" />
               </button>
             </div>
-          )}
 
-          {/* Mobile search */}
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (searchQuery.trim()) {
-                window.location.href = `/#catalog?q=${encodeURIComponent(searchQuery)}`;
-                setMobileMenuOpen(false);
-              }
-            }}
-            className="flex items-center rounded-lg border border-[#D5DCE4] bg-[#FAF8F5] overflow-hidden"
-          >
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={language === "az" ? "Məhsul axtar..." : language === "ru" ? "Поиск товара..." : "Search..."}
-              className="flex-1 px-3 py-2 text-sm bg-transparent outline-none text-[#1E2B3A]"
-            />
-            <button type="submit" className="bg-[#1E2B3A] text-white p-2">
-              <Search className="w-4 h-4" />
-            </button>
-          </form>
-
-          {/* Mobile categories header */}
-          <div className="bg-[#C93B2B] text-white p-2.5 rounded-lg font-bold text-sm flex items-center justify-between">
-            <span className="flex items-center gap-2">
-              <LayoutGrid className="w-4 h-4" />
-              {language === "az" ? "Kateqoriyalar" : language === "ru" ? "Категории" : "Categories"}
-            </span>
-          </div>
-          <div className="grid grid-cols-1 gap-1.5 pl-1">
-            {CATEGORIES_LIST.map((cat) => {
-              const Icon = cat.Icon;
-              return (
-                <a
-                  key={cat.id}
-                  href={`/#category-${cat.id}`}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center gap-2.5 text-xs text-[#5A6E82] hover:text-[#1E2B3A] py-1.5 font-semibold"
+            {/* Scrollable Content (Fibonacci rhythm) */}
+            <div className="flex-1 overflow-y-auto px-[21px] sm:px-[34px] py-[21px] space-y-[21px] pb-[42px]">
+              {/* User profile card or login / register buttons */}
+              {user ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    openAuthModal("profile");
+                  }}
+                  className="flex items-center gap-[13px] p-[13px] bg-[#FAF8F5] rounded-[13px] border border-[#EAE2D5] text-left w-full cursor-pointer hover:border-[#C93B2B] transition-colors"
                 >
-                  <Icon className="w-4 h-4 text-[#C88D25]" />
-                  <span>{cat.name[language]}</span>
-                </a>
-              );
-            })}
-          </div>
+                  <div className="w-[42px] h-[42px] rounded-[13px] bg-[#1E2B3A] text-white flex items-center justify-center font-bold text-[14px] uppercase shadow-xs shrink-0">
+                    {user.name.slice(0, 2)}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[14px] font-bold text-[#1E2B3A] truncate">{user.name}</p>
+                    <p className="text-[11px] text-[#5A6E82] truncate">{user.phone}</p>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-[#8A9BA8]" />
+                </button>
+              ) : (
+                <div className="grid grid-cols-2 gap-[13px]">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openAuthModal("login");
+                    }}
+                    className="h-[46px] px-[16px] text-[13px] font-bold text-center bg-[#FAF8F5] border border-[#EAE2D5] text-[#1E2B3A] rounded-[13px] hover:border-[#C93B2B] transition-colors cursor-pointer flex items-center justify-center"
+                  >
+                    {language === "az" ? "Daxil ol" : language === "ru" ? "Войти" : "Sign in"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      openAuthModal("register");
+                    }}
+                    className="h-[46px] px-[16px] text-[13px] font-bold text-center bg-[#C93B2B] hover:bg-[#B02E20] text-white rounded-[13px] shadow-xs transition-colors cursor-pointer flex items-center justify-center"
+                  >
+                    {language === "az" ? "Qeydiyyat" : language === "ru" ? "Регистрация" : "Register"}
+                  </button>
+                </div>
+              )}
 
-          <div className="border-t border-[#EAE2D5] pt-2 space-y-1">
-            {navLinks.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-2 text-sm font-bold text-[#1E2B3A] hover:text-[#C93B2B]"
+              {/* Mobile search */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (searchQuery.trim()) {
+                    window.location.href = `/#catalog?q=${encodeURIComponent(searchQuery)}`;
+                    setMobileMenuOpen(false);
+                  }
+                }}
+                className="h-[50px] flex items-center rounded-[13px] border border-[#D5DCE4] bg-[#FAF8F5] overflow-hidden focus-within:ring-2 focus-within:ring-[#E5A83B] focus-within:border-transparent transition-all shadow-xs"
               >
-                {item.label}
-              </a>
-            ))}
-          </div>
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={
+                    language === "az"
+                      ? "Məhsul axtar..."
+                      : language === "ru"
+                      ? "Поиск товара..."
+                      : "Search products..."
+                  }
+                  className="flex-1 px-[16px] text-[14px] bg-transparent outline-none text-[#1E2B3A] placeholder:text-[#8A9BA8] font-medium"
+                />
+                <button
+                  type="submit"
+                  className="h-full px-[16px] bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white flex items-center justify-center cursor-pointer transition-colors"
+                  aria-label="Axtar"
+                >
+                  <Search className="w-4 h-4" />
+                </button>
+              </form>
 
-          <div className="pt-2 border-t border-[#EAE2D5] flex flex-col gap-2">
-            <a
-              href={`tel:${cleanPhonePrimary}`}
-              className="flex items-center gap-2 text-xs font-semibold text-[#1E2B3A]"
-            >
-              <Phone className="w-4 h-4 text-[#C88D25]" />
-              <span>{phonePrimary}</span>
-            </a>
-            <a
-              href={`tel:${cleanPhoneSecondary}`}
-              className="flex items-center gap-2 text-xs font-semibold text-[#1E2B3A]"
-            >
-              <Phone className="w-4 h-4 text-[#C88D25]" />
-              <span>{phoneSecondary}</span>
-            </a>
+              {/* Categories section */}
+              <div className="space-y-[8px]">
+                <div className="h-[46px] bg-[#C93B2B] text-white px-[16px] rounded-[13px] font-black text-[14px] flex items-center justify-between shadow-xs">
+                  <span className="flex items-center gap-[8px]">
+                    <LayoutGrid className="w-4 h-4" />
+                    <span>
+                      {language === "az"
+                        ? "Kateqoriyalar"
+                        : language === "ru"
+                        ? "Категории"
+                        : "Categories"}
+                    </span>
+                  </span>
+                  <span className="text-[11px] font-semibold text-white/80">
+                    {CATEGORIES_LIST.length} bölmə
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 gap-[8px] pt-[5px]">
+                  {CATEGORIES_LIST.map((cat) => {
+                    const Icon = cat.Icon;
+                    return (
+                      <a
+                        key={cat.id}
+                        href={`/#category-${cat.id}`}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-[13px] p-[13px] rounded-[13px] bg-[#FAF8F5] hover:bg-[#FAF3E3] border border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] transition-all cursor-pointer group"
+                      >
+                        <div className="w-[34px] h-[34px] rounded-[8px] bg-white group-hover:bg-[#E5A83B] text-[#C88D25] group-hover:text-white flex items-center justify-center shrink-0 shadow-2xs transition-colors">
+                          <Icon className="w-4 h-4" />
+                        </div>
+                        <span className="text-[13px] font-bold flex-1 text-[#2B3A4E] group-hover:text-[#C93B2B] transition-colors">
+                          {cat.name[language]}
+                        </span>
+                        <ArrowRight className="w-4 h-4 text-[#8A9BA8] group-hover:text-[#C93B2B] group-hover:translate-x-0.5 transition-all" />
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
+        </>
       )}
 
       {/* 4. MOBILE BOTTOM NAVIGATION BAR (Matches user screenshot: Menu, Account, Wishlist, Cart) */}
