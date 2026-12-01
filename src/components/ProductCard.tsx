@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ProductItem } from "@/data/products";
+import { ProductItem, getProductPrice, formatPriceAZN } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
 import { Check, Sparkles, Layers, ArrowRight, Heart, ShoppingCart } from "lucide-react";
@@ -26,6 +26,12 @@ export function ProductCard({ product }: ProductCardProps) {
   const material = product.materialInfo[language];
   const badge = product.featuredBadge?.[language];
   const isFav = isWishlisted(product.id);
+  const activePrice = getProductPrice(product, selectedSize);
+  const unitText =
+    product.unitLabel?.[language] ||
+    (language === "az" ? "ədəd üçün" : language === "ru" ? "за штуку" : "per piece");
+  const logoPriceLabel =
+    language === "az" ? "loqo ilə" : language === "ru" ? "с логотипом" : "with logo";
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -35,7 +41,7 @@ export function ProductCard({ product }: ProductCardProps) {
         productId: product.id,
         code: product.code,
         title,
-        price: product.price,
+        price: activePrice,
         quantity,
         imageUrl: product.imageUrl,
         size: selectedSize,
@@ -51,7 +57,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const handleWhatsAppOrder = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    const message = `${t.catalog.whatsappOrderPrefix}\n• Kod: #${product.code}\n• Məhsul: ${title}\n• Ölçü: ${selectedSize}\n• Miqdar: ${quantity} ədəd`;
+    const logoNote = product.priceIncludesLogo ? ` (${logoPriceLabel})` : "";
+    const message = `${t.catalog.whatsappOrderPrefix}\n• Kod: #${product.code}\n• Məhsul: ${title}\n• Ölçü: ${selectedSize}\n• Qiymət: ${formatPriceAZN(activePrice)}${logoNote}\n• Miqdar: ${quantity}`;
     const url = `https://wa.me/994507951787?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -161,13 +168,20 @@ export function ProductCard({ product }: ProductCardProps) {
 
         {/* Bottom E-commerce Controls: Price, Stepper, Səbətə at, WhatsApp */}
         <div className="mt-4 pt-3 border-t border-[#F0EAE1] space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <div>
-              <div className="text-lg font-black text-[#1E2B3A] tracking-tight">
-                {product.price >= 1 ? `${product.price.toFixed(2)} ₼` : `${product.price.toFixed(3)} ₼`}
+              <div className="flex items-baseline gap-1.5 flex-wrap">
+                <span className="text-lg font-black text-[#1E2B3A] tracking-tight">
+                  {formatPriceAZN(activePrice)}
+                </span>
+                {product.priceIncludesLogo && (
+                  <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40">
+                    {logoPriceLabel}
+                  </span>
+                )}
               </div>
               <div className="text-[10px] text-[#8A9BA8] font-medium">
-                {language === "az" ? "ədəd üçün" : language === "ru" ? "за штуку" : "per piece"}
+                {unitText}
               </div>
             </div>
 

@@ -18,6 +18,9 @@ export interface ProductItem {
   id: string;
   code: string;
   price: number; // In AZN
+  sizePrices?: Record<string, number>; // Per-size price in AZN
+  priceIncludesLogo?: boolean; // Whether listed price includes custom logo printing
+  unitLabel?: Record<Language, string>; // Custom unit label (e.g. "1 kq üçün")
   category: Exclude<CategoryId, "all">;
   imageUrl: string;
   illustration: ProductIllustrationType;
@@ -32,11 +35,32 @@ export interface ProductItem {
   minOrder?: number;
 }
 
+export function getProductPrice(product: ProductItem, size?: string): number {
+  if (size && product.sizePrices && product.sizePrices[size] !== undefined) {
+    return product.sizePrices[size];
+  }
+  return product.price;
+}
+
+export function formatPriceAZN(price: number): string {
+  const roundedTwo = Math.round(price * 100) / 100;
+  if (Math.abs(price - roundedTwo) < 0.0001) {
+    return `${price.toFixed(2)} ₼`;
+  }
+  return `${price.toFixed(3)} ₼`;
+}
+
 export const products: ProductItem[] = [
   {
     id: "12oz-coffee-cup-logo",
     code: "3738",
-    price: 0.065,
+    price: 0.20,
+    sizePrices: {
+      "8 oz": 0.20,
+      "12 oz": 0.24,
+      "16 oz": 0.27,
+    },
+    priceIncludesLogo: true,
     category: "coffee-cups",
     imageUrl: "/images/products/hero-coffee-white.jpg",
     illustration: "coffee-cup-logo",
@@ -45,21 +69,21 @@ export const products: ProductItem[] = [
     inStock: true,
     minOrder: 500,
     featuredBadge: {
-      az: "Ən Çox Satılan",
-      en: "Best Seller",
-      ru: "Хит продаж",
+      az: "Loqo Daxil",
+      en: "Logo Included",
+      ru: "С логотипом",
     },
     title: {
-      az: "12 oz Kofe Stəkanı - Loqolu",
-      en: "12 oz Coffee Cup - Custom Logo",
-      ru: "Кофейный стакан 12 oz - С логотипом",
+      az: "Kofe Stəkanı (8 / 12 / 16 oz) - Loqo ilə",
+      en: "Coffee Cup (8 / 12 / 16 oz) - With Logo",
+      ru: "Кофейный стакан (8 / 12 / 16 oz) - С логотипом",
     },
     description: {
-      az: "İsti içkilər üçün sızdırmaz yüksək sıxlıqlı kağız stəkan. Sizin brendinizin tam rəngli loqotipi ilə istehsal olunur.",
-      en: "Leak-proof high-density paper cup for hot beverages. Manufactured with full-color custom printing of your brand logo.",
-      ru: "Герметичный плотный бумажный стакан для горячих напитков. Производится с полноцветной печатью вашего логотипа.",
+      az: "İsti içkilər üçün sızdırmaz yüksək sıxlıqlı kağız stəkan. Göstərilən qiymətə brendinizin loqotip çapı daxildir.",
+      en: "Leak-proof high-density paper cup for hot beverages. Listed price includes custom printing of your brand logo.",
+      ru: "Герметичный плотный бумажный стакан для горячих напитков. Указанная цена включает печать вашего логотипа.",
     },
-    sizes: ["250ml", "300ml", "400ml"],
+    sizes: ["8 oz", "12 oz", "16 oz"],
     materialInfo: {
       az: "100% Qida kağızı + PE örtük",
       en: "100% Food-grade paper + PE lining",
@@ -196,7 +220,12 @@ export const products: ProductItem[] = [
   {
     id: "french-fries-box",
     code: "3742",
-    price: 0.12,
+    price: 0.18,
+    sizePrices: {
+      "90 qr": 0.18,
+      "140 qr": 0.21,
+    },
+    priceIncludesLogo: true,
     category: "cardboard-boxes",
     imageUrl: "/images/products/french-fries-white.jpg",
     illustration: "fries-box",
@@ -204,17 +233,22 @@ export const products: ProductItem[] = [
     customLogo: true,
     inStock: true,
     minOrder: 500,
+    featuredBadge: {
+      az: "Loqo Daxil",
+      en: "Logo Included",
+      ru: "С логотипом",
+    },
     title: {
-      az: "Kartof Fri və Naggets Qutusu",
-      en: "French Fries & Nuggets Scoop Box",
-      ru: "Упаковка для картофеля фри и наггетсов",
+      az: "Fri Box (90 qr / 140 qr) - Loqo ilə",
+      en: "French Fries Box (90g / 140g) - With Logo",
+      ru: "Коробка для картофеля фри (90 г / 140 г) - С логотипом",
     },
     description: {
-      az: "Rahat tutulan erqonomik dizaynlı kartof fri cibləri və naggets qutuları. Parlaq rəngli loqo çapı mümkündür.",
-      en: "Ergonomic stand-up fry scoops and nugget boxes engineered for crispness and vibrant full-color brand printing.",
-      ru: "Удобные картонные кармашки для картофеля фри и боксы для наггетсов с возможностью яркой брендированной печати.",
+      az: "Rahat tutulan erqonomik dizaynlı kartof fri qutuları (90 qr və 140 qr). Göstərilən qiymətə fərdi loqo çapı daxildir.",
+      en: "Ergonomic stand-up French fries boxes (90g and 140g) engineered for crispness. Listed price includes custom logo printing.",
+      ru: "Удобные картонные коробочки для картофеля фри (90 г и 140 г). В указанную стоимость включена печать вашего логотипа.",
     },
-    sizes: ["Kiçik (90q)", "Orta (130q)", "Böyük (170q)"],
+    sizes: ["90 qr", "140 qr"],
     materialInfo: {
       az: "250-280 qr/m² xrom-erzats / kraft",
       en: "250-280 gsm food-safe paperboard",
@@ -222,9 +256,52 @@ export const products: ProductItem[] = [
     },
   },
   {
+    id: "pide-box",
+    code: "3749",
+    price: 0.32,
+    sizePrices: {
+      Standart: 0.32,
+    },
+    priceIncludesLogo: true,
+    category: "cardboard-boxes",
+    imageUrl: "/images/products/pide-box-white.jpg",
+    illustration: "pizza-box",
+    accentTone: "kraft",
+    customLogo: true,
+    inStock: true,
+    minOrder: 300,
+    featuredBadge: {
+      az: "Loqo Daxil",
+      en: "Logo Included",
+      ru: "С логотипом",
+    },
+    title: {
+      az: "Pide Qutusu - Loqo ilə",
+      en: "Pide Box - With Logo",
+      ru: "Коробка для пиде - С логотипом",
+    },
+    description: {
+      az: "İsti pide və lahmacun çatdırılması üçün möhkəm mikroqofro karton qutu. Göstərilən qiymətə fərdi loqo çapı daxildir.",
+      en: "Sturdy corrugated cardboard box for hot pide and flatbread delivery. Listed price includes custom logo printing.",
+      ru: "Прочная коробка из микрогофрокартона для доставки горячего пиде и выпечки. В указанную стоимость включена печать логотипа.",
+    },
+    sizes: ["Standart"],
+    materialInfo: {
+      az: "3 qatlı mikroqofro karton",
+      en: "3-ply corrugated cardboard",
+      ru: "3-слойный микрогофрокартон",
+    },
+  },
+  {
     id: "kraft-bag-twisted",
     code: "3743",
-    price: 0.28,
+    price: 0.35,
+    sizePrices: {
+      "10 × 26 × 30 sm": 0.35,
+      "15 × 28 × 33 sm": 0.40,
+      "28 × 15 × 35 sm": 0.45,
+    },
+    priceIncludesLogo: true,
     category: "kraft-bags",
     imageUrl: "/images/products/hero-bag-white.jpg",
     illustration: "kraft-bag-twisted",
@@ -233,21 +310,21 @@ export const products: ProductItem[] = [
     inStock: true,
     minOrder: 250,
     featuredBadge: {
-      az: "Eko Seçim",
-      en: "Eco Choice",
-      ru: "Эко Выбор",
+      az: "Loqo Daxil",
+      en: "Logo Included",
+      ru: "С логотипом",
     },
     title: {
-      az: "Burulmuş Qulplu Kraft Çanta - Loqolu",
-      en: "Twisted-Handle Kraft Bag - Custom Logo",
-      ru: "Крафт-пакет с кручеными ручками - С логотипом",
+      az: "Kraft Çanta - Loqo ilə",
+      en: "Kraft Bag - With Logo",
+      ru: "Крафт-пакет - С логотипом",
     },
     description: {
-      az: "Yüksək ağırlığa davamlı burulmuş kağız qulplu kraft çantalar. Restoran çatdırılması və butiklər üçün idealdır.",
-      en: "Heavy-duty kraft paper bags with reinforced twisted handles. Ideal for restaurant takeaway, bakeries, and retail boutiques.",
-      ru: "Прочные крафт-пакеты с укрепленными кручеными ручками. Идеальны для доставки из ресторанов, пекарен и магазинов.",
+      az: "Yüksək ağırlığa davamlı kraft çantalar (10×26×30, 15×28×33, 28×15×35 sm). Göstərilən qiymətə brendinizin loqotip çapı daxildir.",
+      en: "Heavy-duty kraft paper bags (10×26×30, 15×28×33, 28×15×35 cm). Listed price includes custom logo printing.",
+      ru: "Прочные крафт-пакеты (10×26×30, 15×28×33, 28×15×35 см). В указанную стоимость включена печать вашего логотипа.",
     },
-    sizes: ["22x12x28 sm", "26x14x32 sm", "32x18x40 sm"],
+    sizes: ["10 × 26 × 30 sm", "15 × 28 × 33 sm", "28 × 15 × 35 sm"],
     materialInfo: {
       az: "90-120 qr/m² qəhvəyi və ya ağ kraft",
       en: "90-120 gsm brown or bleached white kraft",
@@ -285,7 +362,13 @@ export const products: ProductItem[] = [
   {
     id: "pet-dome-cocktail-cup",
     code: "3745",
-    price: 0.12,
+    price: 0.21,
+    sizePrices: {
+      "300 ml": 0.21,
+      "400 ml": 0.24,
+      "500 ml": 0.26,
+    },
+    priceIncludesLogo: true,
     category: "cocktail-cups",
     imageUrl: "/images/products/hero-pet-white.jpg",
     illustration: "cocktail-pet-cup",
@@ -294,25 +377,109 @@ export const products: ProductItem[] = [
     inStock: true,
     minOrder: 500,
     featuredBadge: {
-      az: "Yay Mövsümü",
-      en: "Cold Drinks",
-      ru: "Холодные напитки",
+      az: "Loqo Daxil",
+      en: "Logo Included",
+      ru: "С логотипом",
     },
     title: {
-      az: "Şəffaf PET Kokteyl və Айс-Kofe Stəkanı",
-      en: "Crystal Clear PET Cocktail & Iced Coffee Cup",
-      ru: "Прозрачный PET стакан для коктейлей и айс-кофе",
+      az: "Kokteyl Stəkanı (300 / 400 / 500 ml) - Loqo ilə",
+      en: "Cocktail Cup (300 / 400 / 500 ml) - With Logo",
+      ru: "Коктейльный стакан (300 / 400 / 500 мл) - С логотипом",
     },
     description: {
-      az: "Limonad, smuzi, milkşeyk və soyuq kofe üçün kristal şəffaf plastik stəkanlar (qübbə və ya düz qapaqla).",
-      en: "Ultra-clear shatterproof PET cups with dome or flat straw-slot lids for iced lattes, smoothies, and lemonades.",
-      ru: "Кристально прозрачные плотные ПЭТ-стаканы с купольной или плоской крышкой для смузи, лимонадов и айс-кофе.",
+      az: "Limonad, smuzi, milkşeyk və soyuq kofe üçün şəffaf kokteyl stəkanları (300/400/500 ml). Qiymətə loqo çapı daxildir.",
+      en: "Crystal-clear cocktail and iced drink cups (300/400/500 ml) for smoothies and lemonades. Price includes custom logo printing.",
+      ru: "Прозрачные коктейльные стаканы (300/400/500 мл) для смузи, лимонадов и айс-кофе. В стоимость включена печать логотипа.",
     },
-    sizes: ["300ml", "400ml", "500ml"],
+    sizes: ["300 ml", "400 ml", "500 ml"],
     materialInfo: {
       az: "Qida üçün 100% təmiz PET plastik",
       en: "100% Virgin food-grade PET plastic",
       ru: "100% Первичный пищевой ПЭТ пластик",
+    },
+  },
+  {
+    id: "doner-wrap-paper",
+    code: "3750",
+    price: 2.60,
+    sizePrices: {
+      "1 kq": 2.60,
+    },
+    priceIncludesLogo: true,
+    unitLabel: {
+      az: "1 kq üçün",
+      ru: "за 1 кг",
+      en: "per 1 kg",
+    },
+    category: "accessories",
+    imageUrl: "/images/products/doner-paper-white.jpg",
+    illustration: "kraft-bag-flat",
+    accentTone: "kraft",
+    customLogo: true,
+    inStock: true,
+    minOrder: 10,
+    featuredBadge: {
+      az: "Loqo Daxil",
+      en: "Logo Included",
+      ru: "С логотипом",
+    },
+    title: {
+      az: "Dönər Kağızı (1 kq) - Loqo ilə",
+      en: "Doner Wrapping Paper (1 kg) - With Logo",
+      ru: "Бумага для донера (1 кг) - С логотипом",
+    },
+    description: {
+      az: "Yağa və nəmə davamlı qida dönər kağızı (1 kq). Göstərilən qiymətə brendinizin loqotip çapı daxildir.",
+      en: "Grease- and moisture-resistant food-grade doner wrapping paper (1 kg). Listed price includes custom brand logo printing.",
+      ru: "Жиро- и влагостойкая пищевая бумага для донера и шаурмы (1 кг). В указанную стоимость включена печать логотипа.",
+    },
+    sizes: ["1 kq"],
+    materialInfo: {
+      az: "Qida üçün yağadavamlı kağız",
+      en: "Food-grade greaseproof paper",
+      ru: "Пищевая жиростойкая бумага",
+    },
+  },
+  {
+    id: "velginski-wrap-paper",
+    code: "3751",
+    price: 2.90,
+    sizePrices: {
+      "1 kq": 2.90,
+    },
+    priceIncludesLogo: true,
+    unitLabel: {
+      az: "1 kq üçün",
+      ru: "за 1 кг",
+      en: "per 1 kg",
+    },
+    category: "accessories",
+    imageUrl: "/images/products/velginski-paper-white.jpg",
+    illustration: "kraft-bag-flat",
+    accentTone: "white",
+    customLogo: true,
+    inStock: true,
+    minOrder: 10,
+    featuredBadge: {
+      az: "Loqo Daxil",
+      en: "Logo Included",
+      ru: "С логотипом",
+    },
+    title: {
+      az: "Velginski Kağızı (1 kq) - Loqo ilə",
+      en: "Velginski Wrapping Paper (1 kg) - With Logo",
+      ru: "Бумага Вельгинский (1 кг) - С логотипом",
+    },
+    description: {
+      az: "Yüksək keyfiyyətli qida Velginski sarğı kağızı (1 kq). Göstərilən qiymətə fərdi loqo çapı daxildir.",
+      en: "Premium food-grade Velginski greaseproof wrapping paper (1 kg). Listed price includes custom logo printing.",
+      ru: "Высококачественная жиростойкая оберточная бумага Вельгинский (1 кг). В указанную стоимость включена печать логотипа.",
+    },
+    sizes: ["1 kq"],
+    materialInfo: {
+      az: "Premium yağadavamlı qida kağızı",
+      en: "Premium greaseproof food paper",
+      ru: "Премиум жиростойкая пищевая бумага",
     },
   },
   {

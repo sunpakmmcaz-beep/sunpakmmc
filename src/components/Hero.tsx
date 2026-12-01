@@ -48,7 +48,7 @@ const HERO_SLIDES: HeroBannerSlide[] = [
     id: "banner-assortment",
     sku: "3738",
     productId: "12oz-coffee-cup-logo",
-    price: 0.065,
+    price: 0.20,
     bannerImage: "/images/hero-banner-assortment.jpg",
     badge: {
       az: "İstehsalat və Topdan Satış • Bakı",
@@ -130,9 +130,9 @@ const HERO_SLIDES: HeroBannerSlide[] = [
   },
   {
     id: "banner-bags",
-    sku: "3745",
+    sku: "3743",
     productId: "kraft-bag-twisted",
-    price: 0.18,
+    price: 0.35,
     bannerImage: "/images/hero-banner-bags.jpg",
     badge: {
       az: "100% Ekoloji Təmiz • Kraft Çantalar",

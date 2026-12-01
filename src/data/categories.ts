@@ -125,14 +125,14 @@ export const CATEGORIES_CATALOG: CategoryDefinition[] = [
     canonicalCategory: "accessories",
     iconName: "layers",
     name: {
-      az: "Qapaqlar, Altlıqlar və Tutacaqlar",
-      ru: "Крышки, Подстаканники и Капхолдеры",
-      en: "Lids, Trays & Cup Accessories",
+      az: "Qapaqlar, Kağızlar və Tutacaqlar",
+      ru: "Крышки, Бумага и Держатели",
+      en: "Lids, Wrapping Paper & Holders",
     },
     description: {
-      az: "İkiqat və dördqat karton stəkan daşıyıcı altlıqları, termotutacaqlar, qapaqlar və kağız pipetlər.",
-      ru: "Подстаканники на 2 и 4 стакана, термокапхолдеры, крышки и бумажные трубочки для напитков.",
-      en: "2-cup and 4-cup drink trays, thermal sleeves, drink lids and eco-friendly paper straws.",
+      az: "Dönər və Velginski kağızları, stəkan daşıyıcı altlıqlar, termotutacaqlar, qapaqlar və kağız pipetlər.",
+      ru: "Бумага для донера и Вельгинский, подстаканники на 2 и 4 стакана, крышки и бумажные трубочки.",
+      en: "Doner & Velginski wrapping paper, 2- and 4-cup drink trays, lids, sleeves and paper straws.",
     },
     badge: {
       az: "40+ Çeşid",

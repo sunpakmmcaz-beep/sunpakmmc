@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ProductItem } from "@/data/products";
+import { ProductItem, getProductPrice, formatPriceAZN } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSiteData } from "@/context/SiteDataContext";
 import {
@@ -48,8 +48,18 @@ export function ProductDetailView({
   const material = product.materialInfo[language] || product.materialInfo.az;
   const badge = product.featuredBadge?.[language] || product.featuredBadge?.az;
   const categoryName = t.catalog.categories[product.category] || product.category;
+  const activePrice = getProductPrice(product, selectedSize);
+  const unitText =
+    product.unitLabel?.[language] ||
+    (language === "az" ? "ədəd üçün" : language === "ru" ? "за штуку" : "per piece");
+  const logoPriceNote =
+    language === "az"
+      ? "Qiymətə loqo çapı daxildir"
+      : language === "ru"
+      ? "В цену включена печать логотипа"
+      : "Price includes logo printing";
 
-  const whatsappMessage = `${t.catalog.whatsappOrderPrefix}\n• ${title}\n• ${t.productDetail.selectedSizePrefix}: ${selectedSize}`;
+  const whatsappMessage = `${t.catalog.whatsappOrderPrefix}\n• ${title}\n• ${t.productDetail.selectedSizePrefix}: ${selectedSize}\n• Qiymət: ${formatPriceAZN(activePrice)}${product.priceIncludesLogo ? ` (${logoPriceNote})` : ""}`;
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     whatsappMessage
   )}`;
@@ -242,9 +252,26 @@ export function ProductDetailView({
               </div>
             </ScrollReveal>
 
-            {/* Interactive Size / Volume Selector */}
+            {/* Interactive Size / Volume Selector & Price */}
             <ScrollReveal delay={160} direction="up" distance={25}>
-              <div className="bg-white p-6 rounded-2xl border-2 border-[#EAE2D5] shadow-xs space-y-3.5">
+              <div className="bg-white p-6 rounded-2xl border-2 border-[#EAE2D5] shadow-xs space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#F0EAE1]">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-3xl font-black text-[#1E2B3A] tracking-tight">
+                      {formatPriceAZN(activePrice)}
+                    </span>
+                    <span className="text-xs font-bold text-[#8A9BA8]">
+                      / {unitText}
+                    </span>
+                  </div>
+                  {product.priceIncludesLogo && (
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40">
+                      <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
+                      {logoPriceNote}
+                    </span>
+                  )}
+                </div>
+
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-[#2B3A4E] uppercase tracking-wider">
                     {t.catalog.sizeLabel}:

@@ -5,18 +5,20 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
-import { products, ProductItem } from "@/data/products";
+import { useSiteData } from "@/context/SiteDataContext";
+import { ProductItem, getProductPrice, formatPriceAZN } from "@/data/products";
 import { Heart, ShoppingCart, ChevronLeft, ChevronRight, Check, Sparkles } from "lucide-react";
 
 export function BestsellersSection() {
   const { language } = useLanguage();
   const { addItem, isWishlisted, toggleWishlist } = useCart();
+  const { products } = useSiteData();
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [addedAnimation, setAddedAnimation] = useState<Record<string, boolean>>({});
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  // Take top 8 popular items
-  const bestsellers = products.slice(0, 8);
+  // Take top 10 popular items so new items are also reachable
+  const bestsellers = products.slice(0, 10);
 
   const getQty = (id: string) => quantities[id] || 1;
 
@@ -30,15 +32,17 @@ export function BestsellersSection() {
 
   const handleAddToCart = (item: ProductItem) => {
     const qty = getQty(item.id);
+    const defaultSize = item.sizes[0] || "Standard";
+    const activePrice = getProductPrice(item, defaultSize);
     addItem(
       {
         productId: item.id,
         code: item.code,
         title: item.title[language],
-        price: item.price,
+        price: activePrice,
         quantity: qty,
         imageUrl: item.imageUrl,
-        size: item.sizes[0] || "Standard",
+        size: defaultSize,
         customLogo: item.customLogo,
       },
       qty
@@ -165,13 +169,21 @@ export function BestsellersSection() {
 
                 {/* Bottom Controls: Price, Stepper, and Add To Cart */}
                 <div className="mt-4 pt-3 border-t border-[#F0EAE1] space-y-3">
-                  <div className="flex items-center justify-between">
+                  <div className="flex items-center justify-between gap-2">
                     <div>
-                      <div className="text-lg font-black text-[#1E2B3A] tracking-tight">
-                        {item.price >= 1 ? `${item.price.toFixed(2)} ₼` : `${item.price.toFixed(3)} ₼`}
+                      <div className="flex items-baseline gap-1.5 flex-wrap">
+                        <span className="text-lg font-black text-[#1E2B3A] tracking-tight">
+                          {formatPriceAZN(getProductPrice(item, item.sizes[0]))}
+                        </span>
+                        {item.priceIncludesLogo && (
+                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40">
+                            {language === "az" ? "loqo ilə" : language === "ru" ? "с лого" : "with logo"}
+                          </span>
+                        )}
                       </div>
                       <div className="text-[10px] text-[#8A9BA8] font-medium">
-                        {language === "az" ? "ədəd üçün" : language === "ru" ? "за штуку" : "per piece"}
+                        {item.unitLabel?.[language] ||
+                          (language === "az" ? "ədəd üçün" : language === "ru" ? "за штуку" : "per piece")}
                       </div>
                     </div>
 
