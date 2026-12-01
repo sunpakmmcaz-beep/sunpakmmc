@@ -40,6 +40,10 @@ export function ProductCatalog() {
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase().trim();
       return (
+        item.code.toLowerCase().includes(q) ||
+        (item.sizeCodes
+          ? Object.values(item.sizeCodes).some((c) => c.toLowerCase().includes(q))
+          : false) ||
         item.title[language].toLowerCase().includes(q) ||
         item.description[language].toLowerCase().includes(q) ||
         item.sizes.some((s) => s.toLowerCase().includes(q))

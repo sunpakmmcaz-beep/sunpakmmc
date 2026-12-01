@@ -60,6 +60,9 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
         p.title[language].toLowerCase().includes(q) ||
         p.description[language].toLowerCase().includes(q) ||
         p.code.toLowerCase().includes(q) ||
+        (p.sizeCodes
+          ? Object.values(p.sizeCodes).some((c) => c.toLowerCase().includes(q))
+          : false) ||
         p.sizes.some((s) => s.toLowerCase().includes(q))
       );
     });

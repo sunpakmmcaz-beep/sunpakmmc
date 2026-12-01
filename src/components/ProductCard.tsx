@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ProductItem, getProductPrice, formatPriceAZN } from "@/data/products";
+import { ProductItem, getProductCode, getProductPrice, formatPriceAZN } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
 import { Check, Sparkles, Layers, ArrowRight, Heart, ShoppingCart } from "lucide-react";
@@ -26,6 +26,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const material = product.materialInfo[language];
   const badge = product.featuredBadge?.[language];
   const isFav = isWishlisted(product.id);
+  const activeCode = getProductCode(product, selectedSize);
   const activePrice = getProductPrice(product, selectedSize);
   const unitText =
     product.unitLabel?.[language] ||
@@ -39,7 +40,7 @@ export function ProductCard({ product }: ProductCardProps) {
     addItem(
       {
         productId: product.id,
-        code: product.code,
+        code: activeCode,
         title,
         price: activePrice,
         quantity,
@@ -58,7 +59,7 @@ export function ProductCard({ product }: ProductCardProps) {
     e.preventDefault();
     e.stopPropagation();
     const logoNote = product.priceIncludesLogo ? ` (${logoPriceLabel})` : "";
-    const message = `${t.catalog.whatsappOrderPrefix}\n• Kod: #${product.code}\n• Məhsul: ${title}\n• Ölçü: ${selectedSize}\n• Qiymət: ${formatPriceAZN(activePrice)}${logoNote}\n• Miqdar: ${quantity}`;
+    const message = `${t.catalog.whatsappOrderPrefix}\n• Kod: #${activeCode}\n• Məhsul: ${title}\n• Ölçü: ${selectedSize}\n• Qiymət: ${formatPriceAZN(activePrice)}${logoNote}\n• Miqdar: ${quantity}`;
     const url = `https://wa.me/994507951787?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
@@ -72,7 +73,7 @@ export function ProductCard({ product }: ProductCardProps) {
           <div className="flex items-center gap-1.5">
             {/* SKU Code (Monopak Red Pill) */}
             <span className="bg-[#C93B2B] text-white text-xs font-mono font-bold px-2.5 py-0.5 rounded-md shadow-2xs">
-              {product.code}
+              {activeCode}
             </span>
             {badge && (
               <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-[#1E2B3A] text-[#E5A83B]">

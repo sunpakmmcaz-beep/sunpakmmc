@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
 import { useSiteData } from "@/context/SiteDataContext";
-import { ProductItem, getProductPrice, formatPriceAZN } from "@/data/products";
+import { ProductItem, getProductCode, getProductPrice, formatPriceAZN } from "@/data/products";
 import { Heart, ShoppingCart, ChevronLeft, ChevronRight, Check, Sparkles } from "lucide-react";
 
 export function BestsellersSection() {
@@ -17,8 +17,7 @@ export function BestsellersSection() {
   const [addedAnimation, setAddedAnimation] = useState<Record<string, boolean>>({});
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  // Take top 10 popular items so new items are also reachable
-  const bestsellers = products.slice(0, 10);
+  const bestsellers = products.slice(0, 12);
 
   const getQty = (id: string) => quantities[id] || 1;
 
@@ -33,11 +32,12 @@ export function BestsellersSection() {
   const handleAddToCart = (item: ProductItem) => {
     const qty = getQty(item.id);
     const defaultSize = item.sizes[0] || "Standard";
+    const activeCode = getProductCode(item, defaultSize);
     const activePrice = getProductPrice(item, defaultSize);
     addItem(
       {
         productId: item.id,
-        code: item.code,
+        code: activeCode,
         title: item.title[language],
         price: activePrice,
         quantity: qty,

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ProductItem, getProductPrice, formatPriceAZN } from "@/data/products";
+import { ProductItem, getProductCode, getProductPrice, formatPriceAZN } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSiteData } from "@/context/SiteDataContext";
 import { useCart } from "@/context/CartContext";
@@ -56,6 +56,7 @@ export function ProductDetailView({
   const material = product.materialInfo[language] || product.materialInfo.az;
   const badge = product.featuredBadge?.[language] || product.featuredBadge?.az;
   const categoryName = t.catalog.categories[product.category] || product.category;
+  const activeCode = getProductCode(product, selectedSize);
   const activePrice = getProductPrice(product, selectedSize);
   const unitText =
     product.unitLabel?.[language] ||
@@ -71,7 +72,7 @@ export function ProductDetailView({
     addItem(
       {
         productId: product.id,
-        code: product.code,
+        code: activeCode,
         title,
         price: activePrice,
         quantity,
@@ -85,7 +86,7 @@ export function ProductDetailView({
     setTimeout(() => setIsAdded(false), 1500);
   };
 
-  const whatsappMessage = `${t.catalog.whatsappOrderPrefix}\n• ${title}\n• ${t.productDetail.selectedSizePrefix}: ${selectedSize}\n• Qiymət: ${formatPriceAZN(activePrice)}${product.priceIncludesLogo ? ` (${logoPriceNote})` : ""}`;
+  const whatsappMessage = `${t.catalog.whatsappOrderPrefix}\n• Kod: #${activeCode}\n• ${title}\n• ${t.productDetail.selectedSizePrefix}: ${selectedSize}\n• Qiymət: ${formatPriceAZN(activePrice)}${product.priceIncludesLogo ? ` (${logoPriceNote})` : ""}`;
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     whatsappMessage
   )}`;
@@ -257,6 +258,9 @@ export function ProductDetailView({
               <div className="flex flex-col gap-3.5 sm:gap-4">
                 {/* Yellow Category & Material Badges: 2nd on mobile, 1st on desktop */}
                 <div className="order-2 lg:order-1 flex flex-wrap items-center gap-2">
+                  <span className="bg-[#C93B2B] text-white text-xs font-mono font-bold px-2.5 py-1 rounded-md shadow-2xs">
+                    #{activeCode}
+                  </span>
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-xs font-extrabold uppercase tracking-wide">
                     {categoryName}
                   </span>

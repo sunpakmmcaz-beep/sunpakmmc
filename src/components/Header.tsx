@@ -112,6 +112,9 @@ export function Header() {
     const matches = products.filter(
       (p) =>
         p.code.toLowerCase().includes(q) ||
+        (p.sizeCodes
+          ? Object.values(p.sizeCodes).some((c) => c.toLowerCase().includes(q))
+          : false) ||
         p.title[language].toLowerCase().includes(q) ||
         p.description[language].toLowerCase().includes(q)
     );

@@ -17,6 +17,7 @@ export type ProductIllustrationType =
 export interface ProductItem {
   id: string;
   code: string;
+  sizeCodes?: Record<string, string>; // Per-size SKU code
   price: number; // In AZN
   sizePrices?: Record<string, number>; // Per-size price in AZN
   priceIncludesLogo?: boolean; // Whether listed price includes custom logo printing
@@ -33,6 +34,13 @@ export interface ProductItem {
   materialInfo: Record<Language, string>;
   inStock?: boolean;
   minOrder?: number;
+}
+
+export function getProductCode(product: ProductItem, size?: string): string {
+  if (size && product.sizeCodes && product.sizeCodes[size] !== undefined) {
+    return product.sizeCodes[size];
+  }
+  return product.code;
 }
 
 export function getProductPrice(product: ProductItem, size?: string): number {
@@ -325,6 +333,441 @@ export const products: ProductItem[] = [
       az: "Premium yağadavamlı qida kağızı",
       en: "Premium greaseproof food paper",
       ru: "Премиум жиростойкая пищевая бумага",
+    },
+  },
+  {
+    id: "pizza-box-italian",
+    code: "429",
+    sizeCodes: {
+      "25 sm": "429",
+      "30 sm": "430",
+      "32 sm": "431",
+      "36 sm": "593",
+    },
+    price: 0.28,
+    sizePrices: {
+      "25 sm": 0.28,
+      "30 sm": 0.36,
+      "32 sm": 0.38,
+      "36 sm": 0.47,
+    },
+    category: "cardboard-boxes",
+    imageUrl: "/images/products/hero-pizza-white.jpg",
+    illustration: "pizza-box",
+    accentTone: "kraft",
+    customLogo: true,
+    inStock: true,
+    minOrder: 100,
+    featuredBadge: {
+      az: "İtalyan Kəsim",
+      en: "Italian Cut",
+      ru: "Итальянский крой",
+    },
+    title: {
+      az: "Pizza Qutusu İtalyan (25 / 30 / 32 / 36 sm)",
+      en: "Italian Style Pizza Box (25 / 30 / 32 / 36 cm)",
+      ru: "Коробка для пиццы Итальянская (25 / 30 / 32 / 36 см)",
+    },
+    description: {
+      az: "Kəsilmiş guşəli möhkəm italyan kəsimli pizza qutuları (25, 30, 32 və 36 sm). İstiliyi və formanı ideal qoruyur.",
+      en: "Sturdy angled-corner Italian-cut corrugated pizza boxes in 25, 30, 32, and 36 cm sizes.",
+      ru: "Прочные коробки для пиццы итальянского кроя со скошенными углами (25, 30, 32 и 36 см).",
+    },
+    sizes: ["25 sm", "30 sm", "32 sm", "36 sm"],
+    materialInfo: {
+      az: "3 qatlı mikroqofro karton",
+      en: "3-ply corrugated cardboard",
+      ru: "3-слойный микрогофрокартон",
+    },
+  },
+  {
+    id: "pizza-box-plain",
+    code: "432",
+    sizeCodes: {
+      "25 sm": "432",
+      "30 sm": "433",
+      "33 sm": "434",
+      "36 sm": "900",
+    },
+    price: 0.27,
+    sizePrices: {
+      "25 sm": 0.27,
+      "30 sm": 0.30,
+      "33 sm": 0.32,
+      "36 sm": 0.42,
+    },
+    category: "cardboard-boxes",
+    imageUrl: "/images/products/pizza-box.jpg",
+    illustration: "pizza-box",
+    accentTone: "kraft",
+    customLogo: true,
+    inStock: true,
+    minOrder: 100,
+    title: {
+      az: "Pizza Qutusu Sadə (25 / 30 / 33 / 36 sm)",
+      en: "Classic Plain Pizza Box (25 / 30 / 33 / 36 cm)",
+      ru: "Коробка для пиццы Стандарт (25 / 30 / 33 / 36 см)",
+    },
+    description: {
+      az: "Standart klassik pizza qutuları (25, 30, 33 və 36 sm). Topdan və pərakəndə sifariş üçün anbarda daim mövcuddur.",
+      en: "Standard classic corrugated pizza boxes in 25, 30, 33, and 36 cm sizes, ready in stock.",
+      ru: "Классические картонные коробки для пиццы (25, 30, 33 и 36 см). Всегда в наличии на складе.",
+    },
+    sizes: ["25 sm", "30 sm", "33 sm", "36 sm"],
+    materialInfo: {
+      az: "3 qatlı mikroqofro karton",
+      en: "3-ply corrugated cardboard",
+      ru: "3-слойный микрогофрокартон",
+    },
+  },
+  {
+    id: "pizza-box-printed",
+    code: "435",
+    sizeCodes: {
+      "30 sm": "435",
+      "33 sm": "436",
+    },
+    price: 0.33,
+    sizePrices: {
+      "30 sm": 0.33,
+      "33 sm": 0.35,
+    },
+    category: "cardboard-boxes",
+    imageUrl: "/images/products/hero-pizza-white.jpg",
+    illustration: "pizza-box",
+    accentTone: "kraft",
+    customLogo: true,
+    inStock: true,
+    minOrder: 100,
+    featuredBadge: {
+      az: "Şəkilli",
+      en: "Printed",
+      ru: "С рисунком",
+    },
+    title: {
+      az: "Pizza Qutusu Şəkilli (30 / 33 sm)",
+      en: "Printed Graphic Pizza Box (30 / 33 cm)",
+      ru: "Коробка для пиццы с рисунком (30 / 33 см)",
+    },
+    description: {
+      az: "Hazır tematik çaplı və şəkilli pizza qutuları (30 sm və 33 sm). Çatdırılma və pitseriyalar üçün cəlbedici görünüş.",
+      en: "Ready-printed graphic pizza boxes in 30 cm and 33 cm sizes for pizzerias and delivery.",
+      ru: "Коробки для пиццы с готовым фирменным принтом (30 и 33 см) для пиццерий и доставки.",
+    },
+    sizes: ["30 sm", "33 sm"],
+    materialInfo: {
+      az: "3 qatlı mikroqofro karton (çaplı)",
+      en: "3-ply printed corrugated board",
+      ru: "3-слойный микрогофрокартон с печатью",
+    },
+  },
+  {
+    id: "pizza-box-white",
+    code: "895",
+    sizeCodes: {
+      "30 sm": "895",
+      "32 sm": "944",
+    },
+    price: 0.40,
+    sizePrices: {
+      "30 sm": 0.40,
+      "32 sm": 0.29,
+    },
+    category: "cardboard-boxes",
+    imageUrl: "/images/products/pizza-box-white-color.jpg",
+    illustration: "pizza-box",
+    accentTone: "white",
+    customLogo: true,
+    inStock: true,
+    minOrder: 100,
+    featuredBadge: {
+      az: "Ağ Rəng",
+      en: "White",
+      ru: "Белая",
+    },
+    title: {
+      az: "Pizza Qutusu Ağ Rəng (30 / 32 sm)",
+      en: "White Corrugated Pizza Box (30 / 32 cm)",
+      ru: "Белая коробка для пиццы (30 / 32 см)",
+    },
+    description: {
+      az: "Təmiz ağ səthli möhkəm pizza qutuları (30 sm və 32 sm). Premium görünüş və istəyə görə stiker/çap üçün idealdır.",
+      en: "Clean white-finish corrugated pizza boxes (30 cm and 32 cm) for a crisp presentation.",
+      ru: "Прочные коробки для пиццы из белого картона (30 и 32 см). Отличный вариант для премиальной подачи.",
+    },
+    sizes: ["30 sm", "32 sm"],
+    materialInfo: {
+      az: "Ağ üzlü 3 qatlı mikroqofro karton",
+      en: "White-top 3-ply corrugated cardboard",
+      ru: "Белый 3-слойный микрогофрокартон",
+    },
+  },
+  {
+    id: "pizza-italian-32-bristol",
+    code: "691",
+    sizeCodes: {
+      "32 sm": "691",
+    },
+    price: 0.92,
+    sizePrices: {
+      "32 sm": 0.92,
+    },
+    category: "cardboard-boxes",
+    imageUrl: "/images/products/pizza-box-white-color.jpg",
+    illustration: "pizza-box",
+    accentTone: "white",
+    customLogo: true,
+    inStock: true,
+    minOrder: 100,
+    featuredBadge: {
+      az: "Premium Bristol",
+      en: "Premium Bristol",
+      ru: "Премиум Бристоль",
+    },
+    title: {
+      az: "Pizza İtalyan 32 sm Premium Bristol",
+      en: "Italian 32 cm Premium Bristol Pizza Box",
+      ru: "Коробка для пиццы Итальянская 32 см Премиум Бристоль",
+    },
+    description: {
+      az: "Yüksək sıxlıqlı bristol örtüklü premium italyan kəsimli 32 sm pizza qutusu. Parlaq səth və yüksək möhkəmlik.",
+      en: "High-density Bristol-coated Italian-cut 32 cm pizza box offering premium finish and rigidity.",
+      ru: "Премиальная коробка итальянского кроя 32 см с покрытием бристоль повышенной прочности.",
+    },
+    sizes: ["32 sm"],
+    materialInfo: {
+      az: "Premium Bristol örtüklü karton",
+      en: "Premium Bristol-coated cardboard",
+      ru: "Картон с премиум покрытием бристоль",
+    },
+  },
+  {
+    id: "burger-box-collection",
+    code: "424",
+    sizeCodes: {
+      "Burger XXL": "424",
+      "Şəkilli": "603",
+    },
+    price: 0.21,
+    sizePrices: {
+      "Burger XXL": 0.21,
+      "Şəkilli": 0.21,
+    },
+    category: "cardboard-boxes",
+    imageUrl: "/images/products/burger-box-white.jpg",
+    illustration: "burger-box",
+    accentTone: "kraft",
+    customLogo: true,
+    inStock: true,
+    minOrder: 200,
+    title: {
+      az: "Burger Qutusu (XXL / Şəkilli)",
+      en: "Burger Box (XXL / Printed)",
+      ru: "Коробка для бургера (XXL / С рисунком)",
+    },
+    description: {
+      az: "Böyük ölçülü Burger XXL və hazır şəkilli burger qabları. Yağa və nəmə davamlı qida kartonundan hazırlanır.",
+      en: "Generous Burger XXL and graphic-printed burger clamshell boxes made of grease-resistant food board.",
+      ru: "Вместительные коробки Burger XXL и коробки с готовым принтом из жиростойкого пищевого картона.",
+    },
+    sizes: ["Burger XXL", "Şəkilli"],
+    materialInfo: {
+      az: "Qida üçün yağadavamlı karton",
+      en: "Food-grade grease-resistant board",
+      ru: "Пищевой жиростойкий картон",
+    },
+  },
+  {
+    id: "pide-box-standard",
+    code: "427",
+    sizeCodes: {
+      "Sadə": "427",
+      "Şəkilli": "428",
+      "Ağ rəng": "896",
+    },
+    price: 0.30,
+    sizePrices: {
+      "Sadə": 0.30,
+      "Şəkilli": 0.33,
+      "Ağ rəng": 0.40,
+    },
+    category: "cardboard-boxes",
+    imageUrl: "/images/products/pide-box-white.jpg",
+    illustration: "pizza-box",
+    accentTone: "kraft",
+    customLogo: true,
+    inStock: true,
+    minOrder: 100,
+    title: {
+      az: "Pide Qutusu (Sadə / Şəkilli / Ağ Rəng)",
+      en: "Pide Box (Plain / Printed / White)",
+      ru: "Коробка для пиде (Обычная / С рисунком / Белая)",
+    },
+    description: {
+      az: "İsti pide və lahmacun üçün hazır Pide qutuları: sadə kraft, şəkilli və ağ rəng variantlarında.",
+      en: "Ready-to-ship pide boxes available in plain kraft, printed graphic, and clean white finishes.",
+      ru: "Готовые коробки для пиде в трех вариантах исполнения: стандартный крафт, с рисунком и белая.",
+    },
+    sizes: ["Sadə", "Şəkilli", "Ağ rəng"],
+    materialInfo: {
+      az: "3 qatlı mikroqofro karton",
+      en: "3-ply corrugated cardboard",
+      ru: "3-слойный микрогофрокартон",
+    },
+  },
+  {
+    id: "lunch-box-set-20x32",
+    code: "604",
+    sizeCodes: {
+      "20 × 32 sm": "604",
+    },
+    price: 0.68,
+    sizePrices: {
+      "20 × 32 sm": 0.68,
+    },
+    category: "cardboard-boxes",
+    imageUrl: "/images/products/lunch-box-set-white.jpg",
+    illustration: "burger-box",
+    accentTone: "kraft",
+    customLogo: true,
+    inStock: true,
+    minOrder: 100,
+    featuredBadge: {
+      az: "Set Qabı",
+      en: "Combo Set",
+      ru: "Ланч-бокс",
+    },
+    title: {
+      az: "Lunch Box Set Qabı (20 × 32 sm)",
+      en: "Lunch Box Set Container (20 × 32 cm)",
+      ru: "Ланч-бокс для комбо-наборов (20 × 32 см)",
+    },
+    description: {
+      az: "Kombo menyular, isti yemək setləri və çatdırılma üçün geniş 20 × 32 sm ölçülü möhkəm karton lunch box.",
+      en: "Spacious 20 × 32 cm cardboard takeaway lunch box engineered for combo meal sets and delivery.",
+      ru: "Вместительный картонный ланч-бокс 20 × 32 см для комбо-сетов, горячих блюд и доставки.",
+    },
+    sizes: ["20 × 32 sm"],
+    materialInfo: {
+      az: "Qida üçün möhkəm karton",
+      en: "Heavy-duty food-grade cardboard",
+      ru: "Плотный пищевой картон",
+    },
+  },
+  {
+    id: "nuggets-combo-box",
+    code: "665",
+    sizeCodes: {
+      "Nagets Box": "665",
+      "Nagets və Fri Box": "605",
+    },
+    price: 0.45,
+    sizePrices: {
+      "Nagets Box": 0.45,
+      "Nagets və Fri Box": 0.48,
+    },
+    category: "cardboard-boxes",
+    imageUrl: "/images/products/nuggets-box-white.jpg",
+    illustration: "burger-box",
+    accentTone: "kraft",
+    customLogo: true,
+    inStock: true,
+    minOrder: 200,
+    title: {
+      az: "Nagets və Fri Box Qutuları",
+      en: "Nuggets & Fries Combo Box",
+      ru: "Коробка для наггетсов и фри",
+    },
+    description: {
+      az: "Xırtıldayan naggets, toyuq qanadları və kartof fri üçün ventilyasiyalı, yağadavamlı fast-food qutuları.",
+      en: "Ventilated grease-resistant fast-food boxes designed for crispy nuggets, wings, and fries.",
+      ru: "Жиростойкие коробки с вентиляцией для хрустящих наггетсов, крылышек и картофеля фри.",
+    },
+    sizes: ["Nagets Box", "Nagets və Fri Box"],
+    materialInfo: {
+      az: "Qida üçün yağadavamlı kraft karton",
+      en: "Food-grade grease-resistant kraft board",
+      ru: "Пищевой жиростойкий крафт-картон",
+    },
+  },
+  {
+    id: "fri-box-plain",
+    code: "695",
+    sizeCodes: {
+      "Kiçik": "695",
+      "Böyük": "877",
+    },
+    price: 0.11,
+    sizePrices: {
+      "Kiçik": 0.11,
+      "Böyük": 0.14,
+    },
+    category: "cardboard-boxes",
+    imageUrl: "/images/products/french-fries-white.jpg",
+    illustration: "fries-box",
+    accentTone: "white",
+    customLogo: false,
+    inStock: true,
+    minOrder: 200,
+    title: {
+      az: "Fri Qabı (Kiçik / Böyük)",
+      en: "French Fries Cup (Small / Large)",
+      ru: "Кармашек для картофеля фри (Малый / Большой)",
+    },
+    description: {
+      az: "Hazır anbar fri qabları — kiçik və böyük ölçülərdə. Fast-food mətbəxləri üçün sürətli və sərfəli seçim.",
+      en: "Ready-stock French fries scoops in Small and Large sizes for fast-food service.",
+      ru: "Готовые кармашки для картофеля фри в малом и большом размерах со склада.",
+    },
+    sizes: ["Kiçik", "Böyük"],
+    materialInfo: {
+      az: "250-280 qr/m² qida kartonu",
+      en: "250-280 gsm food-grade paperboard",
+      ru: "250-280 г/м² пищевой картон",
+    },
+  },
+  {
+    id: "pizza-parchment-100",
+    code: "709",
+    sizeCodes: {
+      "100 ədəd": "709",
+    },
+    price: 6.80,
+    sizePrices: {
+      "100 ədəd": 6.80,
+    },
+    unitLabel: {
+      az: "100 ədəd (bağlama)",
+      ru: "за 100 шт. (упак.)",
+      en: "per 100 pcs (pack)",
+    },
+    category: "accessories",
+    imageUrl: "/images/products/pizza-parchment-white.jpg",
+    illustration: "kraft-bag-flat",
+    accentTone: "white",
+    customLogo: false,
+    inStock: true,
+    minOrder: 1,
+    featuredBadge: {
+      az: "100-lü Bağlama",
+      en: "100-Pack",
+      ru: "Упаковка 100 шт.",
+    },
+    title: {
+      az: "Pizza Altlığı Perqament (100-lü)",
+      en: "Parchment Pizza Box Liner (100 pcs)",
+      ru: "Пергаментный вкладыш под пиццу (100 шт.)",
+    },
+    description: {
+      az: "Pizza qutusunun içinə qoyulan yağadavamlı perqament altlıq kağızı (100 ədədlik bağlama). Yağın qutuya hopmasının qarşısını alır.",
+      en: "Greaseproof parchment liner sheets (100-piece pack) placed inside pizza boxes to prevent oil soak-through.",
+      ru: "Жиростойкий пергаментный лист в коробку для пиццы (упаковка 100 шт.). Защищает картон от пропитывания жиром.",
+    },
+    sizes: ["100 ədəd"],
+    materialInfo: {
+      az: "Qida üçün yağadavamlı perqament",
+      en: "Food-grade greaseproof parchment",
+      ru: "Пищевой жиростойкий пергамент",
     },
   },
 ];
