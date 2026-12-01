@@ -3,7 +3,17 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ProductItem, getProductCode, getProductPrice, getProductUnitLabel, formatPriceAZN } from "@/data/products";
+import {
+  ProductItem,
+  getProductCode,
+  getProductPrice,
+  getProductUnitLabel,
+  getProductImage,
+  getProductDescription,
+  getProductMaterial,
+  getProductSpecs,
+  formatPriceAZN,
+} from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSiteData } from "@/context/SiteDataContext";
 import { useCart } from "@/context/CartContext";
@@ -52,12 +62,14 @@ export function ProductDetailView({
   const whatsappNumber = content.contacts?.whatsappNumber || "994507951787";
 
   const title = product.title[language] || product.title.az;
-  const description = product.description[language] || product.description.az;
-  const material = product.materialInfo[language] || product.materialInfo.az;
   const badge = product.featuredBadge?.[language] || product.featuredBadge?.az;
   const categoryName = t.catalog.categories[product.category] || product.category;
   const activeCode = getProductCode(product, selectedSize);
   const activePrice = getProductPrice(product, selectedSize);
+  const activeImage = getProductImage(product, selectedSize);
+  const description = getProductDescription(product, selectedSize, language);
+  const material = getProductMaterial(product, selectedSize, language);
+  const activeSpecs = getProductSpecs(product, selectedSize);
   const unitText = getProductUnitLabel(product, selectedSize, language);
   const logoPriceNote =
     language === "az"
@@ -74,7 +86,7 @@ export function ProductDetailView({
         title,
         price: activePrice,
         quantity,
-        imageUrl: product.imageUrl,
+        imageUrl: activeImage,
         size: selectedSize || "Standard",
         customLogo: product.customLogo,
       },
@@ -163,7 +175,7 @@ export function ProductDetailView({
                 {!imageError ? (
                   <div className="relative w-full h-full group-hover:scale-105 transition-transform duration-500">
                     <Image
-                      src={product.imageUrl}
+                      src={activeImage}
                       alt={title}
                       fill
                       priority
@@ -454,6 +466,17 @@ export function ProductDetailView({
                       {t.productDetail.deliveryValue}
                     </dd>
                   </div>
+
+                  {activeSpecs.map((spec, idx) => (
+                    <div key={idx} className="pt-1 border-t border-slate-100">
+                      <dt className="text-sm sm:text-xs text-slate-500 font-semibold">
+                        {spec.label[language] || spec.label.az}
+                      </dt>
+                      <dd className="font-extrabold text-[#2B3A4E] text-base sm:text-sm mt-0.5">
+                        {spec.value[language] || spec.value.az}
+                      </dd>
+                    </div>
+                  ))}
                 </dl>
               </div>
             </ScrollReveal>

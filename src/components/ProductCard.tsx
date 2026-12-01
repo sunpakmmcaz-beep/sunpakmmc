@@ -3,7 +3,16 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ProductItem, getProductCode, getProductPrice, getProductUnitLabel, formatPriceAZN } from "@/data/products";
+import {
+  ProductItem,
+  getProductCode,
+  getProductPrice,
+  getProductUnitLabel,
+  getProductImage,
+  getProductDescription,
+  getProductMaterial,
+  formatPriceAZN,
+} from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
 import { Check, Sparkles, Layers, ArrowRight, Heart, ShoppingCart } from "lucide-react";
@@ -22,12 +31,13 @@ export function ProductCard({ product }: ProductCardProps) {
   const [imageError, setImageError] = useState<boolean>(false);
 
   const title = product.title[language];
-  const description = product.description[language];
-  const material = product.materialInfo[language];
   const badge = product.featuredBadge?.[language];
   const isFav = isWishlisted(product.id);
   const activeCode = getProductCode(product, selectedSize);
   const activePrice = getProductPrice(product, selectedSize);
+  const activeImage = getProductImage(product, selectedSize);
+  const description = getProductDescription(product, selectedSize, language);
+  const material = getProductMaterial(product, selectedSize, language);
   const unitText = getProductUnitLabel(product, selectedSize, language);
   const logoPriceLabel =
     language === "az" ? "loqo ilə" : language === "ru" ? "с логотипом" : "with logo";
@@ -42,7 +52,7 @@ export function ProductCard({ product }: ProductCardProps) {
         title,
         price: activePrice,
         quantity,
-        imageUrl: product.imageUrl,
+        imageUrl: activeImage,
         size: selectedSize,
         customLogo: product.customLogo,
       },
@@ -102,7 +112,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <Link href={`/products/${product.id}`} className="block relative w-full h-full">
           {!imageError ? (
             <Image
-              src={product.imageUrl}
+              src={activeImage}
               alt={title}
               fill
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"

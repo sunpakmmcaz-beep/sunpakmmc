@@ -14,6 +14,11 @@ export type ProductIllustrationType =
   | "cup-holder"
   | "cup-lids";
 
+export interface ProductSpecItem {
+  label: Record<Language, string>;
+  value: Record<Language, string>;
+}
+
 export interface ProductItem {
   id: string;
   code: string;
@@ -25,14 +30,19 @@ export interface ProductItem {
   sizeUnits?: Record<string, Record<Language, string>>; // Per-size unit label
   category: Exclude<CategoryId, "all">;
   imageUrl: string;
+  sizeImages?: Record<string, string>; // Per-size image URL
   illustration: ProductIllustrationType;
   accentTone: "kraft" | "white" | "navy";
   customLogo: boolean;
   featuredBadge?: Record<Language, string>;
   title: Record<Language, string>;
   description: Record<Language, string>;
+  sizeDescriptions?: Record<string, Record<Language, string>>; // Per-size description
   sizes: string[];
   materialInfo: Record<Language, string>;
+  sizeMaterials?: Record<string, Record<Language, string>>; // Per-size material summary
+  specs?: ProductSpecItem[];
+  sizeSpecs?: Record<string, ProductSpecItem[]>; // Per-size structured specs
   inStock?: boolean;
   minOrder?: number;
 }
@@ -63,6 +73,45 @@ export function getProductUnitLabel(
     return product.unitLabel[language];
   }
   return language === "az" ? "ədəd üçün" : language === "ru" ? "за штуку" : "per piece";
+}
+
+export function getProductImage(product: ProductItem, size?: string): string {
+  if (size && product.sizeImages && product.sizeImages[size]) {
+    return product.sizeImages[size];
+  }
+  return product.imageUrl;
+}
+
+export function getProductDescription(
+  product: ProductItem,
+  size: string | undefined,
+  language: Language
+): string {
+  if (size && product.sizeDescriptions && product.sizeDescriptions[size]?.[language]) {
+    return product.sizeDescriptions[size][language];
+  }
+  return product.description[language];
+}
+
+export function getProductMaterial(
+  product: ProductItem,
+  size: string | undefined,
+  language: Language
+): string {
+  if (size && product.sizeMaterials && product.sizeMaterials[size]?.[language]) {
+    return product.sizeMaterials[size][language];
+  }
+  return product.materialInfo[language];
+}
+
+export function getProductSpecs(
+  product: ProductItem,
+  size?: string
+): ProductSpecItem[] {
+  if (size && product.sizeSpecs && product.sizeSpecs[size]) {
+    return product.sizeSpecs[size];
+  }
+  return product.specs || [];
 }
 
 export function formatPriceAZN(price: number): string {
@@ -814,7 +863,13 @@ export const products: ProductItem[] = [
       },
     },
     category: "straws",
-    imageUrl: "/images/products/straws-artistic-white.jpg",
+    imageUrl: "/images/products/straw-artistic-qara.jpg",
+    sizeImages: {
+      "Qara (100-lü)": "/images/products/straw-artistic-qara.jpg",
+      "Rəngli (100-lü)": "/images/products/straw-artistic-rengli.jpg",
+      "Şəffaf (100-lü)": "/images/products/straw-artistic-seffaf.jpg",
+      "Rəngli Eko (70-li)": "/images/products/straws-artistic-white.jpg",
+    },
     illustration: "cocktail-pet-cup",
     accentTone: "navy",
     customLogo: false,
@@ -831,15 +886,93 @@ export const products: ProductItem[] = [
       ru: "Трубочки Артистик (Черные / Цветные / Прозрачные / Эко)",
     },
     description: {
-      az: "İçkilər və kokteyllər üçün artistik pipetlər: qara, rəngli, şəffaf (100 ədəd/paket, qutuda 100 paket) və Eko (70 ədəd/paket, qutuda 150 paket).",
-      en: "Artistic drinking straws in black, assorted colors, clear (100 pcs/pack, 100 packs/box) and Eco (70 pcs/pack, 150 packs/box).",
-      ru: "Трубочки Артистик для напитков и коктейлей: черные, цветные, прозрачные (100 шт./уп., 100 уп./кор.) и Эко (70 шт./уп., 150 уп./кор.).",
+      az: "Diametr: 6 mm • Uzunluq: 260 mm. Asan əyilən elastik hissəli, ekoloji təmiz və bioparçalanan artistik pipetlər (100 ədəd/paket, qutuda 100 paket).",
+      en: "Diameter: 6 mm • Length: 260 mm. Easy-bend flexible neck, eco-friendly and biodegradable artistic straws (100 pcs/pack, 100 packs/box).",
+      ru: "Диаметр: 6 мм • Длина: 260 мм. Легко сгибаемая эластичная часть, экологичные и биоразлагаемые трубочки Артистик (100 шт./уп., 100 уп./кор.).",
+    },
+    sizeDescriptions: {
+      "Şəffaf (100-lü)": {
+        az: "Diametr: 6 mm • Uzunluq: 260 mm. Asan əyilən elastik hissəli, ekoloji təmiz və təkrar emal olunan şəffaf artistik pipetlər (100 ədəd/paket, qutuda 100 paket).",
+        en: "Diameter: 6 mm • Length: 260 mm. Easy-bend flexible neck, eco-friendly and recyclable clear artistic straws (100 pcs/pack, 100 packs/box).",
+        ru: "Диаметр: 6 мм • Длина: 260 мм. Легко сгибаемая эластичная часть, экологичные и перерабатываемые прозрачные трубочки (100 шт./уп., 100 уп./кор.).",
+      },
+      "Rəngli Eko (70-li)": {
+        az: "Ekoloji təmiz rəngli artistik pipetlər — Eko seriya (70 ədəd/paket, qutuda 150 paket).",
+        en: "Eco-friendly assorted color artistic straws — Eco series (70 pcs/pack, 150 packs/box).",
+        ru: "Экологичные цветные трубочки Артистик — серия Эко (70 шт./уп., 150 уп./кор.).",
+      },
     },
     sizes: ["Qara (100-lü)", "Rəngli (100-lü)", "Şəffaf (100-lü)", "Rəngli Eko (70-li)"],
     materialInfo: {
-      az: "Qida üçün PP plastik (100 / 70 ədəd)",
-      en: "Food-grade PP plastic (100 / 70 pcs)",
-      ru: "Пищевой ПП пластик (100 / 70 шт.)",
+      az: "Ø 6 mm × 260 mm • Bioparçalanan",
+      en: "Ø 6 mm × 260 mm • Biodegradable",
+      ru: "Ø 6 мм × 260 мм • Биоразлагаемый",
+    },
+    sizeMaterials: {
+      "Şəffaf (100-lü)": {
+        az: "Ø 6 mm × 260 mm • Təkrar emal olunan",
+        en: "Ø 6 mm × 260 mm • Recyclable",
+        ru: "Ø 6 мм × 260 мм • Перерабатываемый",
+      },
+      "Rəngli Eko (70-li)": {
+        az: "Eko material (70 ədəd/paket)",
+        en: "Eco material (70 pcs/pack)",
+        ru: "Эко-материал (70 шт./уп.)",
+      },
+    },
+    specs: [
+      {
+        label: { az: "Diametr", ru: "Диаметр", en: "Diameter" },
+        value: { az: "6 mm", ru: "6 мм", en: "6 mm" },
+      },
+      {
+        label: { az: "Uzunluq", ru: "Длина", en: "Length" },
+        value: { az: "260 mm", ru: "260 мм", en: "260 mm" },
+      },
+      {
+        label: { az: "Ekoloji xüsusiyyət", ru: "Экологичность", en: "Eco Feature" },
+        value: {
+          az: "Ekoloji təmiz və bioparçalanan",
+          ru: "Экологичный и биоразлагаемый",
+          en: "Eco-friendly & biodegradable",
+        },
+      },
+      {
+        label: { az: "Quruluş", ru: "Конструкция", en: "Design" },
+        value: {
+          az: "Asan əyilən elastik hissə",
+          ru: "Легко сгибаемая эластичная часть",
+          en: "Easy-bend flexible neck",
+        },
+      },
+    ],
+    sizeSpecs: {
+      "Şəffaf (100-lü)": [
+        {
+          label: { az: "Diametr", ru: "Диаметр", en: "Diameter" },
+          value: { az: "6 mm", ru: "6 мм", en: "6 mm" },
+        },
+        {
+          label: { az: "Uzunluq", ru: "Длина", en: "Length" },
+          value: { az: "260 mm", ru: "260 мм", en: "260 mm" },
+        },
+        {
+          label: { az: "Ekoloji xüsusiyyət", ru: "Экологичность", en: "Eco Feature" },
+          value: {
+            az: "Ekoloji təmiz və təkrar emal olunan",
+            ru: "Экологичный и перерабатываемый",
+            en: "Eco-friendly & recyclable",
+          },
+        },
+        {
+          label: { az: "Quruluş", ru: "Конструкция", en: "Design" },
+          value: {
+            az: "Asan əyilən elastik hissə",
+            ru: "Легко сгибаемая эластичная часть",
+            en: "Easy-bend flexible neck",
+          },
+        },
+      ],
     },
   },
   {
@@ -864,7 +997,13 @@ export const products: ProductItem[] = [
       en: "1 pack (100 pcs) • 120/box",
     },
     category: "straws",
-    imageUrl: "/images/products/straws-artistic-white.jpg",
+    imageUrl: "/images/products/straw-mojito-mix.jpg",
+    sizeImages: {
+      "Qarışıq rəngli": "/images/products/straw-mojito-mix.jpg",
+      "Qara": "/images/products/straw-mojito-qara.jpg",
+      "Rəngli": "/images/products/straws-artistic-white.jpg",
+      "Şəffaf": "/images/products/straws-artistic-white.jpg",
+    },
     illustration: "cocktail-pet-cup",
     accentTone: "kraft",
     customLogo: false,
@@ -881,15 +1020,83 @@ export const products: ProductItem[] = [
       ru: "Трубочки Фрозен Мохито (100 шт.)",
     },
     description: {
-      az: "Moxito, limonad və buzlu kokteyllər üçün pipetlər (100 ədəd/paket, qutuda 120 paket). Qarışıq rəngli, qara, rəngli və şəffaf.",
-      en: "Cocktail straws for mojito and frozen drinks (100 pcs/pack, 120 packs/box) in mixed color, black, solid color, and clear.",
-      ru: "Трубочки для мохито и замороженных коктейлей (100 шт./уп., 120 уп./кор.): микс цветов, черные, цветные и прозрачные.",
+      az: "Diametr: 7 mm • Uzunluq: 240 mm. Frozen içkilər, moxito və limonadlar üçün ideal, ekoloji təmiz və təkrar emal olunan pipetlər (100 ədəd/paket, qutuda 120 paket).",
+      en: "Diameter: 7 mm • Length: 240 mm. Ideal for frozen drinks, mojitos and lemonades, eco-friendly and recyclable straws (100 pcs/pack, 120 packs/box).",
+      ru: "Диаметр: 7 мм • Длина: 240 мм. Идеально подходят для frozen-напитков, мохито и лимонадов, экологичные и перерабатываемые (100 шт./уп., 120 уп./кор.).",
+    },
+    sizeDescriptions: {
+      "Qara": {
+        az: "Diametr: 8 mm • Uzunluq: 240 mm. Frozen içkilər, moxito və buzlu kokteyllər üçün ideal, ekoloji təmiz və təkrar emal olunan qara pipetlər (100 ədəd/paket, qutuda 120 paket).",
+        en: "Diameter: 8 mm • Length: 240 mm. Ideal for frozen drinks, mojitos and iced cocktails, eco-friendly and recyclable black straws (100 pcs/pack, 120 packs/box).",
+        ru: "Диаметр: 8 мм • Длина: 240 мм. Идеально подходят для frozen-напитков, мохито и коктейлей со льдом, экологичные и перерабатываемые (100 шт./уп., 120 уп./кор.).",
+      },
     },
     sizes: ["Qarışıq rəngli", "Qara", "Rəngli", "Şəffaf"],
     materialInfo: {
-      az: "Qida üçün PP plastik (100 ədəd/paket)",
-      en: "Food-grade PP plastic (100 pcs/pack)",
-      ru: "Пищевой ПП пластик (100 шт./уп.)",
+      az: "Ø 7 mm × 240 mm • Təkrar emal olunan",
+      en: "Ø 7 mm × 240 mm • Recyclable",
+      ru: "Ø 7 мм × 240 мм • Перерабатываемый",
+    },
+    sizeMaterials: {
+      "Qara": {
+        az: "Ø 8 mm × 240 mm • Təkrar emal olunan",
+        en: "Ø 8 mm × 240 mm • Recyclable",
+        ru: "Ø 8 мм × 240 мм • Перерабатываемый",
+      },
+    },
+    specs: [
+      {
+        label: { az: "Diametr", ru: "Диаметр", en: "Diameter" },
+        value: { az: "7 mm", ru: "7 мм", en: "7 mm" },
+      },
+      {
+        label: { az: "Uzunluq", ru: "Длина", en: "Length" },
+        value: { az: "240 mm", ru: "240 мм", en: "240 mm" },
+      },
+      {
+        label: { az: "Ekoloji xüsusiyyət", ru: "Экологичность", en: "Eco Feature" },
+        value: {
+          az: "Ekoloji təmiz və təkrar emal olunan",
+          ru: "Экологичный и перерабатываемый",
+          en: "Eco-friendly & recyclable",
+        },
+      },
+      {
+        label: { az: "Təyinat", ru: "Назначение", en: "Best For" },
+        value: {
+          az: "Frozen içkilər üçün ideal",
+          ru: "Идеально для frozen-напитков",
+          en: "Ideal for frozen drinks",
+        },
+      },
+    ],
+    sizeSpecs: {
+      "Qara": [
+        {
+          label: { az: "Diametr", ru: "Диаметр", en: "Diameter" },
+          value: { az: "8 mm", ru: "8 мм", en: "8 mm" },
+        },
+        {
+          label: { az: "Uzunluq", ru: "Длина", en: "Length" },
+          value: { az: "240 mm", ru: "240 мм", en: "240 mm" },
+        },
+        {
+          label: { az: "Ekoloji xüsusiyyət", ru: "Экологичность", en: "Eco Feature" },
+          value: {
+            az: "Ekoloji təmiz və təkrar emal olunan",
+            ru: "Экологичный и перерабатываемый",
+            en: "Eco-friendly & recyclable",
+          },
+        },
+        {
+          label: { az: "Təyinat", ru: "Назначение", en: "Best For" },
+          value: {
+            az: "Frozen içkilər üçün ideal",
+            ru: "Идеально для frozen-напитков",
+            en: "Ideal for frozen drinks",
+          },
+        },
+      ],
     },
   },
   {
