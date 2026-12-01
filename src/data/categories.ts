@@ -121,6 +121,26 @@ export const CATEGORIES_CATALOG: CategoryDefinition[] = [
     },
   },
   {
+    id: "straws",
+    canonicalCategory: "straws",
+    iconName: "cup-soda",
+    name: {
+      az: "Pipetlər (İçki Çubuqları)",
+      ru: "Трубочки для напитков (Пипеты)",
+      en: "Drinking Straws",
+    },
+    description: {
+      az: "Artistik, Frozen Moxito, Jumbo 10mm, körüklü elastik, kağızlı və OPP salafanlı gigiyenik pipet çeşidləri.",
+      ru: "Трубочки Артистик, Мохито, Джамбо 10 мм, гофрированные, в бумажной и OPP-упаковке.",
+      en: "Artistic, Frozen Mojito, Jumbo 10mm, bendy, paper-wrapped and OPP-wrapped hygienic drinking straws.",
+    },
+    badge: {
+      az: "22+ Çeşid",
+      ru: "22+ Вида",
+      en: "22+ Options",
+    },
+  },
+  {
     id: "accessories",
     canonicalCategory: "accessories",
     iconName: "layers",

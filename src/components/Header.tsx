@@ -64,6 +64,11 @@ const CATEGORIES_LIST = [
     Icon: CupSoda,
   },
   {
+    id: "straws",
+    name: { az: "Pipetlər", en: "Drinking Straws", ru: "Трубочки (Пипеты)" },
+    Icon: Sparkles,
+  },
+  {
     id: "accessories",
     name: { az: "Qapaqlar və Tutacaqlar", en: "Lids & Cup Holders", ru: "Крышки и капхолдеры" },
     Icon: Layers,

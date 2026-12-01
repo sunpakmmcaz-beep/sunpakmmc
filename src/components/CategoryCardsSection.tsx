@@ -76,14 +76,14 @@ const CATEGORIES: CategoryCardItem[] = [
   },
   {
     id: "double-wall",
-    targetCategory: "coffee-cups",
+    targetCategory: "straws",
     title: {
-      az: "İkiqatlı (Double Wall) termo stəkanlar",
-      en: "Double Wall Thermal Cups",
-      ru: "Двухслойные термостаканы (Double Wall)",
+      az: "Pipetlər (Artistik, Moxito, Jumbo, Kağızlı)",
+      en: "Drinking Straws (Mojito, Jumbo, Wrapped)",
+      ru: "Трубочки (Артистик, Мохито, Джамбо, В бумаге)",
     },
-    image: "/images/products/double-wall-white.jpg",
-    count: "15+ rəng",
+    image: "/images/products/straws-artistic-white.jpg",
+    count: "22+ çeşid",
   },
   {
     id: "accessories",

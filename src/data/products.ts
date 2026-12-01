@@ -22,6 +22,7 @@ export interface ProductItem {
   sizePrices?: Record<string, number>; // Per-size price in AZN
   priceIncludesLogo?: boolean; // Whether listed price includes custom logo printing
   unitLabel?: Record<Language, string>; // Custom unit label (e.g. "1 kq üçün")
+  sizeUnits?: Record<string, Record<Language, string>>; // Per-size unit label
   category: Exclude<CategoryId, "all">;
   imageUrl: string;
   illustration: ProductIllustrationType;
@@ -48,6 +49,20 @@ export function getProductPrice(product: ProductItem, size?: string): number {
     return product.sizePrices[size];
   }
   return product.price;
+}
+
+export function getProductUnitLabel(
+  product: ProductItem,
+  size: string | undefined,
+  language: Language
+): string {
+  if (size && product.sizeUnits && product.sizeUnits[size]?.[language]) {
+    return product.sizeUnits[size][language];
+  }
+  if (product.unitLabel?.[language]) {
+    return product.unitLabel[language];
+  }
+  return language === "az" ? "ədəd üçün" : language === "ru" ? "за штуку" : "per piece";
 }
 
 export function formatPriceAZN(price: number): string {
@@ -768,6 +783,328 @@ export const products: ProductItem[] = [
       az: "Qida üçün yağadavamlı perqament",
       en: "Food-grade greaseproof parchment",
       ru: "Пищевой жиростойкий пергамент",
+    },
+  },
+  {
+    id: "straw-artistic",
+    code: "389",
+    sizeCodes: {
+      "Qara (100-lü)": "389",
+      "Rəngli (100-lü)": "390",
+      "Şəffaf (100-lü)": "391",
+      "Rəngli Eko (70-li)": "831",
+    },
+    price: 1.15,
+    sizePrices: {
+      "Qara (100-lü)": 1.15,
+      "Rəngli (100-lü)": 1.15,
+      "Şəffaf (100-lü)": 1.10,
+      "Rəngli Eko (70-li)": 0.78,
+    },
+    unitLabel: {
+      az: "1 paket (100 əd.) • qutuda 100 pak",
+      ru: "1 уп. (100 шт.) • в кор. 100 уп.",
+      en: "1 pack (100 pcs) • 100/box",
+    },
+    sizeUnits: {
+      "Rəngli Eko (70-li)": {
+        az: "1 paket (70 əd.) • qutuda 150 pak",
+        ru: "1 уп. (70 шт.) • в кор. 150 уп.",
+        en: "1 pack (70 pcs) • 150/box",
+      },
+    },
+    category: "straws",
+    imageUrl: "/images/products/straws-artistic-white.jpg",
+    illustration: "cocktail-pet-cup",
+    accentTone: "navy",
+    customLogo: false,
+    inStock: true,
+    minOrder: 1,
+    featuredBadge: {
+      az: "Artistik Pipet",
+      en: "Artistic Straw",
+      ru: "Артистик",
+    },
+    title: {
+      az: "Pipet Artistik (Qara / Rəngli / Şəffaf / Eko)",
+      en: "Artistic Drinking Straws (Black / Color / Clear / Eco)",
+      ru: "Трубочки Артистик (Черные / Цветные / Прозрачные / Эко)",
+    },
+    description: {
+      az: "İçkilər və kokteyllər üçün artistik pipetlər: qara, rəngli, şəffaf (100 ədəd/paket, qutuda 100 paket) və Eko (70 ədəd/paket, qutuda 150 paket).",
+      en: "Artistic drinking straws in black, assorted colors, clear (100 pcs/pack, 100 packs/box) and Eco (70 pcs/pack, 150 packs/box).",
+      ru: "Трубочки Артистик для напитков и коктейлей: черные, цветные, прозрачные (100 шт./уп., 100 уп./кор.) и Эко (70 шт./уп., 150 уп./кор.).",
+    },
+    sizes: ["Qara (100-lü)", "Rəngli (100-lü)", "Şəffaf (100-lü)", "Rəngli Eko (70-li)"],
+    materialInfo: {
+      az: "Qida üçün PP plastik (100 / 70 ədəd)",
+      en: "Food-grade PP plastic (100 / 70 pcs)",
+      ru: "Пищевой ПП пластик (100 / 70 шт.)",
+    },
+  },
+  {
+    id: "straw-frozen-mojito",
+    code: "393",
+    sizeCodes: {
+      "Qarışıq rəngli": "393",
+      "Qara": "394",
+      "Rəngli": "395",
+      "Şəffaf": "396",
+    },
+    price: 0.85,
+    sizePrices: {
+      "Qarışıq rəngli": 0.85,
+      "Qara": 0.85,
+      "Rəngli": 0.85,
+      "Şəffaf": 0.85,
+    },
+    unitLabel: {
+      az: "1 paket (100 əd.) • qutuda 120 pak",
+      ru: "1 уп. (100 шт.) • в кор. 120 уп.",
+      en: "1 pack (100 pcs) • 120/box",
+    },
+    category: "straws",
+    imageUrl: "/images/products/straws-artistic-white.jpg",
+    illustration: "cocktail-pet-cup",
+    accentTone: "kraft",
+    customLogo: false,
+    inStock: true,
+    minOrder: 1,
+    featuredBadge: {
+      az: "Moxito",
+      en: "Mojito",
+      ru: "Мохито",
+    },
+    title: {
+      az: "Pipet Frozen Moxito (100-lü)",
+      en: "Frozen Mojito Cocktail Straws (100 pcs)",
+      ru: "Трубочки Фрозен Мохито (100 шт.)",
+    },
+    description: {
+      az: "Moxito, limonad və buzlu kokteyllər üçün pipetlər (100 ədəd/paket, qutuda 120 paket). Qarışıq rəngli, qara, rəngli və şəffaf.",
+      en: "Cocktail straws for mojito and frozen drinks (100 pcs/pack, 120 packs/box) in mixed color, black, solid color, and clear.",
+      ru: "Трубочки для мохито и замороженных коктейлей (100 шт./уп., 120 уп./кор.): микс цветов, черные, цветные и прозрачные.",
+    },
+    sizes: ["Qarışıq rəngli", "Qara", "Rəngli", "Şəffaf"],
+    materialInfo: {
+      az: "Qida üçün PP plastik (100 ədəd/paket)",
+      en: "Food-grade PP plastic (100 pcs/pack)",
+      ru: "Пищевой ПП пластик (100 шт./уп.)",
+    },
+  },
+  {
+    id: "straw-jumbo-mojito-10mm",
+    code: "397",
+    sizeCodes: {
+      "Rəngli 10mm": "397",
+      "Qara 10mm": "744",
+      "Şəffaf 10mm": "399",
+    },
+    price: 1.70,
+    sizePrices: {
+      "Rəngli 10mm": 1.70,
+      "Qara 10mm": 2.30,
+      "Şəffaf 10mm": 1.80,
+    },
+    unitLabel: {
+      az: "1 paket (100 əd.) • qutuda 70 pak",
+      ru: "1 уп. (100 шт.) • в кор. 70 уп.",
+      en: "1 pack (100 pcs) • 70/box",
+    },
+    category: "straws",
+    imageUrl: "/images/products/straws-artistic-white.jpg",
+    illustration: "cocktail-pet-cup",
+    accentTone: "navy",
+    customLogo: false,
+    inStock: true,
+    minOrder: 1,
+    featuredBadge: {
+      az: "Jumbo 10 mm",
+      en: "Jumbo 10 mm",
+      ru: "Джамбо 10 мм",
+    },
+    title: {
+      az: "Pipet Jumbo Moxito 10 mm (100-lü)",
+      en: "Jumbo Mojito Straws 10 mm (100 pcs)",
+      ru: "Трубочки Джамбо Мохито 10 мм (100 шт.)",
+    },
+    description: {
+      az: "Smuzi, milkşeyk, bubble tea və qalın kokteyllər üçün geniş 10 mm Jumbo pipetlər (100 ədəd/paket, qutuda 70 paket).",
+      en: "Wide-bore 10 mm jumbo straws for smoothies, milkshakes, and bubble tea (100 pcs/pack, 70 packs/box).",
+      ru: "Широкие трубочки 10 мм Джамбо для смузи, милкшейков и коктейлей (100 шт./уп., 70 уп./кор.).",
+    },
+    sizes: ["Rəngli 10mm", "Qara 10mm", "Şəffaf 10mm"],
+    materialInfo: {
+      az: "Geniş diametr 10 mm qida plastiki",
+      en: "Wide 10 mm food-grade plastic",
+      ru: "Широкий диаметр 10 мм пищевой пластик",
+    },
+  },
+  {
+    id: "straw-paper-wrapped",
+    code: "400",
+    sizeCodes: {
+      "100-lü": "400",
+      "Qara (500-lü)": "401",
+      "Qırmızı (500-lü)": "402",
+      "Rəngli (500-lü)": "404",
+    },
+    price: 1.38,
+    sizePrices: {
+      "100-lü": 1.38,
+      "Qara (500-lü)": 5.70,
+      "Qırmızı (500-lü)": 5.70,
+      "Rəngli (500-lü)": 5.70,
+    },
+    unitLabel: {
+      az: "1 paket (500 əd.) • qutuda 20 pak",
+      ru: "1 уп. (500 шт.) • в кор. 20 уп.",
+      en: "1 pack (500 pcs) • 20/box",
+    },
+    sizeUnits: {
+      "100-lü": {
+        az: "1 paket (100 əd.) • qutuda 100 pak",
+        ru: "1 уп. (100 шт.) • в кор. 100 уп.",
+        en: "1 pack (100 pcs) • 100/box",
+      },
+    },
+    category: "straws",
+    imageUrl: "/images/products/straws-wrapped-white.jpg",
+    illustration: "cocktail-paper-cup",
+    accentTone: "white",
+    customLogo: false,
+    inStock: true,
+    minOrder: 1,
+    featuredBadge: {
+      az: "Kağızlı Gigiyenik",
+      en: "Paper Wrapped",
+      ru: "В бумажной обёртке",
+    },
+    title: {
+      az: "Pipet Kağızlı (100-lü / 500-lü)",
+      en: "Individually Paper-Wrapped Straws (100 / 500 pcs)",
+      ru: "Трубочки в бумажной упаковке (100 / 500 шт.)",
+    },
+    description: {
+      az: "Hər biri fərdi kağız qablaşdırmada gigiyenik pipetlər: 100-lü (qutuda 100 paket) və 500-lü qara, qırmızı, rəngli (qutuda 20 paket).",
+      en: "Hygienic individually paper-wrapped straws in 100-pack (100/box) and 500-pack black, red, assorted (20/box).",
+      ru: "Гигиеничные трубочки в индивидуальной бумажной обёртке: 100 шт. (100 уп./кор.) и 500 шт. черные, красные, цветные (20 уп./кор.).",
+    },
+    sizes: ["100-lü", "Qara (500-lü)", "Qırmızı (500-lü)", "Rəngli (500-lü)"],
+    materialInfo: {
+      az: "Fərdi kağız üzlük + qida pipeti",
+      en: "Individual paper sleeve + food-grade straw",
+      ru: "Индивидуальная бумажная обёртка + пищевая трубочка",
+    },
+  },
+  {
+    id: "straw-corrugated-bendy",
+    code: "407",
+    sizeCodes: {
+      "Qara (100-lü)": "407",
+      "Rəngli SUN RYSE (100-lü)": "409",
+      "Qara SUN RYSE (70-li)": "839",
+    },
+    price: 0.90,
+    sizePrices: {
+      "Qara (100-lü)": 0.90,
+      "Rəngli SUN RYSE (100-lü)": 0.78,
+      "Qara SUN RYSE (70-li)": 0.90,
+    },
+    unitLabel: {
+      az: "1 paket (100 əd.) • qutuda 100 pak",
+      ru: "1 уп. (100 шт.) • в кор. 100 уп.",
+      en: "1 pack (100 pcs) • 100/box",
+    },
+    sizeUnits: {
+      "Rəngli SUN RYSE (100-lü)": {
+        az: "1 paket (100 əd.) • qutuda 150 pak",
+        ru: "1 уп. (100 шт.) • в кор. 150 уп.",
+        en: "1 pack (100 pcs) • 150/box",
+      },
+      "Qara SUN RYSE (70-li)": {
+        az: "1 paket (70 əd.) • qutuda 150 pak",
+        ru: "1 уп. (70 шт.) • в кор. 150 уп.",
+        en: "1 pack (70 pcs) • 150/box",
+      },
+    },
+    category: "straws",
+    imageUrl: "/images/products/straws-artistic-white.jpg",
+    illustration: "cocktail-pet-cup",
+    accentTone: "kraft",
+    customLogo: false,
+    inStock: true,
+    minOrder: 1,
+    featuredBadge: {
+      az: "Körüklü",
+      en: "Flexible Bendy",
+      ru: "С гофрой",
+    },
+    title: {
+      az: "Pipet Körüklü (Qara / SUN RYSE)",
+      en: "Flexible Bendy Straws (Black / SUN RYSE)",
+      ru: "Трубочки гофрированные (Черные / SUN RYSE)",
+    },
+    description: {
+      az: "Əyilən körüklü pipetlər: Qara 100-lü (qutuda 100 paket), Rəngli SUN RYSE 100-lü (qutuda 150 paket) və Qara SUN RYSE 70-li (qutuda 150 paket).",
+      en: "Flexible corrugated-neck straws: Black 100-pack (100/box), Color SUN RYSE 100-pack (150/box), Black SUN RYSE 70-pack (150/box).",
+      ru: "Гибкие трубочки с гофрой: черные 100 шт. (100 уп./кор.), цветные SUN RYSE 100 шт. (150 уп./кор.) и черные SUN RYSE 70 шт. (150 уп./кор.).",
+    },
+    sizes: ["Qara (100-lü)", "Rəngli SUN RYSE (100-lü)", "Qara SUN RYSE (70-li)"],
+    materialInfo: {
+      az: "Elastik körüklü qida PP plastiki",
+      en: "Flexible food-grade PP plastic",
+      ru: "Гибкий пищевой ПП пластик",
+    },
+  },
+  {
+    id: "straw-opp-cellophane",
+    code: "411",
+    sizeCodes: {
+      "Rəngli (500-lü)": "411",
+      "Qara (500-lü)": "412",
+      "Ağ 6×240 (500-lü)": "613",
+      "Qırmızı (500-lü)": "865",
+    },
+    price: 5.30,
+    sizePrices: {
+      "Rəngli (500-lü)": 5.30,
+      "Qara (500-lü)": 5.30,
+      "Ağ 6×240 (500-lü)": 5.30,
+      "Qırmızı (500-lü)": 5.20,
+    },
+    unitLabel: {
+      az: "1 paket (500 əd.) • qutuda 20 pak",
+      ru: "1 уп. (500 шт.) • в кор. 20 уп.",
+      en: "1 pack (500 pcs) • 20/box",
+    },
+    category: "straws",
+    imageUrl: "/images/products/straws-wrapped-white.jpg",
+    illustration: "cocktail-pet-cup",
+    accentTone: "white",
+    customLogo: false,
+    inStock: true,
+    minOrder: 1,
+    featuredBadge: {
+      az: "OPP Salafan • 500-lü",
+      en: "OPP Wrapped • 500 pcs",
+      ru: "OPP упаковка • 500 шт.",
+    },
+    title: {
+      az: "Pipet OPP Salafan (500-lü)",
+      en: "OPP Cellophane-Wrapped Straws (500 pcs)",
+      ru: "Трубочки в OPP плёнке (500 шт.)",
+    },
+    description: {
+      az: "Hər biri şəffaf OPP salafana bükülmüş gigiyenik pipetlər (500 ədəd/paket, qutuda 20 paket): rəngli, qara, ağ (6×240) və qırmızı.",
+      en: "Individually OPP cellophane-wrapped hygienic straws (500 pcs/pack, 20 packs/box) in assorted color, black, white (6×240), and red.",
+      ru: "Гигиеничные трубочки в индивидуальной OPP-плёнке (500 шт./уп., 20 уп./кор.): цветные, черные, белые (6×240) и красные.",
+    },
+    sizes: ["Rəngli (500-lü)", "Qara (500-lü)", "Ağ 6×240 (500-lü)", "Qırmızı (500-lü)"],
+    materialInfo: {
+      az: "Fərdi OPP salafan + qida pipeti (500 əd.)",
+      en: "Individual OPP wrap + food-grade straw (500 pcs)",
+      ru: "Индивидуальная OPP плёнка + пищевая трубочка (500 шт.)",
     },
   },
 ];

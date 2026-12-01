@@ -21,6 +21,7 @@ export async function generateStaticParams() {
     { category: "kraft-bags" },
     { category: "cocktail-cups" },
     { category: "cold-cups" },
+    { category: "straws" },
     { category: "accessories" },
   ];
 }

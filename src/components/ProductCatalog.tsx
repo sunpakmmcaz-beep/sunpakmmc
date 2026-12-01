@@ -14,6 +14,7 @@ import {
   CupSoda,
   Layers,
   LayoutGrid,
+  Sparkles,
 } from "lucide-react";
 
 const CATEGORIES: { id: CategoryId; icon: React.ComponentType<{ className?: string }> }[] = [
@@ -22,6 +23,7 @@ const CATEGORIES: { id: CategoryId; icon: React.ComponentType<{ className?: stri
   { id: "cardboard-boxes", icon: Box },
   { id: "kraft-bags", icon: ShoppingBag },
   { id: "cocktail-cups", icon: CupSoda },
+  { id: "straws", icon: Sparkles },
   { id: "accessories", icon: Layers },
 ];
 

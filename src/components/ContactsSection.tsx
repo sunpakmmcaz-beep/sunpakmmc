@@ -35,6 +35,7 @@ export function ContactsSection() {
     "cardboard-boxes",
     "kraft-bags",
     "cocktail-cups",
+    "straws",
     "accessories",
   ];
 

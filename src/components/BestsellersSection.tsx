@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
 import { useSiteData } from "@/context/SiteDataContext";
-import { ProductItem, getProductCode, getProductPrice, formatPriceAZN } from "@/data/products";
+import { ProductItem, getProductCode, getProductPrice, getProductUnitLabel, formatPriceAZN } from "@/data/products";
 import { Heart, ShoppingCart, ChevronLeft, ChevronRight, Check, Sparkles } from "lucide-react";
 
 export function BestsellersSection() {
@@ -182,8 +182,7 @@ export function BestsellersSection() {
                         )}
                       </div>
                       <div className="text-[10px] text-[#8A9BA8] font-medium">
-                        {item.unitLabel?.[language] ||
-                          (language === "az" ? "ədəd üçün" : language === "ru" ? "за штуку" : "per piece")}
+                        {getProductUnitLabel(item, item.sizes[0], language)}
                       </div>
                     </div>
 

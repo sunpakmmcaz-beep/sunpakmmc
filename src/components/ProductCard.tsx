@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ProductItem, getProductCode, getProductPrice, formatPriceAZN } from "@/data/products";
+import { ProductItem, getProductCode, getProductPrice, getProductUnitLabel, formatPriceAZN } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
 import { Check, Sparkles, Layers, ArrowRight, Heart, ShoppingCart } from "lucide-react";
@@ -28,9 +28,7 @@ export function ProductCard({ product }: ProductCardProps) {
   const isFav = isWishlisted(product.id);
   const activeCode = getProductCode(product, selectedSize);
   const activePrice = getProductPrice(product, selectedSize);
-  const unitText =
-    product.unitLabel?.[language] ||
-    (language === "az" ? "ədəd üçün" : language === "ru" ? "за штуку" : "per piece");
+  const unitText = getProductUnitLabel(product, selectedSize, language);
   const logoPriceLabel =
     language === "az" ? "loqo ilə" : language === "ru" ? "с логотипом" : "with logo";
 

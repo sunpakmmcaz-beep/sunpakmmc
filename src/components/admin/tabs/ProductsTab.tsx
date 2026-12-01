@@ -41,6 +41,7 @@ export function ProductsTab({
     { id: "burger-boxes", label: "Fast Food və Burger" },
     { id: "kraft-bags", label: "Kraft paketlər" },
     { id: "cocktail-cups", label: "Kokteyl stəkanları" },
+    { id: "straws", label: "Pipetlər" },
     { id: "accessories", label: "Qapaqlar və tutacaqlar" },
   ];
 

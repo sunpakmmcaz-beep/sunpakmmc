@@ -6,6 +6,7 @@ export type CategoryId =
   | "cardboard-boxes"
   | "kraft-bags"
   | "cocktail-cups"
+  | "straws"
   | "accessories";
 
 export interface TranslationContent {
@@ -252,6 +253,7 @@ export const translations: Record<Language, TranslationContent> = {
         "cardboard-boxes": "Karton Qutular (Pizza, Burger, Fri)",
         "kraft-bags": "Kraft Çantalar",
         "cocktail-cups": "Kokteyl Stəkanları",
+        straws: "Pipetlər",
         accessories: "Aksesuarlar (Kağızlar, Qapaqlar, Tutacaqlar)",
       },
       sizeLabel: "Ölçü / Həcm seçimi:",
@@ -471,6 +473,7 @@ export const translations: Record<Language, TranslationContent> = {
         "cardboard-boxes": "Cardboard Boxes (Pizza, Burger, Fries)",
         "kraft-bags": "Kraft Bags",
         "cocktail-cups": "Cocktail Cups",
+        straws: "Drinking Straws",
         accessories: "Accessories (Wrapping Paper, Lids, Holders)",
       },
       sizeLabel: "Select Size / Volume:",
@@ -690,6 +693,7 @@ export const translations: Record<Language, TranslationContent> = {
         "cardboard-boxes": "Картонные коробки (Пицца, Бургер, Фри)",
         "kraft-bags": "Крафт-пакеты",
         "cocktail-cups": "Стаканы для коктейлей",
+        straws: "Трубочки (Пипеты)",
         accessories: "Аксессуары (Бумага, Крышки, Держатели)",
       },
       sizeLabel: "Выбор размера / объема:",

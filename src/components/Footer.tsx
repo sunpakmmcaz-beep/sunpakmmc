@@ -104,6 +104,11 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/categories/straws" className="hover:text-[#E5A83B] transition-colors">
+                    {t.catalog.categories.straws}
+                  </Link>
+                </li>
+                <li>
                   <Link href="/categories/accessories" className="hover:text-[#E5A83B] transition-colors">
                     {t.catalog.categories["accessories"]}
                   </Link>
