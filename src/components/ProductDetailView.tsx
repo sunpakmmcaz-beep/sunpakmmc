@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ProductItem, getProductPrice, formatPriceAZN } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSiteData } from "@/context/SiteDataContext";
+import { useCart } from "@/context/CartContext";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -18,6 +19,9 @@ import {
   Phone,
   ChevronRight,
   PackageCheck,
+  ShoppingCart,
+  Check,
+  Heart,
 } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ProductCard } from "@/components/ProductCard";
@@ -34,8 +38,12 @@ export function ProductDetailView({
 }: ProductDetailViewProps) {
   const { language, t } = useLanguage();
   const { content } = useSiteData();
+  const { addItem, isWishlisted, toggleWishlist } = useCart();
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || "");
+  const [quantity, setQuantity] = useState<number>(1);
+  const [isAdded, setIsAdded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const isFav = isWishlisted(product.id);
 
   const primaryPhone = content.contacts?.phonePrimary || "+994 50 795 17 87";
   const secondaryPhone = content.contacts?.phoneSecondary || "+994 55 395 17 87";
@@ -58,6 +66,24 @@ export function ProductDetailView({
       : language === "ru"
       ? "В цену включена печать логотипа"
       : "Price includes logo printing";
+
+  const handleAddToCart = () => {
+    addItem(
+      {
+        productId: product.id,
+        code: product.code,
+        title,
+        price: activePrice,
+        quantity,
+        imageUrl: product.imageUrl,
+        size: selectedSize || "Standard",
+        customLogo: product.customLogo,
+      },
+      quantity
+    );
+    setIsAdded(true);
+    setTimeout(() => setIsAdded(false), 1500);
+  };
 
   const whatsappMessage = `${t.catalog.whatsappOrderPrefix}\n• ${title}\n• ${t.productDetail.selectedSizePrefix}: ${selectedSize}\n• Qiymət: ${formatPriceAZN(activePrice)}${product.priceIncludesLogo ? ` (${logoPriceNote})` : ""}`;
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -274,7 +300,7 @@ export function ProductDetailView({
 
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-extrabold text-[#2B3A4E] uppercase tracking-wider">
-                    {t.catalog.sizeLabel}:
+                    {t.catalog.sizeLabel}
                   </span>
                   <span className="text-xs font-black text-[#C88D25] px-2 py-0.5 rounded-md bg-[#FAF3E3] border border-[#E5A83B]/30">
                     {selectedSize}
@@ -299,6 +325,77 @@ export function ProductDetailView({
                       </button>
                     );
                   })}
+                </div>
+
+                {/* Quantity Stepper + Add to Cart + Wishlist */}
+                <div className="pt-3 border-t border-[#F0EAE1] flex flex-wrap items-center gap-3">
+                  <div className="flex items-center border-2 border-[#EAE2D5] rounded-xl bg-[#FAF8F5] overflow-hidden shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                      aria-label="Azalt"
+                      className="w-10 h-11 flex items-center justify-center text-base font-black text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+                    >
+                      -
+                    </button>
+                    <input
+                      type="number"
+                      min={1}
+                      value={quantity}
+                      onChange={(e) => {
+                        const val = parseInt(e.target.value, 10);
+                        setQuantity(Number.isNaN(val) || val < 1 ? 1 : val);
+                      }}
+                      className="w-14 h-11 text-center text-sm font-black text-[#1E2B3A] bg-transparent focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setQuantity((q) => q + 1)}
+                      aria-label="Artır"
+                      className="w-10 h-11 flex items-center justify-center text-base font-black text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleAddToCart}
+                    className={`flex-1 min-w-[170px] h-12 px-5 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-[0.99] ${
+                      isAdded
+                        ? "bg-[#1FA65D] text-white"
+                        : "bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white"
+                    }`}
+                  >
+                    {isAdded ? (
+                      <>
+                        <Check className="w-5 h-5" />
+                        <span>
+                          {language === "az" ? "Səbətə əlavə edildi!" : language === "ru" ? "Добавлено в корзину!" : "Added to Cart!"}
+                        </span>
+                      </>
+                    ) : (
+                      <>
+                        <ShoppingCart className="w-5 h-5 text-[#E5A83B]" />
+                        <span>
+                          {language === "az" ? "Səbətə at" : language === "ru" ? "Добавить в корзину" : "Add to Cart"}
+                        </span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(product.id)}
+                    aria-label="İstək siyahısına əlavə et"
+                    className="w-12 h-12 rounded-xl border-2 border-[#EAE2D5] bg-[#FAF8F5] hover:border-[#C93B2B] flex items-center justify-center transition-all cursor-pointer shrink-0"
+                  >
+                    <Heart
+                      className={`w-5 h-5 transition-transform ${
+                        isFav ? "fill-[#C93B2B] text-[#C93B2B] scale-110" : "text-[#8A9BA8] hover:text-[#C93B2B]"
+                      }`}
+                    />
+                  </button>
                 </div>
               </div>
             </ScrollReveal>
