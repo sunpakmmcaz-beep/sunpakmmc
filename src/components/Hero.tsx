@@ -74,9 +74,9 @@ const HERO_SLIDES: HeroBannerSlide[] = [
   },
   {
     id: "banner-coffee",
-    sku: "3737",
-    productId: "double-wall-kraft-cup",
-    price: 0.11,
+    sku: "3738",
+    productId: "12oz-coffee-cup-logo",
+    price: 0.20,
     bannerImage: "/images/hero-banner-coffee.jpg",
     badge: {
       az: "Qəhvəxanalar Üçün • Fərdi Loqo Çapı",
@@ -102,9 +102,9 @@ const HERO_SLIDES: HeroBannerSlide[] = [
   },
   {
     id: "banner-fastfood",
-    sku: "3742",
-    productId: "custom-pizza-box",
-    price: 0.19,
+    sku: "3749",
+    productId: "pide-box",
+    price: 0.32,
     bannerImage: "/images/hero-banner-fastfood.jpg",
     badge: {
       az: "Restoran və Çatdırılma Qablaşdırması",
