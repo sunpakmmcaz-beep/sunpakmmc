@@ -26,10 +26,29 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.sunpakmmc.com"),
   title:
     "SUNPAK MMC — Karton Qutu Fabriki | Qablaşdırma və Loqolu Stəkan İstehsalı",
   description:
     "Bakıda kağız stəkanlar, pizza və burger qutuları, kraft çantalar və plastik qablaşdırma istehsalı. Birbaşa istehsalçıdan topdan və pərakəndə satış.",
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title:
+      "SUNPAK MMC — Karton Qutu Fabriki | Qablaşdırma və Loqolu Stəkan İstehsalı",
+    description:
+      "Bakıda kağız stəkanlar, pizza və burger qutuları, kraft çantalar və plastik qablaşdırma istehsalı. Birbaşa istehsalçıdan topdan və pərakəndə satış.",
+    url: "https://www.sunpakmmc.com",
+    siteName: "SUNPAK MMC",
+    type: "website",
+    images: [
+      {
+        url: "/images/hero-banner-assortment.jpg",
+        alt: "SUNPAK MMC — Karton Qutu Fabriki",
+      },
+    ],
+  },
 };
 
 export default function RootLayout({
