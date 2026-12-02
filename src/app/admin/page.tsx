@@ -20,7 +20,7 @@ import { SettingsTab } from "@/components/admin/tabs/SettingsTab";
 import { OrdersTab } from "@/components/admin/tabs/OrdersTab";
 import { BlogTab } from "@/components/admin/tabs/BlogTab";
 import { useSiteData } from "@/context/SiteDataContext";
-import { CheckCircle2, AlertTriangle, X } from "lucide-react";
+import { CheckCircle2, AlertTriangle, X, Save } from "lucide-react";
 
 export default function AdminPage() {
   const router = useRouter();
@@ -423,6 +423,29 @@ export default function AdminPage() {
             />
           )}
         </main>
+
+        {/* Floating Unsaved Changes Bar (Always visible when scrolling inside any tab) */}
+        {hasUnsavedChanges && (
+          <div className="sticky bottom-4 z-40 px-4 sm:px-8 pb-2 pointer-events-none">
+            <div className="max-w-3xl mx-auto bg-[#1E2B3A] text-white rounded-2xl px-4 py-3 shadow-2xl border-2 border-[#E5A83B] flex flex-wrap items-center justify-between gap-3 pointer-events-auto">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#1FA65D] animate-pulse shrink-0" />
+                <span className="text-xs sm:text-sm font-bold truncate">
+                  Saxlanılmamış dəyişikliklər var · Несохранённые изменения
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={isSaving}
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#1FA65D] hover:bg-[#178C4D] text-white text-xs sm:text-sm font-black shadow-md transition-all cursor-pointer active:scale-[0.98] disabled:opacity-60 shrink-0"
+              >
+                <Save className="w-4 h-4 text-[#E5A83B]" />
+                <span>{isSaving ? "Saxlanılır..." : "Dəyişiklikləri Saxla"}</span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

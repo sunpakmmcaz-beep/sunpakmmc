@@ -8,7 +8,9 @@ export async function GET() {
     const content = await getPublicSiteContent();
     return NextResponse.json(content, {
       headers: {
-        "Cache-Control": "public, s-maxage=1, stale-while-revalidate=59",
+        "Cache-Control": "no-store, no-cache, must-revalidate, proxy-revalidate",
+        Pragma: "no-cache",
+        Expires: "0",
       },
     });
   } catch (error) {
