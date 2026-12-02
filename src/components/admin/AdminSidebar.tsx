@@ -15,12 +15,14 @@ import {
   Settings,
   ShieldCheck,
   ChevronRight,
+  Newspaper,
 } from "lucide-react";
 
 export type AdminTab =
   | "dashboard"
   | "products"
   | "orders"
+  | "blog"
   | "contacts"
   | "hero"
   | "calculator"
@@ -73,6 +75,12 @@ export function AdminSidebar({
       labelRu: "Заказы (Supabase)",
       icon: ShoppingBag,
       badge: pendingOrdersCount > 0 ? pendingOrdersCount : undefined,
+    },
+    {
+      id: "blog",
+      label: "Bloq və Xəbərlər",
+      labelRu: "Блог и статьи",
+      icon: Newspaper,
     },
     {
       id: "contacts",

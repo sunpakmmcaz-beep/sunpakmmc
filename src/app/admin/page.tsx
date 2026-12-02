@@ -17,6 +17,7 @@ import { FaqsTab } from "@/components/admin/tabs/FaqsTab";
 import { MediaTab } from "@/components/admin/tabs/MediaTab";
 import { SettingsTab } from "@/components/admin/tabs/SettingsTab";
 import { OrdersTab } from "@/components/admin/tabs/OrdersTab";
+import { BlogTab } from "@/components/admin/tabs/BlogTab";
 import { useSiteData } from "@/context/SiteDataContext";
 import { CheckCircle2, AlertTriangle, X } from "lucide-react";
 
@@ -185,6 +186,10 @@ export default function AdminPage() {
       title: "Müştəri Sifarişləri",
       subtitle: "Supabase bazasında saxlanılan sifarişlər və status idarəetməsi",
     },
+    blog: {
+      title: "Bloq və Xəbərlər",
+      subtitle: "Saytın «Son xəbərlər» bölməsi və /blog məqalələrinin idarə edilməsi",
+    },
     contacts: {
       title: "Əlaqə, Ünvan və Footer",
       subtitle: "Telefon nömrələri, WhatsApp, xəritə koordinatları və alt hissə mətnləri",
@@ -305,6 +310,10 @@ export default function AdminPage() {
 
           {currentTab === "orders" && (
             <OrdersTab onOrdersUpdated={(list) => updateStatsFromOrders(list, true)} />
+          )}
+
+          {currentTab === "blog" && (
+            <BlogTab editLang={editLang} onToast={showToast} />
           )}
 
           {currentTab === "contacts" && (
