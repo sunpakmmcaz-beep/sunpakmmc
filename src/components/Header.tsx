@@ -157,7 +157,8 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-white shadow-xs">
+    <>
+      <header className="sticky top-0 z-50 w-full bg-white shadow-xs">
       {/* MAIN HEADER (Logo, Search Bar, Controls) */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4 md:gap-8">
         {/* Logo */}
@@ -530,6 +531,7 @@ export function Header() {
           </a>
         </div>
       </div>
+      </header>
 
       {/* MOBILE MENU BOTTOM SHEET (Slides up from the bottom with Golden Ratio & Fibonacci proportions) */}
       {mobileMenuOpen && (
@@ -703,7 +705,7 @@ export function Header() {
       )}
 
       {/* 4. MOBILE BOTTOM NAVIGATION BAR (Matches user screenshot: Menu, Account, Wishlist, Cart) */}
-      <nav className="fixed bottom-0 left-0 right-0 z-[60] bg-white/95 backdrop-blur-md border-t border-[#EAE2D5] shadow-lg md:hidden">
+      <nav className="fixed bottom-0 left-0 right-0 z-[60] bg-white border-t border-[#EAE2D5] shadow-[0_-4px_20px_rgba(30,43,58,0.08)] transform-gpu pb-[env(safe-area-inset-bottom)] md:hidden">
         <div className="grid grid-cols-4 h-14 max-w-md mx-auto items-center">
           {/* 1. Menu (Toggles Mobile Menu / Categories) */}
           <button
@@ -783,6 +785,6 @@ export function Header() {
           </button>
         </div>
       </nav>
-    </header>
+    </>
   );
 }

@@ -178,7 +178,7 @@ export function Footer() {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="WhatsApp Order"
-        className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-xs sm:text-sm p-3.5 sm:px-4 sm:py-3 rounded-full shadow-xl hover:shadow-2xl transition-all border-2 border-white active:scale-95"
+        className="fixed bottom-20 right-4 sm:bottom-6 sm:right-6 z-40 flex items-center justify-center gap-2 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-bold text-xs sm:text-sm p-3.5 sm:px-4 sm:py-3 rounded-full shadow-xl hover:shadow-2xl transition-all border-2 border-white active:scale-95 transform-gpu"
       >
         <WhatsAppIcon className="w-5 h-5 fill-current" />
         <span className="hidden sm:inline">WhatsApp</span>
