@@ -179,74 +179,13 @@ export const defaultSiteContent: SiteContent = {
   products: initialProducts,
   faqs: initialFaqs,
   calculator: {
-    categories: [
-      {
-        id: "coffee-single",
-        name: {
-          az: "Birqatlı Kofe Stəkanı (8/12/16 oz)",
-          en: "Single Wall Coffee Cup (8/12/16 oz)",
-          ru: "Однослойный стакан для кофе (8/12/16 oz)",
-        },
-        basePrice: 0.045,
-        minQty: 1000,
-        sizes: ["200 ml (8 oz)", "300 ml (12 oz)", "400 ml (16 oz)"],
-      },
-      {
-        id: "coffee-double",
-        name: {
-          az: "İkiqatlı / Termo Kofe Stəkanı",
-          en: "Double Wall Insulated Coffee Cup",
-          ru: "Двухслойный термостакан для кофе",
-        },
-        basePrice: 0.075,
-        minQty: 1000,
-        sizes: ["250 ml (8 oz)", "350 ml (12 oz)", "450 ml (16 oz)"],
-      },
-      {
-        id: "pizza-box",
-        name: {
-          az: "Karton Pizza Qutusu (25 - 40 sm)",
-          en: "Cardboard Pizza Box (25 - 40 cm)",
-          ru: "Картонная коробка для пиццы (25 - 40 см)",
-        },
-        basePrice: 0.28,
-        minQty: 500,
-        sizes: ["25 sm (Kiçik)", "30 sm (Orta)", "33 sm (Böyük)", "40 sm (Ailəvi)"],
-      },
-      {
-        id: "burger-box",
-        name: {
-          az: "Burger Qutusu (Kraft / Ağ)",
-          en: "Burger Box (Kraft / White)",
-          ru: "Коробка для бургера (Крафт / Белая)",
-        },
-        basePrice: 0.12,
-        minQty: 1000,
-        sizes: ["11x11x7 sm (Standart)", "13x13x9 sm (Böyük)"],
-      },
-      {
-        id: "kraft-bag",
-        name: {
-          az: "Kraft Kağız Paket (Qulplu)",
-          en: "Kraft Paper Bag (with handles)",
-          ru: "Крафт-пакет бумажный (с ручками)",
-        },
-        basePrice: 0.22,
-        minQty: 1000,
-        sizes: ["Kiçik (22x12x29 sm)", "Orta (26x14x32 sm)", "Böyük (32x17x40 sm)"],
-      },
-      {
-        id: "cocktail-pet",
-        name: {
-          az: "Şəffaf Kokteyl Stəkanı (PET)",
-          en: "Clear PET Smoothie / Cold Cup",
-          ru: "Прозрачный PET стакан для напитков",
-        },
-        basePrice: 0.08,
-        minQty: 1000,
-        sizes: ["300 ml (10 oz)", "400 ml (14 oz)", "500 ml (16 oz)"],
-      },
-    ],
+    categories: initialProducts.map((p) => ({
+      id: p.id,
+      name: p.title,
+      basePrice: p.price,
+      minQty: p.minOrder || 100,
+      sizes: p.sizes,
+    })),
     printOptions: [
       {
         id: "no-logo",
