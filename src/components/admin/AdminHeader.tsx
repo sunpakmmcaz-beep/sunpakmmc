@@ -36,39 +36,42 @@ export function AdminHeader({
   onOpenMobileMenu,
 }: AdminHeaderProps) {
   return (
-    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#EAE2D5] px-4 sm:px-8 py-3.5 flex items-center justify-between shadow-xs">
+    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#EAE2D5] px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3 shadow-xs">
       {/* Left: Mobile menu toggle & Title */}
-      <div className="flex items-center gap-3">
+      <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onOpenMobileMenu}
-          className="p-2 -ml-2 rounded-xl text-[#2B3A4E] hover:bg-[#FAF8F5] lg:hidden cursor-pointer"
+          className="p-2 -ml-2 rounded-xl text-[#2B3A4E] hover:bg-[#FAF8F5] lg:hidden cursor-pointer shrink-0"
         >
           <Menu className="w-6 h-6" />
         </button>
 
-        <div>
-          <h1 className="text-lg sm:text-xl font-black text-[#2B3A4E] leading-tight">
+        <div className="min-w-0">
+          <h1 className="text-lg sm:text-xl font-black text-[#2B3A4E] leading-tight truncate">
             {tabTitle}
           </h1>
-          <p className="text-xs text-slate-500 hidden sm:block">
+          <p className="text-xs text-slate-500 hidden sm:block truncate">
             {tabSubtitle}
           </p>
         </div>
       </div>
 
       {/* Right Actions */}
-      <div className="flex items-center gap-2.5 sm:gap-4">
+      <div className="flex items-center gap-2 sm:gap-3 shrink-0">
         {/* Language Tabs for Multi-language Content */}
-        <div className="flex items-center bg-[#FAF8F5] p-1 rounded-xl border border-[#EAE2D5]">
-          <span className="hidden md:inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 pl-2 pr-1.5">
-            <Globe className="w-3.5 h-3.5 text-[#E5A83B]" />
-            Dil:
+        <div className="flex items-center gap-1 bg-[#FAF8F5] p-1 rounded-xl border border-[#EAE2D5] shrink-0">
+          <span className="hidden md:inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600 pl-2.5 pr-2.5 mr-0.5 border-r border-[#EAE2D5] whitespace-nowrap shrink-0">
+            <Globe className="w-3.5 h-3.5 text-[#E5A83B] shrink-0" />
+            <span>
+              {editLang === "ru" ? "Язык:" : editLang === "en" ? "Lang:" : "Dillər:"}
+            </span>
           </span>
           {(["az", "ru", "en"] as Language[]).map((lang) => (
             <button
               key={lang}
+              type="button"
               onClick={() => onSetEditLang(lang)}
-              className={`px-2.5 py-1 rounded-lg text-xs font-black uppercase transition-all cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-xs font-black uppercase transition-all cursor-pointer shrink-0 ${
                 editLang === lang
                   ? "bg-[#2B3A4E] text-[#E5A83B] shadow-xs"
                   : "text-slate-600 hover:text-[#2B3A4E]"
