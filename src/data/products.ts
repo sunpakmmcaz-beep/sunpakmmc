@@ -993,9 +993,9 @@ export const products: ProductItem[] = [
         {
           label: { az: "Material", ru: "Материал", en: "Material" },
           value: {
-            az: "Təkrar emal oluna bilən material",
-            ru: "Перерабатываемый материал",
-            en: "Recyclable material",
+            az: "Ekoloji kağız material (təkrar emal oluna bilir)",
+            ru: "Экологичный бумажный материал (перерабатываемый)",
+            en: "Eco-friendly paper material (recyclable)",
           },
         },
         {
@@ -1441,7 +1441,13 @@ export const products: ProductItem[] = [
       en: "1 pack (500 pcs) • 20/box",
     },
     category: "straws",
-    imageUrl: "/images/products/straws-wrapped-white.jpg",
+    imageUrl: "/images/products/straw-opp-rengli.jpg",
+    sizeImages: {
+      "Rəngli (500-lü)": "/images/products/straw-opp-rengli.jpg",
+      "Qara (500-lü)": "/images/products/straw-opp-qara.jpg",
+      "Ağ 6×240 (500-lü)": "/images/products/straw-opp-ag.jpg",
+      "Qırmızı (500-lü)": "/images/products/straw-opp-qirmizi.jpg",
+    },
     illustration: "cocktail-pet-cup",
     accentTone: "white",
     customLogo: false,
@@ -1458,15 +1464,131 @@ export const products: ProductItem[] = [
       ru: "Трубочки в OPP плёнке (500 шт.)",
     },
     description: {
-      az: "Hər biri şəffaf OPP salafana bükülmüş gigiyenik pipetlər (500 ədəd/paket, qutuda 20 paket): rəngli, qara, ağ (6×240) və qırmızı.",
-      en: "Individually OPP cellophane-wrapped hygienic straws (500 pcs/pack, 20 packs/box) in assorted color, black, white (6×240), and red.",
-      ru: "Гигиеничные трубочки в индивидуальной OPP-плёнке (500 шт./уп., 20 уп./кор.): цветные, черные, белые (6×240) и красные.",
+      az: "Diametr: 6 mm • Uzunluq: 230 mm. Hər biri ayrı OPP salafan qablaşdırmada, qida ilə təmas üçün uyğun gigiyenik pipetlər (500 ədəd/paket, qutuda 20 paket).",
+      en: "Diameter: 6 mm • Length: 230 mm. Individually wrapped in OPP cellophane, food-contact safe hygienic straws (500 pcs/pack, 20 packs/box).",
+      ru: "Диаметр: 6 мм • Длина: 230 мм. Индивидуальная упаковка OPP-целлофан для каждой трубочки, безопасно для контакта с едой (500 шт./уп., 20 уп./кор.).",
+    },
+    sizeDescriptions: {
+      "Ağ 6×240 (500-lü)": {
+        az: "Diametr: 6 mm • Uzunluq: 240 mm. Hər biri ayrı OPP salafan qablaşdırmada, qida ilə təmas üçün uyğun ağ pipetlər (500 ədəd/paket, qutuda 20 paket).",
+        en: "Diameter: 6 mm • Length: 240 mm. Individually OPP cellophane-wrapped white straws suitable for food contact (500 pcs/pack, 20 packs/box).",
+        ru: "Диаметр: 6 мм • Длина: 240 мм. Белые трубочки в индивидуальной OPP-плёнке, безопасные для контакта с едой (500 шт./уп., 20 уп./кор.).",
+      },
+      "Qırmızı (500-lü)": {
+        az: "Gigiyenik fərdi OPP salafan qablaşdırmada, təhlükəsiz və keyfiyyətli qırmızı pipetlər — qida ilə təmasa tam uyğundur (500 ədəd/paket, qutuda 20 paket).",
+        en: "Safe and high-quality red straws in hygienic individual OPP cellophane wrapping — suitable for food contact (500 pcs/pack, 20 packs/box).",
+        ru: "Безопасные и качественные красные трубочки в индивидуальной гигиеничной OPP-плёнке, подходят для контакта с едой (500 шт./уп., 20 уп./кор.).",
+      },
     },
     sizes: ["Rəngli (500-lü)", "Qara (500-lü)", "Ağ 6×240 (500-lü)", "Qırmızı (500-lü)"],
     materialInfo: {
-      az: "Fərdi OPP salafan + qida pipeti (500 əd.)",
-      en: "Individual OPP wrap + food-grade straw (500 pcs)",
-      ru: "Индивидуальная OPP плёнка + пищевая трубочка (500 шт.)",
+      az: "Ø 6 mm × 230 mm • Fərdi OPP salafan",
+      en: "Ø 6 mm × 230 mm • Individual OPP wrap",
+      ru: "Ø 6 мм × 230 мм • Индивидуальная OPP-плёнка",
+    },
+    sizeMaterials: {
+      "Ağ 6×240 (500-lü)": {
+        az: "Ø 6 mm × 240 mm • Fərdi OPP salafan",
+        en: "Ø 6 mm × 240 mm • Individual OPP wrap",
+        ru: "Ø 6 мм × 240 мм • Индивидуальная OPP-плёнка",
+      },
+      "Qırmızı (500-lü)": {
+        az: "Gigiyenik OPP salafan • Təhlükəsiz",
+        en: "Hygienic OPP wrap • Food-safe",
+        ru: "Гигиеничная OPP-плёнка • Безопасно",
+      },
+    },
+    specs: [
+      {
+        label: { az: "Qablaşdırma", ru: "Упаковка", en: "Packaging" },
+        value: {
+          az: "OPP salafan (hər biri ayrı)",
+          ru: "OPP-целлофан (каждая отдельно)",
+          en: "OPP cellophane (individually wrapped)",
+        },
+      },
+      {
+        label: { az: "Diametr", ru: "Диаметр", en: "Diameter" },
+        value: { az: "6 mm", ru: "6 мм", en: "6 mm" },
+      },
+      {
+        label: { az: "Uzunluq", ru: "Длина", en: "Length" },
+        value: { az: "230 mm", ru: "230 мм", en: "230 mm" },
+      },
+      {
+        label: { az: "Paketdə", ru: "В упаковке", en: "Pack Quantity" },
+        value: { az: "500 ədəd", ru: "500 шт.", en: "500 pcs" },
+      },
+      {
+        label: { az: "Qida təhlükəsizliyi", ru: "Пищевая безопасность", en: "Food Safety" },
+        value: {
+          az: "Qida ilə təmas üçün uyğundur",
+          ru: "Подходит для контакта с пищей",
+          en: "Suitable for food contact",
+        },
+      },
+    ],
+    sizeSpecs: {
+      "Ağ 6×240 (500-lü)": [
+        {
+          label: { az: "Qablaşdırma", ru: "Упаковка", en: "Packaging" },
+          value: {
+            az: "OPP salafan (hər biri ayrı)",
+            ru: "OPP-целлофан (каждая отдельно)",
+            en: "OPP cellophane (individually wrapped)",
+          },
+        },
+        {
+          label: { az: "Diametr", ru: "Диаметр", en: "Diameter" },
+          value: { az: "6 mm", ru: "6 мм", en: "6 mm" },
+        },
+        {
+          label: { az: "Uzunluq", ru: "Длина", en: "Length" },
+          value: { az: "240 mm", ru: "240 мм", en: "240 mm" },
+        },
+        {
+          label: { az: "Paketdə", ru: "В упаковке", en: "Pack Quantity" },
+          value: { az: "500 ədəd", ru: "500 шт.", en: "500 pcs" },
+        },
+        {
+          label: { az: "Qida təhlükəsizliyi", ru: "Пищевая безопасность", en: "Food Safety" },
+          value: {
+            az: "Qida ilə təmas üçün uyğundur",
+            ru: "Подходит для контакта с пищей",
+            en: "Suitable for food contact",
+          },
+        },
+      ],
+      "Qırmızı (500-lü)": [
+        {
+          label: { az: "Qablaşdırma", ru: "Упаковка", en: "Packaging" },
+          value: {
+            az: "Gigiyenik fərdi qablaşdırma (OPP salafan)",
+            ru: "Гигиеничная индивидуальная упаковка (OPP)",
+            en: "Hygienic individual OPP cellophane wrap",
+          },
+        },
+        {
+          label: { az: "Qida təhlükəsizliyi", ru: "Пищевая безопасность", en: "Food Safety" },
+          value: {
+            az: "Qida ilə təmasa uyğundur",
+            ru: "Подходит для контакта с пищей",
+            en: "Suitable for food contact",
+          },
+        },
+        {
+          label: { az: "Keyfiyyət", ru: "Качество", en: "Quality" },
+          value: {
+            az: "Təhlükəsiz və keyfiyyətli",
+            ru: "Безопасно и качественно",
+            en: "Safe and high quality",
+          },
+        },
+        {
+          label: { az: "Paketdə", ru: "В упаковке", en: "Pack Quantity" },
+          value: { az: "500 ədəd", ru: "500 шт.", en: "500 pcs" },
+        },
+      ],
     },
   },
 ];
