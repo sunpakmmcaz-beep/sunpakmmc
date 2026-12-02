@@ -2,18 +2,18 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { CategoryId } from "@/i18n/translations";
 import { ChevronDown, Check } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { useSiteData } from "@/context/SiteDataContext";
+import { getLocalizedValue } from "@/data/categories";
 
 export function ContactsSection() {
-  const { t } = useLanguage();
-  const { content } = useSiteData();
+  const { language, t } = useLanguage();
+  const { content, categories } = useSiteData();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [category, setCategory] = useState<CategoryId>("coffee-cups");
+  const [category, setCategory] = useState<string>(categories[0]?.id || "coffee-cups");
   const [quantity, setQuantity] = useState("");
   const [notes, setNotes] = useState("");
   const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false);
@@ -30,18 +30,14 @@ export function ContactsSection() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  const categoryOptions: CategoryId[] = [
-    "coffee-cups",
-    "cardboard-boxes",
-    "kraft-bags",
-    "cocktail-cups",
-    "straws",
-    "accessories",
-  ];
+  const selectedCategoryObj = categories.find((c) => c.id === category);
+  const selectedCategoryLabel = selectedCategoryObj
+    ? getLocalizedValue(selectedCategoryObj.name, language)
+    : t.catalog.categories[category] || category;
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const categoryLabel = t.catalog.categories[category];
+    const categoryLabel = selectedCategoryLabel;
     const message = [
       `Salam SUNPAK MMC! Saytdan yeni sifariş sorğusu:`,
       `• Müştəri / Şirkət: ${name || "-"}`,
@@ -142,7 +138,7 @@ export function ContactsSection() {
                     }`}
                   >
                     <span className="text-[#2B3A4E] truncate">
-                      {t.catalog.categories[category]}
+                      {selectedCategoryLabel}
                     </span>
                     <ChevronDown
                       className={`w-4 h-4 text-[#E5A83B] shrink-0 transition-transform duration-200 ${
@@ -152,15 +148,15 @@ export function ContactsSection() {
                   </button>
 
                   {isCategoryDropdownOpen && (
-                    <div className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border-2 border-[#E5A83B] rounded-2xl shadow-xl p-1.5 space-y-1 backdrop-blur-md animate-in fade-in slide-in-from-top-1">
-                      {categoryOptions.map((catId) => {
-                        const isSelected = catId === category;
+                    <div className="absolute left-0 right-0 top-full mt-1.5 z-40 bg-white border-2 border-[#E5A83B] rounded-2xl shadow-xl p-1.5 space-y-1 backdrop-blur-md animate-in fade-in slide-in-from-top-1 max-h-64 overflow-y-auto">
+                      {categories.map((cat) => {
+                        const isSelected = cat.id === category;
                         return (
                           <button
-                            key={catId}
+                            key={cat.id}
                             type="button"
                             onClick={() => {
-                              setCategory(catId);
+                              setCategory(cat.id);
                               setIsCategoryDropdownOpen(false);
                             }}
                             className={`w-full text-left px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center justify-between transition-all cursor-pointer ${
@@ -169,7 +165,7 @@ export function ContactsSection() {
                                 : "text-[#2B3A4E] hover:bg-[#FAF3E3] hover:text-[#C88D25]"
                             }`}
                           >
-                            <span>{t.catalog.categories[catId]}</span>
+                            <span>{getLocalizedValue(cat.name, language)}</span>
                             {isSelected && (
                               <Check className="w-4 h-4 text-[#E5A83B] stroke-[2.5]" />
                             )}

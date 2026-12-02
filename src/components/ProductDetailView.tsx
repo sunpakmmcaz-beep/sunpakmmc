@@ -17,6 +17,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import { useSiteData } from "@/context/SiteDataContext";
 import { useCart } from "@/context/CartContext";
+import { getLocalizedValue } from "@/data/categories";
 import {
   ArrowLeft,
   CheckCircle2,
@@ -47,7 +48,7 @@ export function ProductDetailView({
   relatedProducts,
 }: ProductDetailViewProps) {
   const { language, t } = useLanguage();
-  const { content, products } = useSiteData();
+  const { content, products, categories } = useSiteData();
   const product = products.find((p) => p.id === initialProduct.id) || initialProduct;
   const { addItem, isWishlisted, toggleWishlist } = useCart();
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || "");
@@ -64,7 +65,17 @@ export function ProductDetailView({
 
   const title = product.title[language] || product.title.az;
   const badge = product.featuredBadge?.[language] || product.featuredBadge?.az;
-  const categoryName = t.catalog.categories[product.category] || product.category;
+  const matchedCategory = categories.find((c) => c.id === product.category);
+  const categoryName = matchedCategory
+    ? getLocalizedValue(matchedCategory.name, language)
+    : t.catalog.categories[product.category] || product.category;
+  const matchedSubcategory =
+    product.subcategory && matchedCategory?.subcategories
+      ? matchedCategory.subcategories.find((s) => s.id === product.subcategory)
+      : undefined;
+  const subcategoryName = matchedSubcategory
+    ? getLocalizedValue(matchedSubcategory.name, language)
+    : null;
   const activeCode = getProductCode(product, selectedSize);
   const activePrice = getProductPrice(product, selectedSize);
   const activeImage = getProductImage(product, selectedSize);
@@ -175,9 +186,23 @@ export function ProductDetailView({
                 {t.header.nav.products}
               </Link>
               <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
-              <span className="text-[#C88D25] font-semibold shrink-0">
+              <Link
+                href={`/categories/${product.category}`}
+                className="text-[#C88D25] hover:underline font-semibold shrink-0"
+              >
                 {categoryName}
-              </span>
+              </Link>
+              {subcategoryName && (
+                <>
+                  <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
+                  <Link
+                    href={`/categories/${product.category}?sub=${product.subcategory}`}
+                    className="text-[#5A6E82] hover:text-[#C88D25] font-semibold shrink-0"
+                  >
+                    {subcategoryName}
+                  </Link>
+                </>
+              )}
               <ChevronRight className="w-3.5 h-3.5 shrink-0 text-slate-400" />
               <span className="text-[#2B3A4E] font-bold truncate max-w-xs sm:max-w-md">
                 {title}

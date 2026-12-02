@@ -13,6 +13,7 @@ import { HeroTab } from "@/components/admin/tabs/HeroTab";
 import { CalculatorTab } from "@/components/admin/tabs/CalculatorTab";
 import { BrandingTab } from "@/components/admin/tabs/BrandingTab";
 import { AboutTab } from "@/components/admin/tabs/AboutTab";
+import { PartnersTab } from "@/components/admin/tabs/PartnersTab";
 import { FaqsTab } from "@/components/admin/tabs/FaqsTab";
 import { MediaTab } from "@/components/admin/tabs/MediaTab";
 import { SettingsTab } from "@/components/admin/tabs/SettingsTab";
@@ -208,7 +209,11 @@ export default function AdminPage() {
     },
     about: {
       title: "Haqqımızda",
-      subtitle: "Fabrik haqqında məlumat və 4 əsas üstünlük kartı",
+      subtitle: "Fabrik haqqında məlumat, 4 əsas üstünlük kartı və video karusel",
+    },
+    partners: {
+      title: "Etibarlı Tərəfdaşlar",
+      subtitle: "Tərəfdaş şirkətlərin adları, sahələri və loqotiplərinin idarə edilməsi",
     },
     faqs: {
       title: "Tez-tez Verilən Suallar (FAQ)",
@@ -300,9 +305,14 @@ export default function AdminPage() {
           {currentTab === "products" && (
             <ProductsTab
               products={content.products || []}
+              categories={content.categories || defaultSiteContent.categories}
               editLang={editLang}
               onUpdateProducts={(prods) => {
                 setContent({ ...content, products: prods });
+                setHasUnsavedChanges(true);
+              }}
+              onUpdateCategories={(cats) => {
+                setContent({ ...content, categories: cats });
                 setHasUnsavedChanges(true);
               }}
             />
@@ -373,6 +383,17 @@ export default function AdminPage() {
               editLang={editLang}
               onUpdateAbout={(about) => {
                 setContent({ ...content, about });
+                setHasUnsavedChanges(true);
+              }}
+            />
+          )}
+
+          {currentTab === "partners" && (
+            <PartnersTab
+              partners={content.partners || defaultSiteContent.partners}
+              editLang={editLang}
+              onUpdatePartners={(partners) => {
+                setContent({ ...content, partners });
                 setHasUnsavedChanges(true);
               }}
             />

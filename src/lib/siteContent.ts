@@ -132,6 +132,23 @@ function mergeWithDefault(saved: Partial<SiteContent>): SiteContent {
       },
     },
     products: Array.isArray(saved.products) && saved.products.length > 0 ? saved.products : defaultSiteContent.products,
+    categories:
+      Array.isArray(saved.categories) && saved.categories.length > 0
+        ? saved.categories
+        : defaultSiteContent.categories,
+    partners: {
+      badge: {
+        ...defaultSiteContent.partners.badge,
+        ...(saved.partners?.badge || {}),
+      },
+      title: {
+        ...defaultSiteContent.partners.title,
+        ...(saved.partners?.title || {}),
+      },
+      items: Array.isArray(saved.partners?.items)
+        ? saved.partners.items
+        : defaultSiteContent.partners.items,
+    },
     faqs: Array.isArray(saved.faqs) && saved.faqs.length > 0 ? saved.faqs : defaultSiteContent.faqs,
     calculator: {
       ...defaultSiteContent.calculator,

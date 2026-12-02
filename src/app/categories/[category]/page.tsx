@@ -3,7 +3,10 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CategoryDetailView } from "@/components/CategoryDetailView";
-import { CATEGORIES_CATALOG, resolveCategory } from "@/data/categories";
+import { resolveCategory } from "@/data/categories";
+import { getSiteContent } from "@/lib/siteContent";
+
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{
@@ -11,33 +14,19 @@ interface PageProps {
   }>;
 }
 
-export async function generateStaticParams() {
-  return [
-    { category: "all" },
-    { category: "coffee-cups" },
-    { category: "cardboard-boxes" },
-    { category: "fast-food" },
-    { category: "pizza-boxes" },
-    { category: "kraft-bags" },
-    { category: "cocktail-cups" },
-    { category: "cold-cups" },
-    { category: "straws" },
-    { category: "accessories" },
-  ];
-}
-
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { category } = await params;
-  const cat = resolveCategory(category);
+  const content = await getSiteContent();
+  const cat = resolveCategory(category, content.categories);
 
   return {
-    title: `${cat.name.az} — SUNPAK MMC Karton Qutu və Qablaşdırma Fabriki`,
-    description: cat.description.az,
+    title: `${cat.name.az || cat.id} — SUNPAK MMC Karton Qutu və Qablaşdırma Fabriki`,
+    description: cat.description?.az || "",
     openGraph: {
-      title: `${cat.name.az} — SUNPAK MMC`,
-      description: cat.description.az,
+      title: `${cat.name.az || cat.id} — SUNPAK MMC`,
+      description: cat.description?.az || "",
     },
   };
 }

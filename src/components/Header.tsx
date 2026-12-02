@@ -30,6 +30,12 @@ import { useSiteData } from "@/context/SiteDataContext";
 import { useCart } from "@/context/CartContext";
 import { useUser } from "@/context/UserContext";
 import { ProductItem } from "@/data/products";
+import {
+  CategoryIconName,
+  getAllCategoryEntry,
+  getLocalizedValue,
+} from "@/data/categories";
+import { Box } from "lucide-react";
 
 const LANGUAGES: { code: Language; label: string; full: string; flag: string }[] = [
   { code: "az", label: "AZ", full: "Azərbaycan", flag: "🇦🇿" },
@@ -37,47 +43,21 @@ const LANGUAGES: { code: Language; label: string; full: string; flag: string }[]
   { code: "en", label: "EN", full: "English", flag: "🇬🇧" },
 ];
 
-const CATEGORIES_LIST = [
-  {
-    id: "all",
-    name: { az: "Bütün məhsullar", en: "All Products", ru: "Все товары" },
-    Icon: Package,
-  },
-  {
-    id: "coffee-cups",
-    name: { az: "Kofe və Çay stəkanları", en: "Coffee & Tea Cups", ru: "Кофейные стаканы" },
-    Icon: Coffee,
-  },
-  {
-    id: "fast-food",
-    name: { az: "Fast-food qabları və qutuları", en: "Fast Food Packaging", ru: "Упаковка для фаст-фуда" },
-    Icon: UtensilsCrossed,
-  },
-  {
-    id: "kraft-bags",
-    name: { az: "Kraft çantalar və paketlər", en: "Kraft Paper Bags", ru: "Крафт пакеты" },
-    Icon: ShoppingBag,
-  },
-  {
-    id: "cold-cups",
-    name: { az: "Soyuq içki stəkanları", en: "Cold Drink Cups", ru: "Стаканы для холодных напитков" },
-    Icon: CupSoda,
-  },
-  {
-    id: "straws",
-    name: { az: "Pipetlər", en: "Drinking Straws", ru: "Трубочки (Пипеты)" },
-    Icon: Sparkles,
-  },
-  {
-    id: "accessories",
-    name: { az: "Qapaqlar və Tutacaqlar", en: "Lids & Cup Holders", ru: "Крышки и капхолдеры" },
-    Icon: Layers,
-  },
-];
+const HEADER_ICON_MAP: Record<CategoryIconName, React.ComponentType<{ className?: string }>> = {
+  grid: LayoutGrid,
+  package: Package,
+  coffee: Coffee,
+  box: Box,
+  "shopping-bag": ShoppingBag,
+  "cup-soda": CupSoda,
+  sparkles: Sparkles,
+  layers: Layers,
+};
 
 export function Header() {
   const { language, setLanguage, t } = useLanguage();
-  const { content, products } = useSiteData();
+  const { content, products, categories } = useSiteData();
+  const dynamicCategoriesMenu = [getAllCategoryEntry(), ...categories];
   const { totalItems, totalAmount, setIsCartOpen, wishlist, setIsWishlistOpen } = useCart();
   const { user, openAuthModal } = useUser();
 
@@ -482,21 +462,40 @@ export function Header() {
 
               {/* Category Dropdown Menu with Clean Minimalist Vector SVG Icons */}
               {categoriesOpen && (
-                <div className="absolute top-full left-0 w-80 bg-white rounded-b-xl shadow-2xl border border-[#EAE2D5] border-t-0 py-2.5 z-50">
-                  {CATEGORIES_LIST.map((cat) => {
-                    const Icon = cat.Icon;
+                <div className="absolute top-full left-0 w-80 bg-white rounded-b-xl shadow-2xl border border-[#EAE2D5] border-t-0 py-2.5 z-50 max-h-[75vh] overflow-y-auto">
+                  {dynamicCategoriesMenu.map((cat) => {
+                    const Icon = HEADER_ICON_MAP[cat.iconName] || Package;
+                    const subs = cat.subcategories || [];
                     return (
-                      <Link
-                        key={cat.id}
-                        href={cat.id === "all" ? "/categories/all" : `/categories/${cat.id}`}
-                        onClick={() => setCategoriesOpen(false)}
-                        className="flex items-center gap-3.5 px-4 py-2.5 text-sm text-[#1E2B3A] hover:bg-[#FAF8F5] hover:text-[#C93B2B] font-semibold transition-colors group"
-                      >
-                        <div className="w-8 h-8 rounded-lg bg-[#FAF8F5] group-hover:bg-[#F3EFE8] text-[#1E2B3A] group-hover:text-[#C93B2B] flex items-center justify-center transition-colors shrink-0 border border-[#EAE2D5]/70">
-                          <Icon className="w-4 h-4 text-[#C88D25] group-hover:text-[#C93B2B] transition-colors" />
-                        </div>
-                        <span>{cat.name[language]}</span>
-                      </Link>
+                      <div key={cat.id}>
+                        <Link
+                          href={cat.id === "all" ? "/categories/all" : `/categories/${cat.id}`}
+                          onClick={() => setCategoriesOpen(false)}
+                          className="flex items-center gap-3.5 px-4 py-2.5 text-sm text-[#1E2B3A] hover:bg-[#FAF8F5] hover:text-[#C93B2B] font-semibold transition-colors group"
+                        >
+                          <div className="w-8 h-8 rounded-lg bg-[#FAF8F5] group-hover:bg-[#F3EFE8] text-[#1E2B3A] group-hover:text-[#C93B2B] flex items-center justify-center transition-colors shrink-0 border border-[#EAE2D5]/70">
+                            <Icon className="w-4 h-4 text-[#C88D25] group-hover:text-[#C93B2B] transition-colors" />
+                          </div>
+                          <span className="flex-1 truncate">
+                            {getLocalizedValue(cat.name, language)}
+                          </span>
+                        </Link>
+
+                        {subs.length > 0 && (
+                          <div className="pl-15 pr-4 pb-2 flex flex-wrap gap-1.5">
+                            {subs.map((sub) => (
+                              <Link
+                                key={sub.id}
+                                href={`/categories/${cat.id}?sub=${sub.id}`}
+                                onClick={() => setCategoriesOpen(false)}
+                                className="px-2 py-0.5 rounded-md bg-[#FAF8F5] hover:bg-[#FAF3E3] border border-[#EAE2D5] text-[11px] font-bold text-[#5A6E82] hover:text-[#C93B2B] transition-colors"
+                              >
+                                {getLocalizedValue(sub.name, language)}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     );
                   })}
                 </div>
@@ -673,28 +672,45 @@ export function Header() {
                     </span>
                   </span>
                   <span className="text-[11px] font-semibold text-white/80">
-                    {CATEGORIES_LIST.length} bölmə
+                    {dynamicCategoriesMenu.length} bölmə
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 gap-[8px] pt-[5px]">
-                  {CATEGORIES_LIST.map((cat) => {
-                    const Icon = cat.Icon;
+                  {dynamicCategoriesMenu.map((cat) => {
+                    const Icon = HEADER_ICON_MAP[cat.iconName] || Package;
+                    const subs = cat.subcategories || [];
                     return (
-                      <Link
-                        key={cat.id}
-                        href={cat.id === "all" ? "/categories/all" : `/categories/${cat.id}`}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center gap-[13px] p-[13px] rounded-[13px] bg-[#FAF8F5] hover:bg-[#FAF3E3] border border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] transition-all cursor-pointer group"
-                      >
-                        <div className="w-[34px] h-[34px] rounded-[8px] bg-white group-hover:bg-[#E5A83B] text-[#C88D25] group-hover:text-white flex items-center justify-center shrink-0 shadow-2xs transition-colors">
-                          <Icon className="w-4 h-4" />
-                        </div>
-                        <span className="text-[13px] font-bold flex-1 text-[#2B3A4E] group-hover:text-[#C93B2B] transition-colors">
-                          {cat.name[language]}
-                        </span>
-                        <ArrowRight className="w-4 h-4 text-[#8A9BA8] group-hover:text-[#C93B2B] group-hover:translate-x-0.5 transition-all" />
-                      </Link>
+                      <div key={cat.id} className="space-y-1.5">
+                        <Link
+                          href={cat.id === "all" ? "/categories/all" : `/categories/${cat.id}`}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="flex items-center gap-[13px] p-[13px] rounded-[13px] bg-[#FAF8F5] hover:bg-[#FAF3E3] border border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] transition-all cursor-pointer group"
+                        >
+                          <div className="w-[34px] h-[34px] rounded-[8px] bg-white group-hover:bg-[#E5A83B] text-[#C88D25] group-hover:text-white flex items-center justify-center shrink-0 shadow-2xs transition-colors">
+                            <Icon className="w-4 h-4" />
+                          </div>
+                          <span className="text-[13px] font-bold flex-1 text-[#2B3A4E] group-hover:text-[#C93B2B] transition-colors">
+                            {getLocalizedValue(cat.name, language)}
+                          </span>
+                          <ArrowRight className="w-4 h-4 text-[#8A9BA8] group-hover:text-[#C93B2B] group-hover:translate-x-0.5 transition-all" />
+                        </Link>
+
+                        {subs.length > 0 && (
+                          <div className="pl-12 flex flex-wrap gap-1.5">
+                            {subs.map((sub) => (
+                              <Link
+                                key={sub.id}
+                                href={`/categories/${cat.id}?sub=${sub.id}`}
+                                onClick={() => setMobileMenuOpen(false)}
+                                className="px-2.5 py-1 rounded-lg bg-white border border-[#EAE2D5] text-[11px] font-bold text-[#5A6E82] hover:border-[#C93B2B] hover:text-[#C93B2B]"
+                              >
+                                {getLocalizedValue(sub.name, language)}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
+                      </div>
                     );
                   })}
                 </div>

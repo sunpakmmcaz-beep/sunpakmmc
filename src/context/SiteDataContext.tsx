@@ -1,13 +1,20 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { defaultSiteContent, SiteContent } from "@/lib/defaultContent";
+import {
+  defaultSiteContent,
+  PartnersSettings,
+  SiteContent,
+} from "@/lib/defaultContent";
 import { ProductItem } from "@/data/products";
 import { FaqItem } from "@/data/faqs";
+import { CategoryDefinition } from "@/data/categories";
 
 interface SiteDataContextType {
   content: SiteContent;
   products: ProductItem[];
+  categories: CategoryDefinition[];
+  partners: PartnersSettings;
   faqs: FaqItem[];
   isLoading: boolean;
   refreshContent: () => Promise<void>;
@@ -53,6 +60,11 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
       value={{
         content,
         products: content.products || defaultSiteContent.products,
+        categories:
+          content.categories && content.categories.length > 0
+            ? content.categories
+            : defaultSiteContent.categories,
+        partners: content.partners || defaultSiteContent.partners,
         faqs: content.faqs || defaultSiteContent.faqs,
         isLoading,
         refreshContent: fetchContent,
@@ -71,4 +83,3 @@ export function useSiteData() {
   }
   return ctx;
 }
-

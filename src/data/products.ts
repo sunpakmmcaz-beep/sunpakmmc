@@ -28,7 +28,8 @@ export interface ProductItem {
   priceIncludesLogo?: boolean; // Whether listed price includes custom logo printing
   unitLabel?: Record<Language, string>; // Custom unit label (e.g. "1 kq üçün")
   sizeUnits?: Record<string, Record<Language, string>>; // Per-size unit label
-  category: Exclude<CategoryId, "all">;
+  category: string;
+  subcategory?: string;
   imageUrl: string;
   sizeImages?: Record<string, string>; // Per-size image URL
   illustration: ProductIllustrationType;

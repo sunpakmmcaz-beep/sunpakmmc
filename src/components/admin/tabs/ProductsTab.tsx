@@ -2,6 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import { ProductItem, formatPriceAZN } from "@/data/products";
+import {
+  CategoryDefinition,
+  DEFAULT_ASSIGNABLE_CATEGORIES,
+  getLocalizedValue,
+} from "@/data/categories";
+import { CategoriesManager } from "./CategoriesManager";
 import { Language } from "@/i18n/translations";
 import {
   Plus,
@@ -15,12 +21,16 @@ import {
   Layers,
   FolderOpen,
   Check,
+  FolderTree,
+  Package,
 } from "lucide-react";
 
 interface ProductsTabProps {
   products: ProductItem[];
+  categories?: CategoryDefinition[];
   editLang: Language;
   onUpdateProducts: (products: ProductItem[]) => void;
+  onUpdateCategories?: (categories: CategoryDefinition[]) => void;
 }
 
 interface MediaPickerAsset {
@@ -29,21 +39,18 @@ interface MediaPickerAsset {
   source: "supabase" | "local";
 }
 
-const CATEGORIES = [
-  { id: "all", label: "Bütün məhsullar (Все)" },
-  { id: "coffee-cups", label: "Kofe və Çay Stəkanları" },
-  { id: "cardboard-boxes", label: "Fast-food və Karton Qutular" },
-  { id: "kraft-bags", label: "Kraft Çantalar və Paketlər" },
-  { id: "cocktail-cups", label: "Soyuq İçki və Kokteyl Qabları" },
-  { id: "straws", label: "Pipetlər (İçki Çubuqları)" },
-  { id: "accessories", label: "Qapaqlar, Kağızlar və Tutacaqlar" },
-];
-
 export function ProductsTab({
   products,
+  categories: propCategories,
   editLang,
   onUpdateProducts,
+  onUpdateCategories,
 }: ProductsTabProps) {
+  const categories =
+    propCategories && propCategories.length > 0
+      ? propCategories
+      : DEFAULT_ASSIGNABLE_CATEGORIES;
+  const [viewMode, setViewMode] = useState<"products" | "categories">("products");
   const [searchTerm, setSearchTerm] = useState("");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [editingProduct, setEditingProduct] = useState<ProductItem | null>(null);
@@ -302,6 +309,44 @@ export function ProductsTab({
 
   return (
     <div className="space-y-6 max-w-6xl">
+      {/* Sub-navigation: Products vs Categories & Subcategories */}
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => setViewMode("products")}
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black border-2 transition-all cursor-pointer ${
+            viewMode === "products"
+              ? "bg-[#1E2B3A] text-[#E5A83B] border-[#1E2B3A] shadow-sm"
+              : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:border-[#E5A83B]"
+          }`}
+        >
+          <Package className="w-4 h-4" />
+          <span>Məhsullar ({products.length})</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setViewMode("categories")}
+          className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black border-2 transition-all cursor-pointer ${
+            viewMode === "categories"
+              ? "bg-[#1E2B3A] text-[#E5A83B] border-[#1E2B3A] shadow-sm"
+              : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:border-[#E5A83B]"
+          }`}
+        >
+          <FolderTree className="w-4 h-4" />
+          <span>Kateqoriyalar və Alt kateqoriyalar ({categories.length})</span>
+        </button>
+      </div>
+
+      {viewMode === "categories" ? (
+        <CategoriesManager
+          categories={categories}
+          products={products}
+          editLang={editLang}
+          onUpdateCategories={(updated) => onUpdateCategories?.(updated)}
+        />
+      ) : (
+        <>
       {/* Top Toolbar */}
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-[#EAE2D5] shadow-xs">
         <div className="flex flex-col sm:flex-row flex-1 items-stretch sm:items-center gap-3">
@@ -321,9 +366,10 @@ export function ProductsTab({
             onChange={(e) => setCategoryFilter(e.target.value)}
             className="px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-xs font-bold text-[#2B3A4E] focus:outline-none focus:ring-2 focus:ring-[#E5A83B] cursor-pointer"
           >
-            {CATEGORIES.map((c) => (
+            <option value="all">Bütün məhsullar (Все)</option>
+            {categories.map((c) => (
               <option key={c.id} value={c.id}>
-                {c.label}
+                {getLocalizedValue(c.name, editLang)}
               </option>
             ))}
           </select>
@@ -395,7 +441,21 @@ export function ProductsTab({
                   {/* Details */}
                   <div className="space-y-1">
                     <div className="flex items-center justify-between gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                      <span className="truncate">{product.category}</span>
+                      <span className="truncate">
+                        {(() => {
+                          const matchedCat = categories.find((c) => c.id === product.category);
+                          const catTitle = matchedCat
+                            ? getLocalizedValue(matchedCat.name, editLang)
+                            : product.category;
+                          const matchedSub =
+                            product.subcategory && matchedCat?.subcategories
+                              ? matchedCat.subcategories.find((s) => s.id === product.subcategory)
+                              : undefined;
+                          return matchedSub
+                            ? `${catTitle} · ${getLocalizedValue(matchedSub.name, editLang)}`
+                            : catTitle;
+                        })()}
+                      </span>
                       <button
                         type="button"
                         onClick={() => handleToggleStock(product)}
@@ -501,7 +561,7 @@ export function ProductsTab({
 
             {/* Modal Form */}
             <form onSubmit={handleSaveProduct} className="flex-1 overflow-y-auto p-6 space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#2B3A4E] mb-1">
                     Məhsul ID (Unikal Slug)
@@ -522,25 +582,73 @@ export function ProductsTab({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#2B3A4E] mb-1">
-                    Kateqoriya
-                  </label>
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-xs font-bold text-[#2B3A4E]">
+                      Kateqoriya
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingProduct(null);
+                        setViewMode("categories");
+                      }}
+                      className="text-[10px] font-bold text-[#C88D25] hover:underline cursor-pointer"
+                    >
+                      + İdarə et
+                    </button>
+                  </div>
                   <select
                     value={editingProduct.category}
                     onChange={(e) =>
                       setEditingProduct({
                         ...editingProduct,
-                        category: e.target.value as ProductItem["category"],
+                        category: e.target.value,
+                        subcategory: "",
                       })
                     }
                     className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-xs font-bold text-[#2B3A4E] cursor-pointer"
                   >
-                    {CATEGORIES.filter((c) => c.id !== "all").map((c) => (
+                    {categories.map((c) => (
                       <option key={c.id} value={c.id}>
-                        {c.label}
+                        {getLocalizedValue(c.name, editLang)}
                       </option>
                     ))}
                   </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-[#2B3A4E] mb-1">
+                    Alt Kateqoriya
+                  </label>
+                  {(() => {
+                    const activeCat = categories.find(
+                      (c) => c.id === editingProduct.category
+                    );
+                    const subs = activeCat?.subcategories || [];
+                    return (
+                      <select
+                        value={editingProduct.subcategory || ""}
+                        onChange={(e) =>
+                          setEditingProduct({
+                            ...editingProduct,
+                            subcategory: e.target.value || undefined,
+                          })
+                        }
+                        className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-xs font-bold text-[#2B3A4E] cursor-pointer"
+                      >
+                        <option value="">
+                          {subs.length > 0
+                            ? "Seçilməyib (Ümumi)"
+                            : "Alt kateqoriya yoxdur"}
+                        </option>
+                        {subs.map((sub) => (
+                          <option key={sub.id} value={sub.id}>
+                            {getLocalizedValue(sub.name, editLang)}
+                          </option>
+                        ))}
+                      </select>
+                    );
+                  })()}
                 </div>
               </div>
 
@@ -1184,6 +1292,8 @@ export function ProductsTab({
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

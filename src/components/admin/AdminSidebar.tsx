@@ -16,6 +16,7 @@ import {
   ShieldCheck,
   ChevronRight,
   Newspaper,
+  Handshake,
 } from "lucide-react";
 
 export type AdminTab =
@@ -28,6 +29,7 @@ export type AdminTab =
   | "calculator"
   | "branding"
   | "about"
+  | "partners"
   | "faqs"
   | "media"
   | "settings";
@@ -111,6 +113,12 @@ export function AdminSidebar({
       label: "Haqqımızda",
       labelRu: "О компании",
       icon: Building2,
+    },
+    {
+      id: "partners",
+      label: "Tərəfdaşlar",
+      labelRu: "Партнёры и бренды",
+      icon: Handshake,
     },
     {
       id: "faqs",

@@ -1,13 +1,6 @@
 export type Language = "az" | "en" | "ru";
 
-export type CategoryId =
-  | "all"
-  | "coffee-cups"
-  | "cardboard-boxes"
-  | "kraft-bags"
-  | "cocktail-cups"
-  | "straws"
-  | "accessories";
+export type CategoryId = string;
 
 export interface TranslationContent {
   meta: {

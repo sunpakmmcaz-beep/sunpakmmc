@@ -1,15 +1,16 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSiteData } from "@/context/SiteDataContext";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import {
-  CATEGORIES_CATALOG,
+  getAllCategoryEntry,
   resolveCategory,
-  CategoryDefinition,
+  getLocalizedValue,
+  CategoryIconName,
 } from "@/data/categories";
 import {
   Coffee,
@@ -29,24 +30,43 @@ export interface CategoryDetailViewProps {
   categorySlug: string;
 }
 
-const ICON_MAP: Record<CategoryDefinition["iconName"], React.ComponentType<{ className?: string }>> = {
+const ICON_MAP: Record<CategoryIconName, React.ComponentType<{ className?: string }>> = {
   coffee: Coffee,
   box: Box,
   "shopping-bag": ShoppingBag,
   "cup-soda": CupSoda,
   layers: Layers,
+  sparkles: Sparkles,
+  package: Package,
   grid: LayoutGrid,
 };
 
 export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
   const { language } = useLanguage();
-  const { products, content } = useSiteData();
+  const { products, categories, content } = useSiteData();
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
 
-  const currentCategory = useMemo(() => resolveCategory(categorySlug), [categorySlug]);
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const sub = new URLSearchParams(window.location.search).get("sub") || "all";
+    setSelectedSubcategory(sub);
+  }, [categorySlug]);
+
+  const allCategoriesTabs = useMemo(
+    () => [getAllCategoryEntry(), ...categories],
+    [categories]
+  );
+
+  const currentCategory = useMemo(
+    () => resolveCategory(categorySlug, categories),
+    [categorySlug, categories]
+  );
   const whatsappNumber = content.contacts?.whatsappNumber || "994507951787";
 
-  // Filter products by category & search
+  const activeSubcategories = currentCategory.subcategories || [];
+
+  // Filter products by category, subcategory & search
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
       const matchesCategory =
@@ -54,11 +74,15 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
         p.category === currentCategory.canonicalCategory;
       if (!matchesCategory) return false;
 
+      if (selectedSubcategory !== "all" && p.subcategory !== selectedSubcategory) {
+        return false;
+      }
+
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase().trim();
       return (
-        p.title[language].toLowerCase().includes(q) ||
-        p.description[language].toLowerCase().includes(q) ||
+        (p.title[language] || p.title.az).toLowerCase().includes(q) ||
+        (p.description[language] || p.description.az).toLowerCase().includes(q) ||
         p.code.toLowerCase().includes(q) ||
         (p.sizeCodes
           ? Object.values(p.sizeCodes).some((c) => c.toLowerCase().includes(q))
@@ -66,7 +90,7 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
         p.sizes.some((s) => s.toLowerCase().includes(q))
       );
     });
-  }, [products, currentCategory, searchQuery, language]);
+  }, [products, currentCategory, selectedSubcategory, searchQuery, language]);
 
   const IconComponent = ICON_MAP[currentCategory.iconName] || LayoutGrid;
 
@@ -198,9 +222,9 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
             </div>
 
             {/* Category Switcher Tabs (Fibonacci rhythm, multi-row flex-wrap, no horizontal scroll) */}
-            <div className="pt-[13px] border-t border-[#EAE2D5]">
+            <div className="pt-[13px] border-t border-[#EAE2D5] space-y-3">
               <div className="flex flex-wrap items-center gap-[8px]">
-                {CATEGORIES_CATALOG.map((cat) => {
+                {allCategoriesTabs.map((cat) => {
                   const isActive = cat.id === currentCategory.id;
                   const CatIcon = ICON_MAP[cat.iconName] || LayoutGrid;
                   return (
@@ -214,11 +238,63 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
                       }`}
                     >
                       <CatIcon className={`w-4 h-4 ${isActive ? "text-[#E5A83B]" : "text-[#C88D25]"}`} />
-                      <span>{cat.name[language]}</span>
+                      <span>{getLocalizedValue(cat.name, language)}</span>
                     </Link>
                   );
                 })}
               </div>
+
+              {activeSubcategories.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#F0EAE1]">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#8A9BA8] mr-1">
+                    {language === "az"
+                      ? "Alt kateqoriyalar:"
+                      : language === "ru"
+                      ? "Подкатегории:"
+                      : "Subcategories:"}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSubcategory("all")}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                      selectedSubcategory === "all"
+                        ? "bg-[#C88D25] text-white border-[#C88D25]"
+                        : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:border-[#C88D25]"
+                    }`}
+                  >
+                    {language === "az" ? "Hamısı" : language === "ru" ? "Все" : "All"}
+                  </button>
+                  {activeSubcategories.map((sub) => {
+                    const isSubActive = selectedSubcategory === sub.id;
+                    const subCount = products.filter(
+                      (p) =>
+                        p.category === currentCategory.canonicalCategory &&
+                        p.subcategory === sub.id
+                    ).length;
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() => setSelectedSubcategory(sub.id)}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                          isSubActive
+                            ? "bg-[#C88D25] text-white border-[#C88D25]"
+                            : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:border-[#C88D25]"
+                        }`}
+                      >
+                        <span>{getLocalizedValue(sub.name, language)}</span>
+                        <span
+                          className={`text-[10px] px-1.5 py-0.5 rounded-full ${
+                            isSubActive ? "bg-white/25 text-white" : "bg-[#FAF8F5] text-[#5A6E82]"
+                          }`}
+                        >
+                          {subCount}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </section>

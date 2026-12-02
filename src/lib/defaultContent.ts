@@ -1,5 +1,9 @@
 import { ProductItem, products as initialProducts } from "@/data/products";
 import { faqs as initialFaqs, FaqItem } from "@/data/faqs";
+import {
+  CategoryDefinition,
+  DEFAULT_ASSIGNABLE_CATEGORIES,
+} from "@/data/categories";
 import { Language } from "@/i18n/translations";
 
 export interface ContactSettings {
@@ -79,6 +83,19 @@ export interface AboutSettings {
   videos?: VideoItem[];
 }
 
+export interface PartnerItem {
+  id: string;
+  name: string;
+  tag: Record<Language, string>;
+  logoUrl?: string;
+}
+
+export interface PartnersSettings {
+  badge: Record<Language, string>;
+  title: Record<Language, string>;
+  items: PartnerItem[];
+}
+
 export interface FooterSettings {
   companyTagline: Record<Language, string>;
   description: Record<Language, string>;
@@ -89,6 +106,8 @@ export interface SiteContent {
   contacts: ContactSettings;
   hero: HeroSettings;
   products: ProductItem[];
+  categories: CategoryDefinition[];
+  partners: PartnersSettings;
   faqs: FaqItem[];
   calculator: CalculatorSettings;
   branding: BrandingSettings;
@@ -185,6 +204,69 @@ export const defaultSiteContent: SiteContent = {
     },
   },
   products: initialProducts,
+  categories: DEFAULT_ASSIGNABLE_CATEGORIES,
+  partners: {
+    badge: {
+      az: "Etibarlı Tərəfdaşlar",
+      ru: "Надежные партнеры",
+      en: "Trusted Partners",
+    },
+    title: {
+      az: "Bizi seçən aparıcı brendlər və şirkətlər",
+      ru: "Ведущие бренды и компании, выбравшие нас",
+      en: "Leading brands and companies who choose us",
+    },
+    items: [
+      {
+        id: "partner-1",
+        name: "Azersun Holding",
+        tag: { az: "Qida sənayesi", ru: "Пищевая индустрия", en: "Food Industry" },
+        logoUrl: "",
+      },
+      {
+        id: "partner-2",
+        name: "Bravo Supermarket",
+        tag: { az: "Pərakəndə satış", ru: "Розничная сеть", en: "Retail Supermarket" },
+        logoUrl: "",
+      },
+      {
+        id: "partner-3",
+        name: "MADO Azerbaijan",
+        tag: { az: "Kafe və Restoran", ru: "Кафе и ресторан", en: "Cafe & Restaurant" },
+        logoUrl: "",
+      },
+      {
+        id: "partner-4",
+        name: "Borani Restoranlar",
+        tag: { az: "Milli mətbəx", ru: "Национальная кухня", en: "National Cuisine" },
+        logoUrl: "",
+      },
+      {
+        id: "partner-5",
+        name: "Coffeemania Baku",
+        tag: { az: "Qəhvəxana şəbəkəsi", ru: "Сеть кофеен", en: "Coffeehouse Chain" },
+        logoUrl: "",
+      },
+      {
+        id: "partner-6",
+        name: "Paul Bakery",
+        tag: { az: "Fransız şirniyyatı", ru: "Французская пекарня", en: "French Bakery" },
+        logoUrl: "",
+      },
+      {
+        id: "partner-7",
+        name: "Entrée Cafe",
+        tag: { az: "Avropa kafesi", ru: "Европейское кафе", en: "European Cafe" },
+        logoUrl: "",
+      },
+      {
+        id: "partner-8",
+        name: "Bazarstore",
+        tag: { az: "Supermarket", ru: "Супермаркет", en: "Supermarket" },
+        logoUrl: "",
+      },
+    ],
+  },
   faqs: initialFaqs,
   calculator: {
     categories: initialProducts.map((p) => ({

@@ -5,12 +5,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSiteData } from "@/context/SiteDataContext";
+import { getLocalizedValue } from "@/data/categories";
 import { MapPin, Phone, Lock } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 export function Footer() {
   const { language, t } = useLanguage();
-  const { content } = useSiteData();
+  const { content, categories } = useSiteData();
 
   const primaryPhone = content.contacts?.phonePrimary || "+994 50 795 17 87";
   const secondaryPhone = content.contacts?.phoneSecondary || "+994 55 395 17 87";
@@ -83,36 +84,13 @@ export function Footer() {
                 {t.footer.categoriesTitle}
               </h4>
               <ul className="space-y-2.5 text-sm">
-                <li>
-                  <Link href="/categories/coffee-cups" className="hover:text-[#E5A83B] transition-colors">
-                    {t.catalog.categories["coffee-cups"]}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/categories/cardboard-boxes" className="hover:text-[#E5A83B] transition-colors">
-                    {t.catalog.categories["cardboard-boxes"]}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/categories/kraft-bags" className="hover:text-[#E5A83B] transition-colors">
-                    {t.catalog.categories["kraft-bags"]}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/categories/cocktail-cups" className="hover:text-[#E5A83B] transition-colors">
-                    {t.catalog.categories["cocktail-cups"]}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/categories/straws" className="hover:text-[#E5A83B] transition-colors">
-                    {t.catalog.categories.straws}
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/categories/accessories" className="hover:text-[#E5A83B] transition-colors">
-                    {t.catalog.categories["accessories"]}
-                  </Link>
-                </li>
+                {categories.map((cat) => (
+                  <li key={cat.id}>
+                    <Link href={`/categories/${cat.id}`} className="hover:text-[#E5A83B] transition-colors">
+                      {getLocalizedValue(cat.name, language)}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 

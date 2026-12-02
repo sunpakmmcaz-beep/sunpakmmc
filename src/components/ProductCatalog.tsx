@@ -2,10 +2,14 @@
 
 import React, { useState, useMemo } from "react";
 import { useLanguage } from "@/context/LanguageContext";
-import { CategoryId } from "@/i18n/translations";
 import { useSiteData } from "@/context/SiteDataContext";
 import { ProductCard } from "@/components/ProductCard";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import {
+  CategoryIconName,
+  getAllCategoryEntry,
+  getLocalizedValue,
+} from "@/data/categories";
 import {
   Search,
   Coffee,
@@ -15,29 +19,52 @@ import {
   Layers,
   LayoutGrid,
   Sparkles,
+  Package,
 } from "lucide-react";
 
-const CATEGORIES: { id: CategoryId; icon: React.ComponentType<{ className?: string }> }[] = [
-  { id: "all", icon: LayoutGrid },
-  { id: "coffee-cups", icon: Coffee },
-  { id: "cardboard-boxes", icon: Box },
-  { id: "kraft-bags", icon: ShoppingBag },
-  { id: "cocktail-cups", icon: CupSoda },
-  { id: "straws", icon: Sparkles },
-  { id: "accessories", icon: Layers },
-];
+const ICON_MAP: Record<CategoryIconName, React.ComponentType<{ className?: string }>> = {
+  grid: LayoutGrid,
+  coffee: Coffee,
+  box: Box,
+  "shopping-bag": ShoppingBag,
+  "cup-soda": CupSoda,
+  sparkles: Sparkles,
+  layers: Layers,
+  package: Package,
+};
 
 export function ProductCatalog() {
   const { language, t } = useLanguage();
-  const { products } = useSiteData();
-  const [selectedCategory, setSelectedCategory] = useState<CategoryId>("all");
+  const { products, categories } = useSiteData();
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
+  const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const categoryTabs = useMemo(
+    () => [getAllCategoryEntry(), ...categories],
+    [categories]
+  );
+
+  const activeCategoryObj = useMemo(
+    () => categories.find((c) => c.id === selectedCategory),
+    [categories, selectedCategory]
+  );
+
+  const activeSubcategories = activeCategoryObj?.subcategories || [];
 
   const filteredProducts = useMemo(() => {
     return products.filter((item) => {
       const matchesCategory =
         selectedCategory === "all" || item.category === selectedCategory;
       if (!matchesCategory) return false;
+
+      if (
+        selectedCategory !== "all" &&
+        selectedSubcategory !== "all" &&
+        item.subcategory !== selectedSubcategory
+      ) {
+        return false;
+      }
 
       if (!searchQuery.trim()) return true;
       const q = searchQuery.toLowerCase().trim();
@@ -46,12 +73,12 @@ export function ProductCatalog() {
         (item.sizeCodes
           ? Object.values(item.sizeCodes).some((c) => c.toLowerCase().includes(q))
           : false) ||
-        item.title[language].toLowerCase().includes(q) ||
-        item.description[language].toLowerCase().includes(q) ||
+        (item.title[language] || item.title.az).toLowerCase().includes(q) ||
+        (item.description[language] || item.description.az).toLowerCase().includes(q) ||
         item.sizes.some((s) => s.toLowerCase().includes(q))
       );
     });
-  }, [selectedCategory, searchQuery, language, products]);
+  }, [selectedCategory, selectedSubcategory, searchQuery, language, products]);
 
   return (
     <section id="products" className="section-phi bg-white border-b border-[#EAE2D5]">
@@ -73,28 +100,30 @@ export function ProductCatalog() {
 
         {/* Filter Navigation Bar */}
         <ScrollReveal delay={100} direction="up" distance={20}>
-          <div className="space-y-5 mb-10">
+          <div className="space-y-4 mb-10">
             {/* Responsive multi-row wrap: all category badges visible without any scrolling */}
             <div
               role="tablist"
               aria-label="Product Categories"
               className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 max-w-5xl mx-auto"
             >
-              {CATEGORIES.map(({ id, icon: Icon }) => {
-                const isSelected = selectedCategory === id;
+              {categoryTabs.map((cat) => {
+                const Icon = ICON_MAP[cat.iconName] || LayoutGrid;
+                const isSelected = selectedCategory === cat.id;
                 const count =
-                  id === "all"
+                  cat.id === "all"
                     ? products.length
-                    : products.filter((p) => p.category === id).length;
+                    : products.filter((p) => p.category === cat.id).length;
 
                 return (
                   <button
-                    key={id}
+                    key={cat.id}
                     role="tab"
                     aria-selected={isSelected}
                     type="button"
                     onClick={() => {
-                      setSelectedCategory(id);
+                      setSelectedCategory(cat.id);
+                      setSelectedSubcategory("all");
                     }}
                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border select-none ${
                       isSelected
@@ -107,7 +136,9 @@ export function ProductCatalog() {
                         isSelected ? "text-[#E5A83B]" : "text-[#C88D25]"
                       }`}
                     />
-                    <span className="pointer-events-none">{t.catalog.categories[id]}</span>
+                    <span className="pointer-events-none">
+                      {getLocalizedValue(cat.name, language)}
+                    </span>
                     <span
                       className={`text-[11px] px-1.5 py-0.5 rounded-full font-extrabold pointer-events-none ${
                         isSelected
@@ -121,6 +152,50 @@ export function ProductCatalog() {
                 );
               })}
             </div>
+
+            {/* Subcategories Pill Bar (when selected category has subcategories) */}
+            {selectedCategory !== "all" && activeSubcategories.length > 0 && (
+              <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto pt-1">
+                <button
+                  type="button"
+                  onClick={() => setSelectedSubcategory("all")}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                    selectedSubcategory === "all"
+                      ? "bg-[#C88D25] text-white border-[#C88D25]"
+                      : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:border-[#C88D25]"
+                  }`}
+                >
+                  {language === "az" ? "Hamısı" : language === "ru" ? "Все" : "All"}
+                </button>
+                {activeSubcategories.map((sub) => {
+                  const isSubActive = selectedSubcategory === sub.id;
+                  const subCount = products.filter(
+                    (p) => p.category === selectedCategory && p.subcategory === sub.id
+                  ).length;
+                  return (
+                    <button
+                      key={sub.id}
+                      type="button"
+                      onClick={() => setSelectedSubcategory(sub.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                        isSubActive
+                          ? "bg-[#C88D25] text-white border-[#C88D25]"
+                          : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:border-[#C88D25]"
+                      }`}
+                    >
+                      <span>{getLocalizedValue(sub.name, language)}</span>
+                      <span
+                        className={`text-[10px] px-1.5 py-0.2 rounded-full ${
+                          isSubActive ? "bg-white/25 text-white" : "bg-[#FAF8F5] text-[#5A6E82]"
+                        }`}
+                      >
+                        {subCount}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
             {/* Search input & result count */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 max-w-2xl mx-auto pt-1">

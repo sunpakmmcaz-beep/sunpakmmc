@@ -1,22 +1,29 @@
+import { Language } from "@/i18n/translations";
+
+export type CategoryIconName =
+  | "coffee"
+  | "box"
+  | "shopping-bag"
+  | "cup-soda"
+  | "layers"
+  | "grid"
+  | "sparkles"
+  | "package";
+
+export interface SubcategoryDefinition {
+  id: string;
+  name: Record<Language, string>;
+}
+
 export interface CategoryDefinition {
   id: string;
   canonicalCategory: string; // matches product.category
-  iconName: "coffee" | "box" | "shopping-bag" | "cup-soda" | "layers" | "grid";
-  name: {
-    az: string;
-    ru: string;
-    en: string;
-  };
-  description: {
-    az: string;
-    ru: string;
-    en: string;
-  };
-  badge: {
-    az: string;
-    ru: string;
-    en: string;
-  };
+  iconName: CategoryIconName;
+  imageUrl?: string;
+  name: Record<Language, string>;
+  description: Record<Language, string>;
+  badge: Record<Language, string>;
+  subcategories?: SubcategoryDefinition[];
 }
 
 export const CATEGORIES_CATALOG: CategoryDefinition[] = [
@@ -24,6 +31,7 @@ export const CATEGORIES_CATALOG: CategoryDefinition[] = [
     id: "all",
     canonicalCategory: "all",
     iconName: "grid",
+    imageUrl: "/images/products/kraft-bag-twisted.jpg",
     name: {
       az: "Bütün Məhsullar",
       ru: "Все Товары",
@@ -39,11 +47,13 @@ export const CATEGORIES_CATALOG: CategoryDefinition[] = [
       ru: "Полный каталог",
       en: "Full Catalog",
     },
+    subcategories: [],
   },
   {
     id: "coffee-cups",
     canonicalCategory: "coffee-cups",
     iconName: "coffee",
+    imageUrl: "/images/products/hero-coffee-white.jpg",
     name: {
       az: "Kofe və Çay Stəkanları",
       ru: "Кофейные и Чайные Стаканы",
@@ -59,11 +69,13 @@ export const CATEGORIES_CATALOG: CategoryDefinition[] = [
       ru: "120+ Видов",
       en: "120+ Types",
     },
+    subcategories: [],
   },
   {
     id: "cardboard-boxes",
     canonicalCategory: "cardboard-boxes",
     iconName: "box",
+    imageUrl: "/images/products/hero-pizza-white.jpg",
     name: {
       az: "Fast-food və Karton Qutular",
       ru: "Коробки для Фаст-фуда и Пиццы",
@@ -79,11 +91,13 @@ export const CATEGORIES_CATALOG: CategoryDefinition[] = [
       ru: "65+ Размеров",
       en: "65+ Sizes",
     },
+    subcategories: [],
   },
   {
     id: "kraft-bags",
     canonicalCategory: "kraft-bags",
     iconName: "shopping-bag",
+    imageUrl: "/images/products/hero-bag-white.jpg",
     name: {
       az: "Kraft Çantalar və Paketlər",
       ru: "Крафт Пакеты с Ручками",
@@ -99,11 +113,13 @@ export const CATEGORIES_CATALOG: CategoryDefinition[] = [
       ru: "60+ Видов",
       en: "60+ Styles",
     },
+    subcategories: [],
   },
   {
     id: "cocktail-cups",
     canonicalCategory: "cocktail-cups",
     iconName: "cup-soda",
+    imageUrl: "/images/products/hero-pet-white.jpg",
     name: {
       az: "Soyuq İçki və Kokteyl Qabları",
       ru: "Стаканы для Холодных Напитков",
@@ -119,11 +135,13 @@ export const CATEGORIES_CATALOG: CategoryDefinition[] = [
       ru: "30+ Видов",
       en: "30+ Options",
     },
+    subcategories: [],
   },
   {
     id: "straws",
     canonicalCategory: "straws",
-    iconName: "cup-soda",
+    iconName: "sparkles",
+    imageUrl: "/images/products/straws-artistic-white.jpg",
     name: {
       az: "Pipetlər (İçki Çubuqları)",
       ru: "Трубочки для напитков (Пипеты)",
@@ -139,11 +157,13 @@ export const CATEGORIES_CATALOG: CategoryDefinition[] = [
       ru: "22+ Вида",
       en: "22+ Options",
     },
+    subcategories: [],
   },
   {
     id: "accessories",
     canonicalCategory: "accessories",
     iconName: "layers",
+    imageUrl: "/images/products/cup-holder-white.jpg",
     name: {
       az: "Qapaqlar, Kağızlar və Tutacaqlar",
       ru: "Крышки, Бумага и Держатели",
@@ -159,18 +179,103 @@ export const CATEGORIES_CATALOG: CategoryDefinition[] = [
       ru: "40+ Аксессуаров",
       en: "40+ Accessories",
     },
+    subcategories: [],
   },
 ];
 
-export function resolveCategory(slug: string): CategoryDefinition {
-  const normalized = (slug || "").toLowerCase().trim();
-  if (normalized === "fast-food" || normalized === "pizza-boxes") {
-    return CATEGORIES_CATALOG.find((c) => c.id === "cardboard-boxes")!;
-  }
-  if (normalized === "cold-cups") {
-    return CATEGORIES_CATALOG.find((c) => c.id === "cocktail-cups")!;
-  }
-  const found = CATEGORIES_CATALOG.find((c) => c.id === normalized);
-  return found || CATEGORIES_CATALOG[0];
+export const DEFAULT_ASSIGNABLE_CATEGORIES: CategoryDefinition[] =
+  CATEGORIES_CATALOG.filter((c) => c.id !== "all");
+
+export function getAllCategoryEntry(): CategoryDefinition {
+  return CATEGORIES_CATALOG[0];
 }
 
+export function resolveCategory(
+  slug: string,
+  customCategories?: CategoryDefinition[]
+): CategoryDefinition {
+  const pool = [
+    getAllCategoryEntry(),
+    ...(customCategories && customCategories.length > 0
+      ? customCategories.filter((c) => c.id !== "all")
+      : DEFAULT_ASSIGNABLE_CATEGORIES),
+  ];
+
+  const normalized = (slug || "").toLowerCase().trim();
+  if (normalized === "fast-food" || normalized === "pizza-boxes") {
+    return pool.find((c) => c.id === "cardboard-boxes") || pool[0];
+  }
+  if (normalized === "cold-cups") {
+    return pool.find((c) => c.id === "cocktail-cups") || pool[0];
+  }
+  const found = pool.find(
+    (c) => c.id === normalized || c.canonicalCategory === normalized
+  );
+  return found || pool[0];
+}
+
+export function getLocalizedValue(
+  record: Partial<Record<Language, string>> | string | undefined,
+  language: Language,
+  fallback: string = ""
+): string {
+  if (!record) return fallback;
+  if (typeof record === "string") return record || fallback;
+  return record[language] || record.az || record.ru || record.en || fallback;
+}
+
+const TRANSLIT_MAP: Record<string, string> = {
+  ə: "e",
+  ö: "o",
+  ü: "u",
+  ş: "s",
+  ç: "c",
+  ğ: "g",
+  ı: "i",
+  а: "a",
+  б: "b",
+  в: "v",
+  г: "g",
+  д: "d",
+  е: "e",
+  ё: "yo",
+  ж: "zh",
+  з: "z",
+  и: "i",
+  й: "y",
+  к: "k",
+  л: "l",
+  м: "m",
+  н: "n",
+  о: "o",
+  п: "p",
+  р: "r",
+  с: "s",
+  т: "t",
+  у: "u",
+  ф: "f",
+  х: "kh",
+  ц: "ts",
+  ч: "ch",
+  ш: "sh",
+  щ: "sch",
+  ъ: "",
+  ы: "y",
+  ь: "",
+  э: "e",
+  ю: "yu",
+  я: "ya",
+};
+
+export function slugifyCategory(input: string, prefix: string = "cat"): string {
+  const normalized = (input || "")
+    .toLowerCase()
+    .split("")
+    .map((ch) => TRANSLIT_MAP[ch] ?? ch)
+    .join("")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 48);
+
+  return normalized || `${prefix}-${Date.now().toString(36)}`;
+}
