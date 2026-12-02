@@ -63,8 +63,8 @@ export function BestsellersSection() {
   };
 
   return (
-    <section id="bestsellers" className="section-phi bg-[#FAF8F5] border-b border-[#EAE2D5]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="bestsellers" className="section-phi bg-[#FAF8F5] border-b border-[#EAE2D5] overflow-x-clip">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-w-0">
         {/* Section Header */}
         <div className="flex items-center justify-between mb-[34px]">
           <div>

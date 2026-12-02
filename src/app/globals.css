@@ -7,6 +7,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -14,6 +16,8 @@ body {
   color: #2B3A4E;
   font-family: var(--font-manrope), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -0.01em;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -83,16 +87,17 @@ button, .btn, nav a {
 }
 
 /* Golden Split Grids: Exact 61.803% / 38.197% ratio */
-.golden-grid {
+.golden-grid,
+.golden-grid-reverse {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
 }
 @media (min-width: 1024px) {
   .golden-grid {
-    grid-template-columns: 1.618fr 1fr;
+    grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
   }
   .golden-grid-reverse {
-    grid-template-columns: 1fr 1.618fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr);
   }
 }
 
@@ -112,12 +117,12 @@ button, .btn, nav a {
 }
 
 .section-title-phi {
-  font-size: clamp(26px, 2.62vw, 34px);
+  font-size: clamp(24px, 2.62vw, 34px);
   line-height: 1.236;
 }
 
 .hero-title-phi {
-  font-size: clamp(30px, 3.82vw, 55px);
+  font-size: clamp(24px, 6.2vw, 55px);
   line-height: 1.146;
 }
 

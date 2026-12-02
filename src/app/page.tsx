@@ -14,11 +14,11 @@ import { Footer } from "@/components/Footer";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
+    <div className="min-h-screen w-full min-w-0 overflow-x-clip flex flex-col bg-[#FAF8F5]">
       {/* 3-Tier E-commerce Navbar */}
       <Header />
 
-      <main className="flex-1">
+      <main className="flex-1 w-full min-w-0 overflow-x-clip">
         {/* 1. Hero E-Commerce Banner */}
         <Hero />
 

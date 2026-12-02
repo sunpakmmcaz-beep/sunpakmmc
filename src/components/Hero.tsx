@@ -272,10 +272,10 @@ export function Hero() {
         ))}
 
         {/* Floating Content Overlay Container (Golden Section Major) */}
-        <div className="relative z-20 max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center">
-          <div className="max-w-2xl lg:max-w-[61.8%] space-y-[21px] text-left py-6">
+        <div className="relative z-20 max-w-7xl w-full mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center">
+          <div className="w-full min-w-0 max-w-2xl lg:max-w-[61.8%] space-y-[21px] text-left py-6">
             {/* Category Pill & SKU Badge */}
-            <div className="flex items-center gap-[13px]">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-[13px]">
               <span className="inline-flex items-center gap-1.5 px-[13px] py-[5px] rounded-full bg-[#1E2B3A] text-[#E5A83B] text-xs font-bold tracking-wider uppercase shadow-xs">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{active.badge[language]}</span>

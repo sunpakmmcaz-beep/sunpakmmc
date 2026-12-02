@@ -245,7 +245,7 @@ export function PriceCalculator() {
         <ScrollReveal delay={150} direction="up" distance={34}>
           <div className="bg-white rounded-[21px] p-[21px] sm:p-[34px] border-2 border-[#EAE2D5] shadow-xl golden-grid gap-[21px] lg:gap-[34px] items-stretch">
             {/* Controls Column */}
-            <div className="space-y-[21px]">
+            <div className="space-y-[21px] min-w-0">
               {/* 1. Real Catalog Product Select Dropdown */}
               <div className="relative" ref={dropdownRef}>
                 <label className="block text-sm font-black uppercase tracking-wider text-[#2B3A4E] mb-2">

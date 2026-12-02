@@ -15,11 +15,11 @@ export function AboutSection() {
   const phoneSecondary = content.contacts?.phoneSecondary || "+994 55 395 17 87";
 
   return (
-    <section id="about" className="section-phi bg-white border-b border-[#EAE2D5]">
+    <section id="about" className="section-phi bg-white border-b border-[#EAE2D5] overflow-x-clip">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="golden-grid-reverse gap-[21px] lg:gap-[34px] items-center">
           {/* Left Visual Column (Golden Minor: 38.2%) */}
-          <div>
+          <div className="min-w-0">
             <ScrollReveal direction="up" distance={21}>
               <div className="bg-gradient-to-br from-[#2B3A4E] to-[#1E2B3A] rounded-[21px] p-[21px] sm:p-[34px] text-white shadow-xl relative overflow-hidden border-2 border-[#E5A83B]">
                 <div className="space-y-6 relative z-10">
@@ -76,7 +76,7 @@ export function AboutSection() {
           </div>
 
           {/* Right Content Column (Golden Major: 61.8%) */}
-          <div className="space-y-[21px]">
+          <div className="space-y-[21px] min-w-0">
             <ScrollReveal delay={120} direction="up" distance={21}>
               <span className="inline-block px-[13px] py-[5px] rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-xs font-extrabold tracking-wider uppercase">
                 {t.about.sectionBadge}
