@@ -381,22 +381,42 @@ export function ProductDetailView({
 
             {/* Interactive Size / Volume Selector & Price */}
             <ScrollReveal delay={160} direction="up" distance={25}>
-              <div className="bg-white p-6 rounded-2xl border-2 border-[#EAE2D5] shadow-xs space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#F0EAE1]">
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-3xl font-black text-[#1E2B3A] tracking-tight">
-                      {formatPriceAZN(activePrice)}
-                    </span>
-                    <span className="text-xs font-bold text-[#8A9BA8]">
-                      / {unitText}
-                    </span>
+              <div className="bg-white p-5 sm:p-6 rounded-2xl border-2 border-[#EAE2D5] shadow-xs space-y-4">
+                <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#F0EAE1]">
+                  <div className="space-y-2 min-w-0">
+                    <div className="flex items-baseline gap-2 flex-wrap">
+                      <span className="text-3xl font-black text-[#1E2B3A] tracking-tight">
+                        {formatPriceAZN(activePrice)}
+                      </span>
+                      <span className="text-xs font-bold text-[#8A9BA8]">
+                        / {unitText}
+                      </span>
+                    </div>
+                    {product.priceIncludesLogo && (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40">
+                        <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
+                        {logoPriceNote}
+                      </span>
+                    )}
                   </div>
-                  {product.priceIncludesLogo && (
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40">
-                      <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
-                      {logoPriceNote}
-                    </span>
-                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => toggleWishlist(product.id)}
+                    aria-label="İstək siyahısına əlavə et"
+                    title={language === "az" ? "İstək siyahısına əlavə et" : language === "ru" ? "В избранное" : "Add to wishlist"}
+                    className={`w-10 h-10 sm:w-11 sm:h-11 rounded-xl border-2 flex items-center justify-center transition-all cursor-pointer shrink-0 active:scale-95 ${
+                      isFav
+                        ? "border-[#C93B2B]/40 bg-red-50/70"
+                        : "border-[#EAE2D5] bg-[#FAF8F5] hover:border-[#C93B2B]"
+                    }`}
+                  >
+                    <Heart
+                      className={`w-5 h-5 transition-transform ${
+                        isFav ? "fill-[#C93B2B] text-[#C93B2B] scale-110" : "text-[#8A9BA8] hover:text-[#C93B2B]"
+                      }`}
+                    />
+                  </button>
                 </div>
 
                 <div className="flex items-center justify-between">
@@ -428,8 +448,8 @@ export function ProductDetailView({
                   })}
                 </div>
 
-                {/* Quantity Stepper + Add to Cart + Wishlist */}
-                <div className="pt-3 border-t border-[#F0EAE1] flex flex-wrap items-center gap-3">
+                {/* Quantity Stepper + Add to Cart */}
+                <div className="pt-3 border-t border-[#F0EAE1] flex items-center gap-2.5 sm:gap-3">
                   <div className="flex items-center border-2 border-[#EAE2D5] rounded-xl bg-[#FAF8F5] overflow-hidden shrink-0">
                     <button
                       type="button"
@@ -447,7 +467,7 @@ export function ProductDetailView({
                         const val = parseInt(e.target.value, 10);
                         setQuantity(Number.isNaN(val) || val < 1 ? 1 : val);
                       }}
-                      className="w-14 h-11 text-center text-sm font-black text-[#1E2B3A] bg-transparent focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      className="w-12 sm:w-14 h-11 text-center text-sm font-black text-[#1E2B3A] bg-transparent focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     />
                     <button
                       type="button"
@@ -462,7 +482,7 @@ export function ProductDetailView({
                   <button
                     type="button"
                     onClick={handleAddToCart}
-                    className={`flex-1 min-w-[170px] h-12 px-5 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-[0.99] ${
+                    className={`flex-1 min-w-0 h-12 px-4 sm:px-5 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-[0.99] ${
                       isAdded
                         ? "bg-[#1FA65D] text-white"
                         : "bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white"
@@ -483,19 +503,6 @@ export function ProductDetailView({
                         </span>
                       </>
                     )}
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => toggleWishlist(product.id)}
-                    aria-label="İstək siyahısına əlavə et"
-                    className="w-12 h-12 rounded-xl border-2 border-[#EAE2D5] bg-[#FAF8F5] hover:border-[#C93B2B] flex items-center justify-center transition-all cursor-pointer shrink-0"
-                  >
-                    <Heart
-                      className={`w-5 h-5 transition-transform ${
-                        isFav ? "fill-[#C93B2B] text-[#C93B2B] scale-110" : "text-[#8A9BA8] hover:text-[#C93B2B]"
-                      }`}
-                    />
                   </button>
                 </div>
               </div>
