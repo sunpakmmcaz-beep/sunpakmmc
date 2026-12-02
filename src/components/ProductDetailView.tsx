@@ -71,6 +71,19 @@ export function ProductDetailView({
   const material = getProductMaterial(product, selectedSize, language);
   const activeSpecs = getProductSpecs(product, selectedSize);
   const unitText = getProductUnitLabel(product, selectedSize, language);
+
+  const variantThumbnails = React.useMemo(() => {
+    const seen = new Set<string>();
+    const list: { size: string; imageUrl: string }[] = [];
+    for (const size of product.sizes) {
+      const img = getProductImage(product, size);
+      if (!seen.has(img)) {
+        seen.add(img);
+        list.push({ size, imageUrl: img });
+      }
+    }
+    return list;
+  }, [product]);
   const logoPriceNote =
     language === "az"
       ? "Qiymətə loqo çapı daxildir"
@@ -230,6 +243,39 @@ export function ProductDetailView({
                   <span>{t.productDetail.inStockBadge}</span>
                 </div>
               </div>
+
+              {/* Mobile Only: Thumbnail Switcher when product has multiple images */}
+              {variantThumbnails.length > 1 && (
+                <div className="flex lg:hidden items-center gap-2.5 mt-3 overflow-x-auto pb-1 scrollbar-none">
+                  {variantThumbnails.map((thumb) => {
+                    const isActive = activeImage === thumb.imageUrl;
+                    return (
+                      <button
+                        key={thumb.imageUrl}
+                        type="button"
+                        onClick={() => {
+                          setSelectedSize(thumb.size);
+                          setImageError(false);
+                        }}
+                        aria-label={thumb.size}
+                        className={`relative w-16 h-16 rounded-xl bg-white border-2 shrink-0 overflow-hidden transition-all cursor-pointer ${
+                          isActive
+                            ? "border-[#2B3A4E] ring-2 ring-[#E5A83B]/60 shadow-sm scale-[1.03]"
+                            : "border-[#EAE2D5] opacity-80 hover:opacity-100 hover:border-[#E5A83B]"
+                        }`}
+                      >
+                        <Image
+                          src={thumb.imageUrl}
+                          alt={thumb.size}
+                          fill
+                          sizes="64px"
+                          className="object-contain p-1.5"
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </ScrollReveal>
 
             {/* Desktop Only: Factory Trust & Guarantee Highlights (4 Full Cards) */}
