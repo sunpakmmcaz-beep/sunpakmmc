@@ -34,6 +34,7 @@ interface AdminSidebarProps {
   currentTab: AdminTab;
   onSelectTab: (tab: AdminTab) => void;
   productsCount: number;
+  pendingOrdersCount?: number;
   isOpenMobile: boolean;
   onCloseMobile: () => void;
 }
@@ -42,6 +43,7 @@ export function AdminSidebar({
   currentTab,
   onSelectTab,
   productsCount,
+  pendingOrdersCount = 0,
   isOpenMobile,
   onCloseMobile,
 }: AdminSidebarProps) {
@@ -70,6 +72,7 @@ export function AdminSidebar({
       label: "Sifarişlər",
       labelRu: "Заказы (Supabase)",
       icon: ShoppingBag,
+      badge: pendingOrdersCount > 0 ? pendingOrdersCount : undefined,
     },
     {
       id: "contacts",

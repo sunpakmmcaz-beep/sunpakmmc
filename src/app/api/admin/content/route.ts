@@ -32,8 +32,10 @@ export async function POST(request: Request) {
     revalidatePath("/", "layout");
     return NextResponse.json({ success: true, content: updated });
   } catch (err) {
+    const message =
+      err instanceof Error ? err.message : "Məlumatları saxlamaq mümkün olmadı";
     console.error("Save content error:", err);
-    return NextResponse.json({ error: "Məlumatları saxlamaq mümkün olmadı" }, { status: 500 });
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }
 

@@ -25,22 +25,42 @@ export function SettingsTab({
   onResetContent,
 }: SettingsTabProps) {
   const [newPassword, setNewPassword] = useState("");
-  const [passwordStatus, setPasswordStatus] = useState<string | null>(null);
+  const [passwordStatus, setPasswordStatus] = useState<{ ok: boolean; msg: string } | null>(null);
+  const [savingPassword, setSavingPassword] = useState(false);
 
-  const handlePasswordChange = (e: React.FormEvent) => {
+  const handlePasswordChange = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newPassword || newPassword.length < 6) {
-      alert("Şifrə ən azı 6 simvoldan ibarət olmalıdır.");
+      setPasswordStatus({ ok: false, msg: "Şifrə ən azı 6 simvoldan ibarət olmalıdır." });
       return;
     }
 
-    onUpdateContent({
-      ...content,
-      adminPassword: newPassword,
-    });
-    setPasswordStatus("Şifrə uğurla dəyişdirildi! (Yadda saxla düyməsinə klikləyin)");
-    setNewPassword("");
-    setTimeout(() => setPasswordStatus(null), 4000);
+    setSavingPassword(true);
+    setPasswordStatus(null);
+    try {
+      const res = await fetch("/api/admin/password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ newPassword }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setPasswordStatus({
+          ok: true,
+          msg: "Şifrə təhlükəsiz şəkildə hash olunaraq Supabase bazasında yeniləndi!",
+        });
+        setNewPassword("");
+      } else {
+        setPasswordStatus({
+          ok: false,
+          msg: data.error || "Şifrə yenilənə bilmədi.",
+        });
+      }
+    } catch {
+      setPasswordStatus({ ok: false, msg: "Bağlantı xətası baş verdi." });
+    } finally {
+      setSavingPassword(false);
+    }
   };
 
   const handleExportBackup = () => {
@@ -91,9 +111,19 @@ export function SettingsTab({
         </div>
 
         {passwordStatus && (
-          <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 flex items-center gap-2">
-            <Check className="w-4 h-4 text-emerald-600" />
-            <span>{passwordStatus}</span>
+          <div
+            className={`p-3.5 rounded-xl border text-xs font-bold flex items-center gap-2 ${
+              passwordStatus.ok
+                ? "bg-emerald-50 border-emerald-200 text-emerald-800"
+                : "bg-red-50 border-red-200 text-red-800"
+            }`}
+          >
+            {passwordStatus.ok ? (
+              <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+            ) : (
+              <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+            )}
+            <span>{passwordStatus.msg}</span>
           </div>
         )}
 
@@ -105,6 +135,7 @@ export function SettingsTab({
             <input
               type="password"
               required
+              minLength={6}
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
               placeholder="Ən azı 6 simvol"
@@ -114,9 +145,10 @@ export function SettingsTab({
 
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2B3A4E] hover:bg-[#1E2B3A] text-white font-extrabold text-xs shadow-md transition-all cursor-pointer"
+            disabled={savingPassword}
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#2B3A4E] hover:bg-[#1E2B3A] disabled:opacity-60 text-white font-extrabold text-xs shadow-md transition-all cursor-pointer"
           >
-            <span>Şifrəni yenilə</span>
+            <span>{savingPassword ? "Yenilənir..." : "Şifrəni yenilə"}</span>
           </button>
         </form>
       </div>

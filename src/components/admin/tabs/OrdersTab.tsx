@@ -48,7 +48,11 @@ const STATUS_BADGES: Record<string, string> = {
   Çatdırıldı: "bg-emerald-100 text-emerald-800 border-emerald-200",
 };
 
-export function OrdersTab() {
+interface OrdersTabProps {
+  onOrdersUpdated?: (orders: Array<{ status: string; total_amount: number }>) => void;
+}
+
+export function OrdersTab({ onOrdersUpdated }: OrdersTabProps) {
   const [orders, setOrders] = useState<AdminOrderRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -63,13 +67,15 @@ export function OrdersTab() {
       if (data.error) {
         setErrorMsg(data.error);
       }
-      setOrders(Array.isArray(data.orders) ? data.orders : []);
+      const list = Array.isArray(data.orders) ? data.orders : [];
+      setOrders(list);
+      onOrdersUpdated?.(list);
     } catch {
       setErrorMsg("Sifarişləri yükləmək mümkün olmadı");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [onOrdersUpdated]);
 
   useEffect(() => {
     fetchOrders();
@@ -84,9 +90,9 @@ export function OrdersTab() {
         body: JSON.stringify({ status }),
       });
       if (res.ok) {
-        setOrders((prev) =>
-          prev.map((o) => (o.id === id ? { ...o, status } : o))
-        );
+        const next = orders.map((o) => (o.id === id ? { ...o, status } : o));
+        setOrders(next);
+        onOrdersUpdated?.(next);
       }
     } finally {
       setUpdatingId(null);
@@ -99,7 +105,9 @@ export function OrdersTab() {
     try {
       const res = await fetch(`/api/admin/orders/${id}`, { method: "DELETE" });
       if (res.ok) {
-        setOrders((prev) => prev.filter((o) => o.id !== id));
+        const next = orders.filter((o) => o.id !== id);
+        setOrders(next);
+        onOrdersUpdated?.(next);
       }
     } finally {
       setUpdatingId(null);

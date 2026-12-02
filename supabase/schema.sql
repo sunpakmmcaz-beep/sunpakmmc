@@ -107,3 +107,12 @@ CREATE POLICY "Public read media objects"
   FOR SELECT
   TO public
   USING (bucket_id = 'media');
+
+-- 5. Private Admin Settings (password hash etc., service_role only - NO public policies)
+CREATE TABLE IF NOT EXISTS public.admin_settings (
+  key TEXT PRIMARY KEY,
+  value JSONB NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
+ALTER TABLE public.admin_settings ENABLE ROW LEVEL SECURITY;

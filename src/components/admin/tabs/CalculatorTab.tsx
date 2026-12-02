@@ -1,29 +1,27 @@
 "use client";
 
 import React from "react";
-import { CalculatorSettings, CalculatorCategory, CalculatorPrintOption } from "@/lib/defaultContent";
+import { CalculatorSettings, CalculatorPrintOption } from "@/lib/defaultContent";
+import { ProductItem, formatPriceAZN } from "@/data/products";
 import { Language } from "@/i18n/translations";
-import { Calculator, DollarSign, Plus, Trash2 } from "lucide-react";
+import { Calculator, Package, ArrowRight } from "lucide-react";
 
 interface CalculatorTabProps {
   calculator: CalculatorSettings;
+  products: ProductItem[];
   editLang: Language;
   onUpdateCalculator: (calc: CalculatorSettings) => void;
+  onGoToProducts: () => void;
 }
 
 export function CalculatorTab({
   calculator,
+  products,
   editLang,
   onUpdateCalculator,
+  onGoToProducts,
 }: CalculatorTabProps) {
-  const categories = calculator.categories || [];
   const printOptions = calculator.printOptions || [];
-
-  const handleUpdateCategory = (index: number, updated: CalculatorCategory) => {
-    const list = [...categories];
-    list[index] = updated;
-    onUpdateCalculator({ ...calculator, categories: list });
-  };
 
   const handleUpdatePrintOption = (index: number, updated: CalculatorPrintOption) => {
     const list = [...printOptions];
@@ -42,117 +40,73 @@ export function CalculatorTab({
   };
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-5xl">
       <div className="bg-white rounded-3xl p-6 sm:p-8 border-2 border-[#EAE2D5] shadow-xs space-y-6">
-        <div>
-          <h3 className="text-lg font-black text-[#2B3A4E] flex items-center gap-2">
-            <Calculator className="w-5 h-5 text-[#E5A83B]" />
-            <span>Onlayn Qiymət Kalkulyatoru Tənzimləmələri</span>
-          </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Məhsul kateqoriyaları üzrə baza vahid qiymətləri (AZN) və loqo çapı üçün əlavə dəyərlər.
-          </p>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 className="text-lg font-black text-[#2B3A4E] flex items-center gap-2">
+              <Calculator className="w-5 h-5 text-[#E5A83B]" />
+              <span>Onlayn Qiymət Kalkulyatoru Tənzimləmələri</span>
+            </h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Kalkulyator saytdakı real kataloq məhsulları ilə sinxronlaşdırılıb. Buradan loqo çapı əlavə qiymətlərini və xəbərdarlıq mətnini idarə edə bilərsiniz.
+            </p>
+          </div>
+
+          <button
+            type="button"
+            onClick={onGoToProducts}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FAF3E3] hover:bg-[#E5A83B]/20 border border-[#E5A83B]/40 text-[#2B3A4E] font-extrabold text-xs cursor-pointer shrink-0 transition-all"
+          >
+            <Package className="w-4 h-4 text-[#C88D25]" />
+            <span>Məhsul qiymətlərini dəyiş</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
         </div>
 
-        {/* Categories table */}
+        {/* Synced Real Catalog Products Overview */}
         <div className="space-y-3">
-          <h4 className="text-sm font-extrabold text-[#2B3A4E]">
-            Məhsul Növləri və Baza Qiymətlər
-          </h4>
+          <div className="flex items-center justify-between">
+            <h4 className="text-sm font-extrabold text-[#2B3A4E]">
+              Kalkulyatora Qoşulu Real Məhsullar ({products.length})
+            </h4>
+            <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+              Avtomatik sinxronizasiya aktivdir
+            </span>
+          </div>
 
-          <div className="space-y-3">
-            {categories.map((cat, idx) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 max-h-[260px] overflow-y-auto p-1">
+            {products.map((prod) => (
               <div
-                key={cat.id || idx}
-                className="p-4 rounded-2xl bg-[#FAF8F5] border border-[#EAE2D5] space-y-3"
+                key={prod.id}
+                className="p-3 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] flex items-center justify-between gap-2"
               >
-                <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-                  <div className="sm:col-span-6">
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                      Adı ({editLang.toUpperCase()})
-                    </label>
-                    <input
-                      type="text"
-                      value={cat.name[editLang] || cat.name.az || ""}
-                      onChange={(e) =>
-                        handleUpdateCategory(idx, {
-                          ...cat,
-                          name: { ...cat.name, [editLang]: e.target.value },
-                        })
-                      }
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#EAE2D5] text-xs font-bold text-[#2B3A4E]"
-                    />
+                <div className="min-w-0">
+                  <div className="text-[10px] font-mono font-bold text-[#C93B2B]">
+                    #{prod.code} · Min: {prod.minOrder || 100}
                   </div>
-
-                  <div className="sm:col-span-3">
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                      Baza Qiymət (AZN)
-                    </label>
-                    <div className="relative">
-                      <input
-                        type="number"
-                        step="0.001"
-                        value={cat.basePrice}
-                        onChange={(e) =>
-                          handleUpdateCategory(idx, {
-                            ...cat,
-                            basePrice: parseFloat(e.target.value) || 0,
-                          })
-                        }
-                        className="w-full px-3 py-2 rounded-xl bg-white border border-[#EAE2D5] text-xs font-black text-[#2B3A4E]"
-                      />
-                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400">
-                        AZN
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="sm:col-span-3">
-                    <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                      Min. Tiraj (ədəd)
-                    </label>
-                    <input
-                      type="number"
-                      step="100"
-                      value={cat.minQty}
-                      onChange={(e) =>
-                        handleUpdateCategory(idx, {
-                          ...cat,
-                          minQty: parseInt(e.target.value, 10) || 500,
-                        })
-                      }
-                      className="w-full px-3 py-2 rounded-xl bg-white border border-[#EAE2D5] text-xs font-bold text-[#2B3A4E]"
-                    />
+                  <div className="text-xs font-extrabold text-[#2B3A4E] truncate">
+                    {prod.title[editLang] || prod.title.az}
                   </div>
                 </div>
-
-                <div>
-                  <label className="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">
-                    Ölçülər (vergüllə ayrılmış)
-                  </label>
-                  <input
-                    type="text"
-                    value={cat.sizes?.join(", ") || ""}
-                    onChange={(e) =>
-                      handleUpdateCategory(idx, {
-                        ...cat,
-                        sizes: e.target.value.split(",").map((s) => s.trim()).filter(Boolean),
-                      })
-                    }
-                    placeholder="250 ml, 350 ml, 450 ml"
-                    className="w-full px-3 py-1.5 rounded-xl bg-white border border-[#EAE2D5] text-xs text-slate-600 font-medium"
-                  />
-                </div>
+                <span className="text-xs font-black text-[#C88D25] shrink-0">
+                  {formatPriceAZN(prod.price)}
+                </span>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Print options */}
+        {/* Print options (Live connected to PriceCalculator) */}
         <div className="pt-4 border-t border-[#EAE2D5] space-y-3">
-          <h4 className="text-sm font-extrabold text-[#2B3A4E]">
-            Çap Seçimləri və Əlavə Qiymətlər (AZN / ədəd)
-          </h4>
+          <div>
+            <h4 className="text-sm font-extrabold text-[#2B3A4E]">
+              Loqo Çapı Seçimləri və Əlavə Qiymətlər (AZN / vahid)
+            </h4>
+            <p className="text-[11px] text-slate-500">
+              Dəyişikliklər saytdakı kalkulyatorda dərhal hesablamaya təsir edir.
+            </p>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {printOptions.map((opt, idx) => (
@@ -181,6 +135,7 @@ export function CalculatorTab({
                     <input
                       type="number"
                       step="0.001"
+                      min="0"
                       value={opt.surcharge}
                       onChange={(e) =>
                         handleUpdatePrintOption(idx, {
@@ -216,4 +171,3 @@ export function CalculatorTab({
     </div>
   );
 }
-

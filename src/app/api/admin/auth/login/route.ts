@@ -1,25 +1,19 @@
 import { NextResponse } from "next/server";
-import { createSessionToken, SESSION_COOKIE_NAME, getDefaultAdminCredentials } from "@/lib/auth";
-import { getSiteContent } from "@/lib/siteContent";
+import { createSessionToken, SESSION_COOKIE_NAME, verifyAdminPassword } from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
     const { username, password } = await request.json();
 
-    const defaults = getDefaultAdminCredentials();
-    const content = await getSiteContent();
-
-    const expectedUsername = defaults.username;
-    const expectedPassword = content.adminPassword || defaults.password;
-
-    if (username !== expectedUsername || password !== expectedPassword) {
+    const valid = await verifyAdminPassword(String(username || ""), String(password || ""));
+    if (!valid) {
       return NextResponse.json(
         { error: "Yanlış istifadəçi adı və ya şifrə (Неверный логин или пароль)" },
         { status: 401 }
       );
     }
 
-    const token = createSessionToken(username);
+    const token = createSessionToken(String(username));
 
     const response = NextResponse.json({ success: true, username });
     response.cookies.set({
@@ -38,4 +32,3 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Sistem xətası baş verdi" }, { status: 500 });
   }
 }
-

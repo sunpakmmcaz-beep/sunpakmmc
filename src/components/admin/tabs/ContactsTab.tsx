@@ -1,21 +1,25 @@
 "use client";
 
 import React from "react";
-import { ContactSettings } from "@/lib/defaultContent";
+import { ContactSettings, FooterSettings } from "@/lib/defaultContent";
 import { Language } from "@/i18n/translations";
-import { Phone, Clock, MapPin, Mail, Navigation, ExternalLink } from "lucide-react";
+import { Phone, Clock, MapPin, Mail, Navigation } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
 interface ContactsTabProps {
   contacts: ContactSettings;
+  footer?: FooterSettings;
   editLang: Language;
   onUpdateContacts: (contacts: ContactSettings) => void;
+  onUpdateFooter?: (footer: FooterSettings) => void;
 }
 
 export function ContactsTab({
   contacts,
+  footer,
   editLang,
   onUpdateContacts,
+  onUpdateFooter,
 }: ContactsTabProps) {
   const updateField = <K extends keyof ContactSettings>(key: K, value: ContactSettings[K]) => {
     onUpdateContacts({
@@ -188,6 +192,74 @@ export function ContactsTab({
             </div>
           </div>
         </div>
+
+        {/* Footer Settings */}
+        {footer && onUpdateFooter && (
+          <div className="pt-4 border-t border-[#EAE2D5] space-y-4">
+            <h4 className="text-sm font-extrabold text-[#2B3A4E]">
+              Saytın Alt Hissəsi (Footer) Mətnləri
+            </h4>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-[#2B3A4E] mb-1.5">
+                  Şirkət Sloqanı ({editLang.toUpperCase()})
+                </label>
+                <input
+                  type="text"
+                  value={footer.companyTagline?.[editLang] || ""}
+                  onChange={(e) =>
+                    onUpdateFooter({
+                      ...footer,
+                      companyTagline: {
+                        ...footer.companyTagline,
+                        [editLang]: e.target.value,
+                      },
+                    })
+                  }
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-xs font-bold text-[#2B3A4E]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-[#2B3A4E] mb-1.5">
+                  Copyright Mətni
+                </label>
+                <input
+                  type="text"
+                  value={footer.copyright || ""}
+                  onChange={(e) =>
+                    onUpdateFooter({
+                      ...footer,
+                      copyright: e.target.value,
+                    })
+                  }
+                  className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-xs font-bold text-[#2B3A4E]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#2B3A4E] mb-1.5">
+                Footer Qısa Təsvir ({editLang.toUpperCase()})
+              </label>
+              <textarea
+                rows={2}
+                value={footer.description?.[editLang] || ""}
+                onChange={(e) =>
+                  onUpdateFooter({
+                    ...footer,
+                    description: {
+                      ...footer.description,
+                      [editLang]: e.target.value,
+                    },
+                  })
+                }
+                className="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-xs font-medium text-slate-700"
+              />
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

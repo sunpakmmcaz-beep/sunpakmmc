@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server";
-import { getSiteContent } from "@/lib/siteContent";
+import { getPublicSiteContent } from "@/lib/siteContent";
 
 export const dynamic = "force-dynamic";
 
 export async function GET() {
   try {
-    const content = await getSiteContent();
+    const content = await getPublicSiteContent();
     return NextResponse.json(content, {
       headers: {
         "Cache-Control": "public, s-maxage=1, stale-while-revalidate=59",

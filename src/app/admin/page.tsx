@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { defaultSiteContent, SiteContent } from "@/lib/defaultContent";
 import { Language } from "@/i18n/translations";
 import { AdminSidebar, AdminTab } from "@/components/admin/AdminSidebar";
 import { AdminHeader } from "@/components/admin/AdminHeader";
-import { DashboardTab } from "@/components/admin/tabs/DashboardTab";
+import { DashboardTab, OrdersStatsSummary } from "@/components/admin/tabs/DashboardTab";
 import { ProductsTab } from "@/components/admin/tabs/ProductsTab";
 import { ContactsTab } from "@/components/admin/tabs/ContactsTab";
 import { HeroTab } from "@/components/admin/tabs/HeroTab";
@@ -18,6 +18,7 @@ import { MediaTab } from "@/components/admin/tabs/MediaTab";
 import { SettingsTab } from "@/components/admin/tabs/SettingsTab";
 import { OrdersTab } from "@/components/admin/tabs/OrdersTab";
 import { useSiteData } from "@/context/SiteDataContext";
+import { CheckCircle2, AlertTriangle, X } from "lucide-react";
 
 export default function AdminPage() {
   const router = useRouter();
@@ -30,6 +31,45 @@ export default function AdminPage() {
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [toast, setToast] = useState<{ type: "success" | "error"; text: string } | null>(null);
+  const [ordersStats, setOrdersStats] = useState<OrdersStatsSummary>({
+    total: 0,
+    pending: 0,
+    revenue: 0,
+    dbReady: false,
+  });
+
+  const showToast = useCallback((type: "success" | "error", text: string) => {
+    setToast({ type, text });
+    setTimeout(() => {
+      setToast((prev) => (prev?.text === text ? null : prev));
+    }, 5000);
+  }, []);
+
+  const updateStatsFromOrders = useCallback(
+    (list: Array<{ status: string; total_amount: number }>, dbReady: boolean = true) => {
+      const pending = list.filter((o) => o.status === "Gözləmədə").length;
+      const revenue = list.reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+      setOrdersStats({
+        total: list.length,
+        pending,
+        revenue,
+        dbReady,
+      });
+    },
+    []
+  );
+
+  // Warn before closing tab with unsaved changes
+  useEffect(() => {
+    const handleBeforeUnload = (e: BeforeUnloadEvent) => {
+      if (!hasUnsavedChanges) return;
+      e.preventDefault();
+      e.returnValue = "";
+    };
+    window.addEventListener("beforeunload", handleBeforeUnload);
+    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+  }, [hasUnsavedChanges]);
 
   // Check authentication & load initial data
   useEffect(() => {
@@ -43,12 +83,23 @@ export default function AdminPage() {
           return;
         }
 
-        const contentRes = await fetch("/api/admin/content");
+        const [contentRes, ordersRes] = await Promise.all([
+          fetch("/api/admin/content"),
+          fetch("/api/orders?scope=admin"),
+        ]);
+
         if (contentRes.ok) {
           const data = await contentRes.json();
           if (data && data.contacts) {
             setContent(data);
           }
+        }
+
+        if (ordersRes.ok) {
+          const ordData = await ordersRes.json();
+          const hasErr = Boolean(ordData.error);
+          const list = Array.isArray(ordData.orders) ? ordData.orders : [];
+          updateStatsFromOrders(list, !hasErr);
         }
       } catch (err) {
         console.error("Initialization error:", err);
@@ -58,7 +109,7 @@ export default function AdminPage() {
     }
 
     init();
-  }, [router]);
+  }, [router, updateStatsFromOrders]);
 
   // Handle Save
   const handleSave = async () => {
@@ -70,15 +121,16 @@ export default function AdminPage() {
         body: JSON.stringify(content),
       });
 
+      const data = await res.json();
       if (res.ok) {
         setHasUnsavedChanges(false);
         await refreshContent();
-        alert("Bütün dəyişikliklər uğurla saxlanıldı və saytda aktivləşdirildi! (Все изменения сохранены)");
+        showToast("success", "Bütün dəyişikliklər Supabase bazasında uğurla saxlanıldı!");
       } else {
-        alert("Dəyişiklikləri saxlamaq mümkün olmadı.");
+        showToast("error", data.error || "Dəyişiklikləri saxlamaq mümkün olmadı.");
       }
     } catch {
-      alert("Xəta baş verdi. Zəhmət olmasa yenidən cəhd edin.");
+      showToast("error", "Bağlantı xətası baş verdi. Zəhmət olmasa yenidən cəhd edin.");
     } finally {
       setIsSaving(false);
     }
@@ -106,35 +158,36 @@ export default function AdminPage() {
         body: JSON.stringify({ action: "reset" }),
       });
 
+      const data = await res.json();
       if (res.ok) {
-        const data = await res.json();
         setContent(data.content);
         setHasUnsavedChanges(false);
         await refreshContent();
-        alert("Zavod parametrləri uğurla bərpa olundu!");
+        showToast("success", "Zavod parametrləri uğurla bərpa olundu!");
+      } else {
+        showToast("error", data.error || "Sıfırlama zamanı xəta baş verdi.");
       }
     } catch {
-      alert("Sıfırlama zamanı xəta baş verdi.");
+      showToast("error", "Sıfırlama zamanı xəta baş verdi.");
     }
   };
 
-  // Tab titles
   const tabTitles: Record<AdminTab, { title: string; subtitle: string }> = {
     dashboard: {
       title: "İcmal Paneli",
-      subtitle: "Saytın ümumi statistikası və sürətli əməliyyatlar",
+      subtitle: "Saytın ümumi statistikası, sifarişlər və sürətli əməliyyatlar",
     },
     products: {
       title: "Məhsullar Kataloqu",
-      subtitle: "Karton qutular, stəkanlar və digər qablaşdırma çeşidləri",
+      subtitle: "Məhsullar, ölçülər üzrə qiymətlər, SKU kodları və stok idarəetməsi",
     },
     orders: {
       title: "Müştəri Sifarişləri",
       subtitle: "Supabase bazasında saxlanılan sifarişlər və status idarəetməsi",
     },
     contacts: {
-      title: "Əlaqə və Ünvan",
-      subtitle: "Telefon nömrələri, WhatsApp, iş qrafiki və xəritə koordinatları",
+      title: "Əlaqə, Ünvan və Footer",
+      subtitle: "Telefon nömrələri, WhatsApp, xəritə koordinatları və alt hissə mətnləri",
     },
     hero: {
       title: "Əsas Başlıqlar (Hero)",
@@ -142,7 +195,7 @@ export default function AdminPage() {
     },
     calculator: {
       title: "Qiymət Kalkulyatoru",
-      subtitle: "Baza tariflər, minimum tirajlar və loqo çapı qiymətləri",
+      subtitle: "Real məhsullar ilə sinxron loqo çapı əlavə qiymətləri və qeyd mətni",
     },
     branding: {
       title: "Brendinq və İstehsal",
@@ -158,7 +211,7 @@ export default function AdminPage() {
     },
     media: {
       title: "Media Qalereyası",
-      subtitle: "Şəkillərin yüklənməsi və idarə edilməsi",
+      subtitle: "Supabase Storage və kataloq şəkillərinin idarə edilməsi",
     },
     settings: {
       title: "Tənzimləmələr və Backup",
@@ -184,6 +237,7 @@ export default function AdminPage() {
         currentTab={currentTab}
         onSelectTab={setCurrentTab}
         productsCount={content.products?.length || 0}
+        pendingOrdersCount={ordersStats.pending}
         isOpenMobile={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
       />
@@ -202,10 +256,38 @@ export default function AdminPage() {
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 
+        {/* Non-blocking Toast Banner */}
+        {toast && (
+          <div className="fixed bottom-5 right-5 z-[90] max-w-md animate-in fade-in slide-in-from-bottom-3 duration-200">
+            <div
+              className={`flex items-start gap-3 p-4 rounded-2xl shadow-2xl border-2 ${
+                toast.type === "success"
+                  ? "bg-[#1E2B3A] text-white border-[#1FA65D]"
+                  : "bg-red-950 text-white border-red-400"
+              }`}
+            >
+              {toast.type === "success" ? (
+                <CheckCircle2 className="w-5 h-5 text-[#1FA65D] shrink-0 mt-0.5" />
+              ) : (
+                <AlertTriangle className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
+              )}
+              <p className="text-xs font-bold leading-relaxed flex-1">{toast.text}</p>
+              <button
+                type="button"
+                onClick={() => setToast(null)}
+                className="text-slate-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
         <main className="flex-1 p-4 sm:p-8 overflow-y-auto">
           {currentTab === "dashboard" && (
             <DashboardTab
               content={content}
+              ordersStats={ordersStats}
               onNavigate={(tab) => setCurrentTab(tab)}
             />
           )}
@@ -221,14 +303,21 @@ export default function AdminPage() {
             />
           )}
 
-          {currentTab === "orders" && <OrdersTab />}
+          {currentTab === "orders" && (
+            <OrdersTab onOrdersUpdated={(list) => updateStatsFromOrders(list, true)} />
+          )}
 
           {currentTab === "contacts" && (
             <ContactsTab
               contacts={content.contacts}
+              footer={content.footer}
               editLang={editLang}
               onUpdateContacts={(contacts) => {
                 setContent({ ...content, contacts });
+                setHasUnsavedChanges(true);
+              }}
+              onUpdateFooter={(footer) => {
+                setContent({ ...content, footer });
                 setHasUnsavedChanges(true);
               }}
             />
@@ -248,11 +337,13 @@ export default function AdminPage() {
           {currentTab === "calculator" && (
             <CalculatorTab
               calculator={content.calculator}
+              products={content.products || []}
               editLang={editLang}
               onUpdateCalculator={(calc) => {
                 setContent({ ...content, calculator: calc });
                 setHasUnsavedChanges(true);
               }}
+              onGoToProducts={() => setCurrentTab("products")}
             />
           )}
 
@@ -306,4 +397,3 @@ export default function AdminPage() {
     </div>
   );
 }
-

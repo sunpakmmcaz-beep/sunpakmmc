@@ -130,12 +130,9 @@ export default function AdminLoginPage() {
           </form>
 
           <div className="mt-6 pt-5 border-t border-slate-100 text-center">
-            <div className="text-[11px] text-slate-400">
-              İlkin giriş: istifadəçi: <code className="text-[#2B3A4E] font-bold">admin</code> · şifrə: <code className="text-[#2B3A4E] font-bold">sunpak2026!</code>
-            </div>
             <a
               href="/"
-              className="inline-block mt-3 text-xs font-bold text-slate-500 hover:text-[#2B3A4E] transition-colors"
+              className="inline-block text-xs font-bold text-slate-500 hover:text-[#2B3A4E] transition-colors"
             >
               ← Əsas səhifəyə qayıt (На главную)
             </a>

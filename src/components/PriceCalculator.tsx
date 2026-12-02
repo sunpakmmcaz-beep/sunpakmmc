@@ -157,20 +157,27 @@ export function PriceCalculator() {
   else if (quantity >= 5000) discount = 0.93;
   else if (quantity >= 3000) discount = 0.97;
 
-  // Logo surcharge calculation synced with product configuration
+  const printOptions =
+    content.calculator?.printOptions && content.calculator.printOptions.length >= 4
+      ? content.calculator.printOptions
+      : [
+          { id: "no-logo", name: { az: titles.plain, en: titles.plain, ru: titles.plain }, surcharge: 0 },
+          { id: "1-color", name: { az: titles.oneColor, en: titles.oneColor, ru: titles.oneColor }, surcharge: 0.018 },
+          { id: "2-color", name: { az: titles.twoColor, en: titles.twoColor, ru: titles.twoColor }, surcharge: 0.026 },
+          { id: "full-color", name: { az: titles.cmyk, en: titles.cmyk, ru: titles.cmyk }, surcharge: 0.04 },
+        ];
+
+  const selectedPrintOpt = printOptions[colorsCount] || printOptions[0];
+  const oneColorBaseSurcharge = Number(printOptions[1]?.surcharge || 0);
+
+  // Logo surcharge calculation synced with Admin Calculator printOptions & product configuration
   let logoCost = 0;
-  if (currentProduct.customLogo) {
+  if (currentProduct.customLogo && selectedPrintOpt) {
+    const rawSurcharge = Number(selectedPrintOpt.surcharge || 0);
     if (currentProduct.priceIncludesLogo) {
-      logoCost = colorsCount === 2 ? 0.01 : colorsCount === 3 ? 0.025 : 0;
+      logoCost = colorsCount <= 1 ? 0 : Math.max(0, rawSurcharge - oneColorBaseSurcharge);
     } else {
-      logoCost =
-        colorsCount === 1
-          ? 0.015
-          : colorsCount === 2
-          ? 0.025
-          : colorsCount === 3
-          ? 0.04
-          : 0;
+      logoCost = colorsCount === 0 ? 0 : rawSurcharge;
     }
   }
 
@@ -191,13 +198,7 @@ export function PriceCalculator() {
     const productName = currentProduct.title[language] || currentProduct.title.az;
     const printDesc = !currentProduct.customLogo
       ? titles.plain
-      : colorsCount === 0
-      ? titles.plain
-      : colorsCount === 1
-      ? titles.oneColor
-      : colorsCount === 2
-      ? titles.twoColor
-      : titles.cmyk;
+      : selectedPrintOpt?.name?.[language] || selectedPrintOpt?.name?.az || titles.plain;
 
     const message = [
       `Salam SUNPAK MMC! Saytdakı kalkulyatordan hesablama apardım:`,
@@ -417,23 +418,18 @@ export function PriceCalculator() {
                     </div>
                   )}
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-2.5">
-                    {[
-                      { value: 0, label: titles.plain },
-                      { value: 1, label: titles.oneColor },
-                      { value: 2, label: titles.twoColor },
-                      { value: 3, label: titles.cmyk },
-                    ].map((opt) => (
+                    {printOptions.slice(0, 4).map((opt, idx) => (
                       <button
-                        key={opt.value}
+                        key={opt.id || idx}
                         type="button"
-                        onClick={() => setColorsCount(opt.value)}
+                        onClick={() => setColorsCount(idx)}
                         className={`py-3 px-2 rounded-xl text-sm font-black transition-all border-2 cursor-pointer flex items-center justify-center text-center min-h-[48px] shadow-2xs active:scale-95 ${
-                          colorsCount === opt.value
+                          colorsCount === idx
                             ? "bg-[#2B3A4E] text-[#E5A83B] border-[#2B3A4E] shadow-sm scale-[1.02]"
                             : "bg-[#FAF8F5] text-[#2B3A4E] border-[#EAE2D5] hover:border-[#E5A83B] hover:bg-[#FAF3E3]"
                         }`}
                       >
-                        {opt.label}
+                        {opt.name?.[language] || opt.name?.az}
                       </button>
                     ))}
                   </div>

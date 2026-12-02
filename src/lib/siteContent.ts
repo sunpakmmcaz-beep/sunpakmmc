@@ -61,15 +61,23 @@ export async function getSiteContent(): Promise<SiteContent> {
   return cachedContent;
 }
 
+export async function getPublicSiteContent(): Promise<Omit<SiteContent, "adminPassword">> {
+  const full = await getSiteContent();
+  const { adminPassword: _omit, ...safeContent } = full;
+  return safeContent;
+}
+
 export async function saveSiteContent(newContent: Partial<SiteContent>): Promise<SiteContent> {
   const current = await getSiteContent();
+  const { adminPassword: _dropNew, ...safeNew } = newContent;
+  const { adminPassword: _dropCurr, ...safeCurrent } = current;
   const merged: SiteContent = {
-    ...current,
-    ...newContent,
+    ...safeCurrent,
+    ...safeNew,
     updatedAt: new Date().toISOString(),
   };
 
-  // 1. Save to Supabase Postgres (site_content table)
+  // 1. Save to Supabase Postgres (site_content table) — fail loudly if configured & fails
   const supabase = getSupabaseAdminClient();
   if (supabase) {
     const { error } = await supabase.from("site_content").upsert(
@@ -81,7 +89,9 @@ export async function saveSiteContent(newContent: Partial<SiteContent>): Promise
       { onConflict: "id" }
     );
     if (error) {
-      console.warn("Supabase site_content save error:", error.message);
+      throw new Error(
+        `Supabase bazasına yazmaq mümkün olmadı (${error.message}). Zəhmət olmasa supabase/schema.sql skriptini Supabase SQL Editor-da icra edin.`
+      );
     }
   }
 
@@ -92,8 +102,8 @@ export async function saveSiteContent(newContent: Partial<SiteContent>): Promise
       fs.mkdirSync(dir, { recursive: true });
     }
     fs.writeFileSync(LOCAL_DATA_PATH, JSON.stringify(merged, null, 2), "utf-8");
-  } catch (err) {
-    console.warn("Local disk write error (expected on serverless):", err);
+  } catch {
+    // Expected on read-only serverless filesystems
   }
 
   cachedContent = merged;
