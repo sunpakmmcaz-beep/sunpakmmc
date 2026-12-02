@@ -152,77 +152,88 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
         </div>
       </nav>
 
-      {/* 2. Category Hero Section (Fibonacci padding py-[34px] lg:py-[55px]) */}
-      <section className="bg-gradient-to-b from-white to-[#FAF8F5] border-b border-[#EAE2D5] px-[21px] sm:px-[34px] py-[34px] lg:py-[55px]">
-        <div className="max-w-7xl mx-auto space-y-[21px]">
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-[21px]">
-            {/* Left: Icon, Title, Description */}
-            <div className="flex items-start gap-[21px] max-w-3xl">
-              <div className="w-[55px] h-[55px] sm:w-[68px] sm:h-[68px] rounded-[21px] bg-[#2B3A4E] text-[#E5A83B] flex items-center justify-center shrink-0 shadow-md">
-                <IconComponent className="w-7 h-7 sm:w-8 sm:h-8" />
-              </div>
-
-              <div className="space-y-[8px]">
-                <div className="flex flex-wrap items-center gap-[8px]">
-                  <span className="px-[13px] py-[3px] rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-[11px] font-extrabold uppercase tracking-wider">
-                    {currentCategory.badge[language]}
-                  </span>
-                  <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-[10px] py-[3px] rounded-full">
-                    {tLocal.qualityBadge}
-                  </span>
+      {/* Mobile-first flex container: Products appear BEFORE Category Hero & Switcher on mobile */}
+      <div className="flex flex-col">
+        {/* 2. Category Hero Section & Switcher Tabs (order-2 on mobile, order-1 on desktop) */}
+        <section className="order-2 md:order-1 bg-gradient-to-b from-white to-[#FAF8F5] border-t md:border-t-0 md:border-b border-[#EAE2D5] px-[21px] sm:px-[34px] py-[34px] lg:py-[55px]">
+          <div className="max-w-7xl mx-auto space-y-[21px]">
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-[21px]">
+              {/* Left: Icon, Title, Description */}
+              <div className="flex items-start gap-[21px] max-w-3xl">
+                <div className="w-[55px] h-[55px] sm:w-[68px] sm:h-[68px] rounded-[21px] bg-[#2B3A4E] text-[#E5A83B] flex items-center justify-center shrink-0 shadow-md">
+                  <IconComponent className="w-7 h-7 sm:w-8 sm:h-8" />
                 </div>
 
-                <h1 className="text-[26px] sm:text-[34px] lg:text-[42px] font-black text-[#2B3A4E] leading-tight tracking-tight">
-                  {currentCategory.name[language]}
-                </h1>
+                <div className="space-y-[8px]">
+                  <div className="flex flex-wrap items-center gap-[8px]">
+                    <span className="px-[13px] py-[3px] rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-[11px] font-extrabold uppercase tracking-wider">
+                      {currentCategory.badge[language]}
+                    </span>
+                    <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-[10px] py-[3px] rounded-full">
+                      {tLocal.qualityBadge}
+                    </span>
+                  </div>
 
-                <p className="text-[14px] sm:text-[16px] text-[#5A6E82] leading-relaxed">
-                  {currentCategory.description[language]}
-                </p>
+                  <h1 className="text-[26px] sm:text-[34px] lg:text-[42px] font-black text-[#2B3A4E] leading-tight tracking-tight">
+                    {currentCategory.name[language]}
+                  </h1>
+
+                  <p className="text-[14px] sm:text-[16px] text-[#5A6E82] leading-relaxed">
+                    {currentCategory.description[language]}
+                  </p>
+                </div>
+              </div>
+
+              {/* Right: Quick WhatsApp Inquiry CTA Button */}
+              <div className="shrink-0 flex items-center">
+                <button
+                  type="button"
+                  onClick={handleWhatsAppCategoryOrder}
+                  className="w-full sm:w-auto h-[50px] inline-flex items-center justify-center gap-[8px] bg-[#1FA65D] hover:bg-[#178C4D] text-white font-extrabold text-[14px] px-[21px] rounded-[13px] shadow-md transition-all cursor-pointer active:scale-[0.99]"
+                >
+                  <WhatsAppIcon className="w-4.5 h-4.5 fill-current" />
+                  <span>{tLocal.whatsappOrder}</span>
+                </button>
               </div>
             </div>
 
-            {/* Right: Quick WhatsApp Inquiry CTA Button */}
-            <div className="shrink-0 flex items-center">
-              <button
-                type="button"
-                onClick={handleWhatsAppCategoryOrder}
-                className="w-full sm:w-auto h-[50px] inline-flex items-center justify-center gap-[8px] bg-[#1FA65D] hover:bg-[#178C4D] text-white font-extrabold text-[14px] px-[21px] rounded-[13px] shadow-md transition-all cursor-pointer active:scale-[0.99]"
-              >
-                <WhatsAppIcon className="w-4.5 h-4.5 fill-current" />
-                <span>{tLocal.whatsappOrder}</span>
-              </button>
+            {/* Category Switcher Tabs (Fibonacci rhythm, multi-row flex-wrap, no horizontal scroll) */}
+            <div className="pt-[13px] border-t border-[#EAE2D5]">
+              <div className="flex flex-wrap items-center gap-[8px]">
+                {CATEGORIES_CATALOG.map((cat) => {
+                  const isActive = cat.id === currentCategory.id;
+                  const CatIcon = ICON_MAP[cat.iconName] || LayoutGrid;
+                  return (
+                    <Link
+                      key={cat.id}
+                      href={cat.id === "all" ? "/categories/all" : `/categories/${cat.id}`}
+                      className={`inline-flex items-center gap-[8px] px-[16px] h-[42px] rounded-[13px] text-[13px] font-extrabold whitespace-nowrap transition-all cursor-pointer border select-none shrink-0 ${
+                        isActive
+                          ? "bg-[#2B3A4E] text-[#E5A83B] border-[#2B3A4E] shadow-sm scale-[1.02]"
+                          : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:bg-[#FAF3E3] hover:border-[#E5A83B]"
+                      }`}
+                    >
+                      <CatIcon className={`w-4 h-4 ${isActive ? "text-[#E5A83B]" : "text-[#C88D25]"}`} />
+                      <span>{cat.name[language]}</span>
+                    </Link>
+                  );
+                })}
+              </div>
             </div>
           </div>
+        </section>
 
-          {/* Category Switcher Tabs (Fibonacci rhythm, multi-row flex-wrap, no horizontal scroll) */}
-          <div className="pt-[13px] border-t border-[#EAE2D5]">
-            <div className="flex flex-wrap items-center gap-[8px]">
-              {CATEGORIES_CATALOG.map((cat) => {
-                const isActive = cat.id === currentCategory.id;
-                const CatIcon = ICON_MAP[cat.iconName] || LayoutGrid;
-                return (
-                  <Link
-                    key={cat.id}
-                    href={cat.id === "all" ? "/categories/all" : `/categories/${cat.id}`}
-                    className={`inline-flex items-center gap-[8px] px-[16px] h-[42px] rounded-[13px] text-[13px] font-extrabold whitespace-nowrap transition-all cursor-pointer border select-none shrink-0 ${
-                      isActive
-                        ? "bg-[#2B3A4E] text-[#E5A83B] border-[#2B3A4E] shadow-sm scale-[1.02]"
-                        : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:bg-[#FAF3E3] hover:border-[#E5A83B]"
-                    }`}
-                  >
-                    <CatIcon className={`w-4 h-4 ${isActive ? "text-[#E5A83B]" : "text-[#C88D25]"}`} />
-                    <span>{cat.name[language]}</span>
-                  </Link>
-                );
-              })}
-            </div>
+        {/* 3. Product Catalog Grid Section (order-1 on mobile so products show first, order-2 on desktop) */}
+        <section className="order-1 md:order-2 max-w-7xl w-full mx-auto px-[21px] sm:px-[34px] py-[21px] sm:py-[55px] space-y-[21px] sm:space-y-[34px]">
+          {/* Compact Category Title Bar (mobile only, since Hero & Category Switcher sit below products on mobile) */}
+          <div className="flex items-center justify-between gap-2 md:hidden">
+            <span className="text-[20px] font-black text-[#2B3A4E] leading-tight">
+              {currentCategory.name[language]}
+            </span>
+            <span className="px-[10px] py-[3px] rounded-full bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40 text-[10px] font-extrabold uppercase tracking-wider shrink-0">
+              {currentCategory.badge[language]}
+            </span>
           </div>
-        </div>
-      </section>
-
-      {/* 3. Product Catalog Grid Section (Fibonacci: py-[34px] sm:py-[55px]) */}
-      <section className="max-w-7xl mx-auto px-[21px] sm:px-[34px] py-[34px] sm:py-[55px] space-y-[34px]">
         {/* Controls Bar: Search & Count */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-[13px] bg-white p-[13px] sm:p-[16px] rounded-[21px] border border-[#EAE2D5] shadow-xs">
           <div className="text-[14px] font-bold text-[#2B3A4E] flex items-center gap-[8px]">
@@ -283,8 +294,10 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
             </div>
           </div>
         )}
+      </section>
 
-        {/* 4. Bottom B2B Consultation Banner (Fibonacci: p-[21px] sm:p-[34px], rounded-[21px]) */}
+      {/* 4. Bottom B2B Consultation Banner (order-3 on both mobile & desktop) */}
+      <section className="order-3 max-w-7xl w-full mx-auto px-[21px] sm:px-[34px] py-[21px] sm:pb-[55px]">
         <div className="bg-[#1E2B3A] text-white rounded-[21px] sm:rounded-[34px] p-[21px] sm:p-[34px] shadow-xl border-2 border-[#E5A83B] flex flex-col lg:flex-row items-center justify-between gap-[21px]">
           <div className="space-y-[8px] max-w-2xl text-center lg:text-left">
             <div className="inline-flex items-center gap-1.5 px-[13px] py-[3px] rounded-full bg-[#FAF3E3]/15 text-[#E5A83B] border border-[#E5A83B]/30 text-[11px] font-extrabold uppercase tracking-wider">
@@ -319,6 +332,7 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 }
