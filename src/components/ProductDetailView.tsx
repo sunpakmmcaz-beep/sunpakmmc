@@ -43,11 +43,12 @@ interface ProductDetailViewProps {
 }
 
 export function ProductDetailView({
-  product,
+  product: initialProduct,
   relatedProducts,
 }: ProductDetailViewProps) {
   const { language, t } = useLanguage();
-  const { content } = useSiteData();
+  const { content, products } = useSiteData();
+  const product = products.find((p) => p.id === initialProduct.id) || initialProduct;
   const { addItem, isWishlisted, toggleWishlist } = useCart();
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0] || "");
   const [quantity, setQuantity] = useState<number>(1);
@@ -528,7 +529,7 @@ export function ProductDetailView({
                       {t.productDetail.minOrderLabel}
                     </dt>
                     <dd className="font-extrabold text-[#2B3A4E] text-base sm:text-sm mt-0.5">
-                      {t.productDetail.minOrderValue}
+                      {product.minOrder ? `${product.minOrder.toLocaleString()} (${unitText})` : t.productDetail.minOrderValue}
                     </dd>
                   </div>
 

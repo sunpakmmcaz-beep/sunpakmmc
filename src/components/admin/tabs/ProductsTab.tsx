@@ -989,6 +989,104 @@ export function ProductsTab({
                 </div>
               </div>
 
+              {/* Technical Specs / Characteristics Editor */}
+              <div className="pt-3 border-t border-[#EAE2D5] space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h4 className="text-xs font-black uppercase tracking-wider text-[#2B3A4E]">
+                      Texniki Xüsusiyyətlər (Характеристики)
+                    </h4>
+                    <p className="text-[11px] text-slate-500">
+                      Məsələn: Diametr — 6 mm, Uzunluq — 260 mm, Qutuda — 500 ədəd ({editLang.toUpperCase()}).
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setEditingProduct({
+                        ...editingProduct,
+                        specs: [
+                          ...(editingProduct.specs || []),
+                          {
+                            label: { az: "", ru: "", en: "" },
+                            value: { az: "", ru: "", en: "" },
+                          },
+                        ],
+                      })
+                    }
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#FAF3E3] hover:bg-[#E5A83B]/20 border border-[#E5A83B]/40 text-xs font-extrabold text-[#2B3A4E] cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                    <span>Xüsusiyyət əlavə et</span>
+                  </button>
+                </div>
+
+                {(editingProduct.specs || []).length > 0 && (
+                  <div className="space-y-2">
+                    {(editingProduct.specs || []).map((spec, sIdx) => (
+                      <div
+                        key={sIdx}
+                        className="grid grid-cols-1 sm:grid-cols-11 gap-2 items-center p-2.5 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5]"
+                      >
+                        <input
+                          type="text"
+                          value={spec.label?.[editLang] || ""}
+                          placeholder={`Parametr (${editLang.toUpperCase()})`}
+                          onChange={(e) => {
+                            const nextSpecs = [...(editingProduct.specs || [])];
+                            nextSpecs[sIdx] = {
+                              ...nextSpecs[sIdx],
+                              label: {
+                                az: nextSpecs[sIdx]?.label?.az || "",
+                                ru: nextSpecs[sIdx]?.label?.ru || "",
+                                en: nextSpecs[sIdx]?.label?.en || "",
+                                [editLang]: e.target.value,
+                              },
+                            };
+                            setEditingProduct({ ...editingProduct, specs: nextSpecs });
+                          }}
+                          className="sm:col-span-5 px-2.5 py-1.5 rounded-lg bg-white border border-[#EAE2D5] text-xs font-bold text-[#2B3A4E]"
+                        />
+                        <input
+                          type="text"
+                          value={spec.value?.[editLang] || ""}
+                          placeholder={`Dəyər (${editLang.toUpperCase()})`}
+                          onChange={(e) => {
+                            const nextSpecs = [...(editingProduct.specs || [])];
+                            nextSpecs[sIdx] = {
+                              ...nextSpecs[sIdx],
+                              value: {
+                                az: nextSpecs[sIdx]?.value?.az || "",
+                                ru: nextSpecs[sIdx]?.value?.ru || "",
+                                en: nextSpecs[sIdx]?.value?.en || "",
+                                [editLang]: e.target.value,
+                              },
+                            };
+                            setEditingProduct({ ...editingProduct, specs: nextSpecs });
+                          }}
+                          className="sm:col-span-5 px-2.5 py-1.5 rounded-lg bg-white border border-[#EAE2D5] text-xs text-[#2B3A4E]"
+                        />
+                        <div className="sm:col-span-1 flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setEditingProduct({
+                                ...editingProduct,
+                                specs: (editingProduct.specs || []).filter((_, i) => i !== sIdx),
+                              })
+                            }
+                            className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 cursor-pointer"
+                            title="Sil"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               {/* Buttons */}
               <div className="pt-4 border-t border-[#EAE2D5] flex items-center justify-end gap-3">
                 <button

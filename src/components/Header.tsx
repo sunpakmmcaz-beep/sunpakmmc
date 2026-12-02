@@ -29,7 +29,7 @@ import { FlagIcon } from "@/components/icons/FlagIcons";
 import { useSiteData } from "@/context/SiteDataContext";
 import { useCart } from "@/context/CartContext";
 import { useUser } from "@/context/UserContext";
-import { products, ProductItem } from "@/data/products";
+import { ProductItem } from "@/data/products";
 
 const LANGUAGES: { code: Language; label: string; full: string; flag: string }[] = [
   { code: "az", label: "AZ", full: "Azərbaycan", flag: "🇦🇿" },
@@ -77,7 +77,7 @@ const CATEGORIES_LIST = [
 
 export function Header() {
   const { language, setLanguage, t } = useLanguage();
-  const { content } = useSiteData();
+  const { content, products } = useSiteData();
   const { totalItems, totalAmount, setIsCartOpen, wishlist, setIsWishlistOpen } = useCart();
   const { user, openAuthModal } = useUser();
 
@@ -124,7 +124,7 @@ export function Header() {
         p.description[language].toLowerCase().includes(q)
     );
     setSearchResults(matches.slice(0, 5));
-  }, [searchQuery, language]);
+  }, [searchQuery, language, products]);
 
   // Click outside to close search, language, and category dropdowns
   useEffect(() => {
@@ -216,7 +216,7 @@ export function Header() {
               {searchResults.map((item) => (
                 <a
                   key={item.id}
-                  href={`/#product-${item.id}`}
+                  href={`/products/${item.id}`}
                   onClick={() => setSearchFocused(false)}
                   className="flex items-center gap-3 px-3 py-2.5 hover:bg-[#FAF8F5] transition-colors border-b border-[#F7F4EE] last:border-0"
                 >

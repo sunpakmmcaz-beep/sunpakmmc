@@ -1,10 +1,13 @@
 import React from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { products, getProductById } from "@/data/products";
+import { products as fallbackProducts } from "@/data/products";
+import { getSiteContent } from "@/lib/siteContent";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProductDetailView } from "@/components/ProductDetailView";
+
+export const dynamic = "force-dynamic";
 
 interface PageProps {
   params: Promise<{
@@ -12,17 +15,24 @@ interface PageProps {
   }>;
 }
 
-export async function generateStaticParams() {
-  return products.map((product) => ({
-    id: product.id,
-  }));
+async function getLiveProducts() {
+  try {
+    const content = await getSiteContent();
+    if (Array.isArray(content.products) && content.products.length > 0) {
+      return content.products;
+    }
+  } catch {
+    // fall back cleanly
+  }
+  return fallbackProducts;
 }
 
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
   const { id } = await params;
-  const product = getProductById(id);
+  const liveProducts = await getLiveProducts();
+  const product = liveProducts.find((p) => p.id === id);
 
   if (!product) {
     return {
@@ -50,18 +60,19 @@ export async function generateMetadata({
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const { id } = await params;
-  const product = getProductById(id);
+  const liveProducts = await getLiveProducts();
+  const product = liveProducts.find((p) => p.id === id);
 
   if (!product) {
     notFound();
   }
 
   // Find related products in the same category or fallback to other top products
-  let related = products.filter(
+  let related = liveProducts.filter(
     (p) => p.id !== product.id && p.category === product.category
   );
   if (related.length < 4) {
-    const extra = products.filter(
+    const extra = liveProducts.filter(
       (p) => p.id !== product.id && !related.some((r) => r.id === p.id)
     );
     related = [...related, ...extra].slice(0, 4);
@@ -70,13 +81,12 @@ export default async function ProductDetailPage({ params }: PageProps) {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
+    <div className="min-h-screen w-full min-w-0 overflow-x-clip flex flex-col bg-[#FAF8F5]">
       <Header />
-      <main className="flex-1">
+      <main className="flex-1 w-full min-w-0">
         <ProductDetailView product={product} relatedProducts={related} />
       </main>
       <Footer />
     </div>
   );
 }
-
