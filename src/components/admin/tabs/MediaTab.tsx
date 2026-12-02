@@ -1,19 +1,32 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Upload, Copy, Check, Image as ImageIcon, ExternalLink } from "lucide-react";
+
+const DEFAULT_MEDIA_URLS = [
+  "/images/products/hero-coffee-white.jpg",
+  "/images/products/hero-pizza-box.jpg",
+  "/images/products/hero-kraft-bag.jpg",
+  "/images/products/hero-cocktail-cup.jpg",
+  "/images/products/hero-burger-box.jpg",
+  "/images/products/hero-fries-box.jpg",
+];
 
 export function MediaTab() {
   const [copiedUrl, setCopiedUrl] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
-  const [uploadedList, setUploadedList] = useState<string[]>([
-    "/images/products/hero-coffee-white.jpg",
-    "/images/products/hero-pizza-box.jpg",
-    "/images/products/hero-kraft-bag.jpg",
-    "/images/products/hero-cocktail-cup.jpg",
-    "/images/products/hero-burger-box.jpg",
-    "/images/products/hero-fries-box.jpg",
-  ]);
+  const [uploadedList, setUploadedList] = useState<string[]>(DEFAULT_MEDIA_URLS);
+
+  useEffect(() => {
+    fetch("/api/admin/upload")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && Array.isArray(data.urls) && data.urls.length > 0) {
+          setUploadedList(Array.from(new Set([...data.urls, ...DEFAULT_MEDIA_URLS])));
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];

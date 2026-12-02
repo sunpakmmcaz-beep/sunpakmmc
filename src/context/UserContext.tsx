@@ -1,6 +1,7 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { getSupabaseBrowserClient } from "@/lib/supabase";
 
 export interface UserProfile {
   id: string;
@@ -32,6 +33,11 @@ export interface UserOrder {
   customerPhone: string;
 }
 
+interface AuthResult {
+  success: boolean;
+  error?: string;
+}
+
 interface UserContextType {
   user: UserProfile | null;
   orders: UserOrder[];
@@ -39,7 +45,7 @@ interface UserContextType {
   authModalTab: "login" | "register" | "profile";
   openAuthModal: (tab?: "login" | "register" | "profile") => void;
   closeAuthModal: () => void;
-  login: (emailOrPhone: string, password?: string) => { success: boolean; error?: string };
+  login: (emailOrPhone: string, password?: string) => Promise<AuthResult>;
   register: (data: {
     name: string;
     phone: string;
@@ -47,14 +53,17 @@ interface UserContextType {
     password?: string;
     company?: string;
     address?: string;
-  }) => { success: boolean; error?: string };
-  logout: () => void;
+  }) => Promise<AuthResult>;
+  logout: () => Promise<void>;
   updateProfile: (data: Partial<UserProfile>) => void;
   addOrder: (orderData: {
+    orderCode?: string;
     items: OrderItemSummary[];
     totalAmount: number;
     shippingAddress: string;
+    deliveryMethod?: "delivery" | "pickup";
     paymentMethod: string;
+    notes?: string;
     customerName: string;
     customerPhone: string;
   }) => UserOrder;
@@ -71,23 +80,67 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalTab, setAuthModalTab] = useState<"login" | "register" | "profile">("login");
 
-  // Load user and orders from localStorage on mount
-  useEffect(() => {
+  const loadAuthenticatedData = useCallback(async (accessToken: string) => {
     try {
-      const savedUser = localStorage.getItem(USER_STORAGE_KEY);
-      if (savedUser) {
-        setUser(JSON.parse(savedUser));
+      const [profRes, ordRes] = await Promise.all([
+        fetch("/api/customer/profile", {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        }),
+        fetch("/api/orders", {
+          headers: { Authorization: `Bearer ${accessToken}` },
+        }),
+      ]);
+
+      if (profRes.ok) {
+        const profData = await profRes.json();
+        if (profData?.profile) {
+          setUser(profData.profile);
+        }
       }
-      const savedOrders = localStorage.getItem(ORDERS_STORAGE_KEY);
-      if (savedOrders) {
-        setOrders(JSON.parse(savedOrders));
+
+      if (ordRes.ok) {
+        const ordData = await ordRes.json();
+        if (Array.isArray(ordData?.orders)) {
+          setOrders(ordData.orders);
+        }
       }
-    } catch (e) {
-      console.warn("User storage load error:", e);
+    } catch (err) {
+      console.warn("Supabase customer sync error:", err);
     }
   }, []);
 
-  // Sync user changes to localStorage
+  // Load cached local data and bind Supabase Auth session
+  useEffect(() => {
+    try {
+      const savedUser = localStorage.getItem(USER_STORAGE_KEY);
+      if (savedUser) setUser(JSON.parse(savedUser));
+      const savedOrders = localStorage.getItem(ORDERS_STORAGE_KEY);
+      if (savedOrders) setOrders(JSON.parse(savedOrders));
+    } catch (e) {
+      console.warn("User storage load error:", e);
+    }
+
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) return;
+
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session?.access_token) {
+        loadAuthenticatedData(data.session.access_token);
+      }
+    });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (session?.access_token) {
+        loadAuthenticatedData(session.access_token);
+      }
+    });
+
+    return () => {
+      listener.subscription.unsubscribe();
+    };
+  }, [loadAuthenticatedData]);
+
+  // Sync user cache to localStorage
   useEffect(() => {
     try {
       if (user) {
@@ -100,7 +153,7 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     }
   }, [user]);
 
-  // Sync orders to localStorage
+  // Sync orders cache to localStorage
   useEffect(() => {
     try {
       localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
@@ -122,99 +175,150 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     setIsAuthModalOpen(false);
   };
 
-  const login = (emailOrPhone: string, _password?: string) => {
+  const login = async (emailOrPhone: string, password?: string): Promise<AuthResult> => {
     const cleanIdentifier = emailOrPhone.trim();
+    const pwd = password || "";
     if (!cleanIdentifier) {
       return { success: false, error: "Zəhmət olmasa telefon nömrəsi və ya email daxil edin" };
     }
+    if (!pwd) {
+      return { success: false, error: "Zəhmət olmasa şifrənizi daxil edin" };
+    }
 
-    // Check if there is an existing registered user or create a session
-    let existingProfile: UserProfile | null = null;
+    const supabase = getSupabaseBrowserClient();
+    if (!supabase) {
+      return { success: false, error: "Sistem bağlantısı aktiv deyil" };
+    }
+
     try {
-      const savedUser = localStorage.getItem(USER_STORAGE_KEY);
-      if (savedUser) {
-        const parsed = JSON.parse(savedUser);
-        if (
-          parsed.email.toLowerCase() === cleanIdentifier.toLowerCase() ||
-          parsed.phone.replace(/\s+/g, "") === cleanIdentifier.replace(/\s+/g, "")
-        ) {
-          existingProfile = parsed;
-        }
+      const resolveRes = await fetch("/api/customer/resolve-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ identifier: cleanIdentifier }),
+      });
+      const resolved = await resolveRes.json();
+      const loginEmail = resolved.email || cleanIdentifier;
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: loginEmail,
+        password: pwd,
+      });
+
+      if (error || !data.session) {
+        return {
+          success: false,
+          error: "Telefon nömrəsi/email və ya şifrə yanlışdır",
+        };
       }
-    } catch (e) {
-      console.warn(e);
-    }
 
-    if (!existingProfile) {
-      // Auto-detect or mock profile from login handle
-      existingProfile = {
-        id: `usr_${Date.now()}`,
-        name: cleanIdentifier.includes("@")
-          ? cleanIdentifier.split("@")[0]
-          : "Müştəri",
-        email: cleanIdentifier.includes("@") ? cleanIdentifier : `${cleanIdentifier.replace(/\D/g, "")}@sunpak.az`,
-        phone: cleanIdentifier.includes("@") ? "+994 50 123 45 67" : cleanIdentifier,
-        registeredAt: new Date().toISOString(),
-      };
+      await loadAuthenticatedData(data.session.access_token);
+      setAuthModalTab("profile");
+      return { success: true };
+    } catch {
+      return { success: false, error: "Giriş zamanı bağlantı xətası baş verdi" };
     }
-
-    setUser(existingProfile);
-    setAuthModalTab("profile");
-    return { success: true };
   };
 
-  const register = (data: {
+  const register = async (data: {
     name: string;
     phone: string;
     email: string;
     password?: string;
     company?: string;
     address?: string;
-  }) => {
+  }): Promise<AuthResult> => {
     if (!data.name.trim()) {
       return { success: false, error: "Zəhmət olmasa ad və soyadınızı daxil edin" };
     }
     if (!data.phone.trim()) {
       return { success: false, error: "Zəhmət olmasa əlaqə nömrənizi daxil edin" };
     }
+    if (!data.password || data.password.length < 6) {
+      return { success: false, error: "Şifrə ən azı 6 simvoldan ibarət olmalıdır" };
+    }
 
-    const newProfile: UserProfile = {
-      id: `usr_${Date.now()}`,
-      name: data.name.trim(),
-      phone: data.phone.trim(),
-      email: data.email.trim() || `${data.phone.replace(/\D/g, "")}@sunpak.az`,
-      company: data.company?.trim(),
-      address: data.address?.trim(),
-      city: "Bakı",
-      registeredAt: new Date().toISOString(),
-    };
+    try {
+      const res = await fetch("/api/customer/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      const result = await res.json();
 
-    setUser(newProfile);
-    setAuthModalTab("profile");
-    return { success: true };
+      if (!res.ok) {
+        return { success: false, error: result.error || "Qeydiyyat uğursuz oldu" };
+      }
+
+      const supabase = getSupabaseBrowserClient();
+      if (supabase && result.email) {
+        const { data: signed } = await supabase.auth.signInWithPassword({
+          email: result.email,
+          password: data.password,
+        });
+        if (signed.session?.access_token) {
+          await loadAuthenticatedData(signed.session.access_token);
+        }
+      }
+
+      if (result.profile) {
+        setUser(result.profile);
+      }
+      setAuthModalTab("profile");
+      return { success: true };
+    } catch {
+      return { success: false, error: "Qeydiyyat zamanı xəta baş verdi" };
+    }
   };
 
-  const logout = () => {
+  const logout = async () => {
+    const supabase = getSupabaseBrowserClient();
+    if (supabase) {
+      await supabase.auth.signOut().catch(() => {});
+    }
     setUser(null);
+    setOrders([]);
     setAuthModalTab("login");
     setIsAuthModalOpen(false);
   };
 
   const updateProfile = (data: Partial<UserProfile>) => {
     if (!user) return;
-    setUser({ ...user, ...data });
+    const updated = { ...user, ...data };
+    setUser(updated);
+
+    const supabase = getSupabaseBrowserClient();
+    if (supabase) {
+      supabase.auth.getSession().then(({ data: sessionData }) => {
+        const token = sessionData.session?.access_token;
+        if (!token) return;
+        fetch("/api/customer/profile", {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(data),
+        }).catch(() => {});
+      });
+    }
   };
 
   const addOrder = (orderData: {
+    orderCode?: string;
     items: OrderItemSummary[];
     totalAmount: number;
     shippingAddress: string;
+    deliveryMethod?: "delivery" | "pickup";
     paymentMethod: string;
+    notes?: string;
     customerName: string;
     customerPhone: string;
   }): UserOrder => {
+    const orderCode =
+      orderData.orderCode || `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
+
     const newOrder: UserOrder = {
-      id: `ORD-${Math.floor(100000 + Math.random() * 900000)}`,
+      id: orderCode,
       date: new Date().toLocaleDateString("az-AZ", {
         day: "2-digit",
         month: "2-digit",
@@ -232,6 +336,39 @@ export function UserProvider({ children }: { children: React.ReactNode }) {
     };
 
     setOrders((prev) => [newOrder, ...prev]);
+
+    // Persist to Supabase in background (attached to customer session if logged in)
+    const persistOrder = async () => {
+      try {
+        const supabase = getSupabaseBrowserClient();
+        const headers: Record<string, string> = { "Content-Type": "application/json" };
+        if (supabase) {
+          const { data } = await supabase.auth.getSession();
+          if (data.session?.access_token) {
+            headers.Authorization = `Bearer ${data.session.access_token}`;
+          }
+        }
+        await fetch("/api/orders", {
+          method: "POST",
+          headers,
+          body: JSON.stringify({
+            orderCode,
+            customerName: orderData.customerName,
+            customerPhone: orderData.customerPhone,
+            shippingAddress: orderData.shippingAddress,
+            deliveryMethod: orderData.deliveryMethod || "delivery",
+            paymentMethod: orderData.paymentMethod,
+            notes: orderData.notes,
+            items: orderData.items,
+            totalAmount: orderData.totalAmount,
+          }),
+        });
+      } catch (err) {
+        console.warn("Order persist warning:", err);
+      }
+    };
+    persistOrder();
+
     return newOrder;
   };
 
@@ -263,4 +400,3 @@ export function useUser() {
   }
   return context;
 }
-

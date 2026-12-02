@@ -4,6 +4,7 @@ import React from "react";
 import {
   LayoutDashboard,
   Package,
+  ShoppingBag,
   PhoneCall,
   Sparkles,
   Calculator,
@@ -19,6 +20,7 @@ import {
 export type AdminTab =
   | "dashboard"
   | "products"
+  | "orders"
   | "contacts"
   | "hero"
   | "calculator"
@@ -62,6 +64,12 @@ export function AdminSidebar({
       labelRu: "Товары и каталог",
       icon: Package,
       badge: productsCount,
+    },
+    {
+      id: "orders",
+      label: "Sifarişlər",
+      labelRu: "Заказы (Supabase)",
+      icon: ShoppingBag,
     },
     {
       id: "contacts",

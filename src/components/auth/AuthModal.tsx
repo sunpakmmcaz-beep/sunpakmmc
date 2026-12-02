@@ -50,6 +50,7 @@ export function AuthModal() {
   const [regAddress, setRegAddress] = useState("");
   const [regPassword, setRegPassword] = useState("");
   const [regError, setRegError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Edit profile states
   const [editName, setEditName] = useState(user?.name || "");
@@ -189,28 +190,38 @@ export function AuthModal() {
     },
   }[language];
 
-  const handleLoginSubmit = (e: React.FormEvent) => {
+  const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError("");
-    const res = login(loginIdentifier, loginPassword);
-    if (!res.success) {
-      setLoginError(res.error || "Giriş uğursuz oldu");
+    setIsSubmitting(true);
+    try {
+      const res = await login(loginIdentifier, loginPassword);
+      if (!res.success) {
+        setLoginError(res.error || "Giriş uğursuz oldu");
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
-  const handleRegisterSubmit = (e: React.FormEvent) => {
+  const handleRegisterSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setRegError("");
-    const res = register({
-      name: regName,
-      phone: regPhone,
-      email: regEmail,
-      company: regCompany,
-      address: regAddress,
-      password: regPassword,
-    });
-    if (!res.success) {
-      setRegError(res.error || "Qeydiyyat uğursuz oldu");
+    setIsSubmitting(true);
+    try {
+      const res = await register({
+        name: regName,
+        phone: regPhone,
+        email: regEmail,
+        company: regCompany,
+        address: regAddress,
+        password: regPassword,
+      });
+      if (!res.success) {
+        setRegError(res.error || "Qeydiyyat uğursuz oldu");
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -616,7 +627,9 @@ export function AuthModal() {
                     autoComplete="new-password"
                     value={regPassword}
                     onChange={(e) => setRegPassword(e.target.value)}
-                    placeholder="••••••••"
+                    placeholder="Minimum 6 simvol"
+                    minLength={6}
+                    required
                     className="w-full pl-[42px] pr-[16px] py-[10px] text-[14px] bg-[#FAF8F5] border border-[#EAE2D5] rounded-[13px] focus:bg-white focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none transition-all"
                   />
                 </div>
@@ -624,9 +637,10 @@ export function AuthModal() {
 
               <button
                 type="submit"
-                className="w-full h-[50px] bg-[#C93B2B] hover:bg-[#B02E20] text-white font-extrabold text-[15px] px-[21px] rounded-[13px] shadow-md transition-all cursor-pointer text-center mt-[8px] active:scale-[0.99]"
+                disabled={isSubmitting}
+                className="w-full h-[50px] bg-[#C93B2B] hover:bg-[#B02E20] disabled:opacity-60 text-white font-extrabold text-[15px] px-[21px] rounded-[13px] shadow-md transition-all cursor-pointer text-center mt-[8px] active:scale-[0.99]"
               >
-                {t.registerBtn}
+                {isSubmitting ? "..." : t.registerBtn}
               </button>
 
               <div className="text-center pt-[5px] text-[13px] text-[#5A6E82]">
@@ -684,6 +698,7 @@ export function AuthModal() {
                     value={loginPassword}
                     onChange={(e) => setLoginPassword(e.target.value)}
                     placeholder="••••••••"
+                    required
                     className="w-full pl-[42px] pr-[16px] py-[10px] text-[14px] bg-[#FAF8F5] border border-[#EAE2D5] rounded-[13px] focus:bg-white focus:border-[#C93B2B] focus:ring-1 focus:ring-[#C93B2B] outline-none transition-all"
                   />
                 </div>
@@ -691,9 +706,10 @@ export function AuthModal() {
 
               <button
                 type="submit"
-                className="w-full h-[50px] bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white font-extrabold text-[15px] px-[21px] rounded-[13px] shadow-md transition-all cursor-pointer text-center mt-[8px] active:scale-[0.99]"
+                disabled={isSubmitting}
+                className="w-full h-[50px] bg-[#1E2B3A] hover:bg-[#2B3A4E] disabled:opacity-60 text-white font-extrabold text-[15px] px-[21px] rounded-[13px] shadow-md transition-all cursor-pointer text-center mt-[8px] active:scale-[0.99]"
               >
-                {t.loginBtn}
+                {isSubmitting ? "..." : t.loginBtn}
               </button>
 
               <div className="text-center pt-[5px] text-[13px] text-[#5A6E82]">

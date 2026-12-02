@@ -188,12 +188,15 @@ export function CheckoutModal() {
     setOrderId(generatedId);
     setIsSuccess(true);
 
-    // Save to user orders history
+    // Save to user orders history & Supabase
     addOrder({
+      orderCode: generatedId,
       customerName: name,
       customerPhone: phone,
       shippingAddress: address || (deliveryMethod === "pickup" ? "Fabrikdən təhvil" : "-"),
+      deliveryMethod,
       paymentMethod: "Nağd / Köçürmə (Qaimə-faktura)",
+      notes,
       totalAmount,
       items: items.map((i) => ({
         title: i.title,

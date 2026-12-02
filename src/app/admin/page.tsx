@@ -16,6 +16,7 @@ import { AboutTab } from "@/components/admin/tabs/AboutTab";
 import { FaqsTab } from "@/components/admin/tabs/FaqsTab";
 import { MediaTab } from "@/components/admin/tabs/MediaTab";
 import { SettingsTab } from "@/components/admin/tabs/SettingsTab";
+import { OrdersTab } from "@/components/admin/tabs/OrdersTab";
 import { useSiteData } from "@/context/SiteDataContext";
 
 export default function AdminPage() {
@@ -127,6 +128,10 @@ export default function AdminPage() {
       title: "Məhsullar Kataloqu",
       subtitle: "Karton qutular, stəkanlar və digər qablaşdırma çeşidləri",
     },
+    orders: {
+      title: "Müştəri Sifarişləri",
+      subtitle: "Supabase bazasında saxlanılan sifarişlər və status idarəetməsi",
+    },
     contacts: {
       title: "Əlaqə və Ünvan",
       subtitle: "Telefon nömrələri, WhatsApp, iş qrafiki və xəritə koordinatları",
@@ -215,6 +220,8 @@ export default function AdminPage() {
               }}
             />
           )}
+
+          {currentTab === "orders" && <OrdersTab />}
 
           {currentTab === "contacts" && (
             <ContactsTab

@@ -1,9 +1,10 @@
 import fs from "fs";
 import path from "path";
 import { defaultSiteContent, SiteContent } from "./defaultContent";
+import { getSupabaseAdminClient } from "./supabase";
 
 const LOCAL_DATA_PATH = path.join(process.cwd(), "src", "data", "siteContent.json");
-const BLOB_CONTENT_KEY = "site-content.json";
+const SITE_CONTENT_ROW_ID = "main";
 
 // In-memory cache
 let cachedContent: SiteContent | null = null;
@@ -16,7 +17,30 @@ export async function getSiteContent(): Promise<SiteContent> {
     return cachedContent;
   }
 
-  // 1. Try reading from local file if exists
+  // 1. Try reading from Supabase Postgres (site_content table)
+  const supabase = getSupabaseAdminClient();
+  if (supabase) {
+    try {
+      const { data, error } = await supabase
+        .from("site_content")
+        .select("data, updated_at")
+        .eq("id", SITE_CONTENT_ROW_ID)
+        .maybeSingle();
+
+      if (!error && data?.data && typeof data.data === "object") {
+        cachedContent = mergeWithDefault(data.data as Partial<SiteContent>);
+        lastFetchTime = now;
+        return cachedContent;
+      }
+      if (error) {
+        console.warn("Supabase site_content read fallback:", error.message);
+      }
+    } catch (err) {
+      console.warn("Could not fetch site content from Supabase:", err);
+    }
+  }
+
+  // 2. Try reading from local file if exists (local dev override)
   try {
     if (fs.existsSync(LOCAL_DATA_PATH)) {
       const raw = fs.readFileSync(LOCAL_DATA_PATH, "utf-8");
@@ -29,26 +53,6 @@ export async function getSiteContent(): Promise<SiteContent> {
     }
   } catch (err) {
     console.warn("Could not read local siteContent.json:", err);
-  }
-
-  // 2. Try reading from Vercel Blob if in production
-  if (process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN) {
-    try {
-      const { list } = await import("@vercel/blob");
-      const { blobs } = await list({ prefix: BLOB_CONTENT_KEY });
-      const found = blobs.find((b) => b.pathname === BLOB_CONTENT_KEY);
-      if (found) {
-        const res = await fetch(found.url, { cache: "no-store" });
-        if (res.ok) {
-          const remoteJson = await res.json();
-          cachedContent = mergeWithDefault(remoteJson);
-          lastFetchTime = now;
-          return cachedContent;
-        }
-      }
-    } catch (err) {
-      console.warn("Could not fetch remote content from Blob:", err);
-    }
   }
 
   // 3. Fallback to default
@@ -65,7 +69,23 @@ export async function saveSiteContent(newContent: Partial<SiteContent>): Promise
     updatedAt: new Date().toISOString(),
   };
 
-  // 1. Save to local disk if writable
+  // 1. Save to Supabase Postgres (site_content table)
+  const supabase = getSupabaseAdminClient();
+  if (supabase) {
+    const { error } = await supabase.from("site_content").upsert(
+      {
+        id: SITE_CONTENT_ROW_ID,
+        data: merged,
+        updated_at: merged.updatedAt,
+      },
+      { onConflict: "id" }
+    );
+    if (error) {
+      console.warn("Supabase site_content save error:", error.message);
+    }
+  }
+
+  // 2. Save to local disk if writable (dev convenience)
   try {
     const dir = path.dirname(LOCAL_DATA_PATH);
     if (!fs.existsSync(dir)) {
@@ -74,19 +94,6 @@ export async function saveSiteContent(newContent: Partial<SiteContent>): Promise
     fs.writeFileSync(LOCAL_DATA_PATH, JSON.stringify(merged, null, 2), "utf-8");
   } catch (err) {
     console.warn("Local disk write error (expected on serverless):", err);
-  }
-
-  // 2. Save to Vercel Blob if configured
-  if (process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN) {
-    try {
-      const { put } = await import("@vercel/blob");
-      await put(BLOB_CONTENT_KEY, JSON.stringify(merged), {
-        access: "public",
-        addRandomSuffix: false,
-      });
-    } catch (err) {
-      console.warn("Remote Blob save error:", err);
-    }
   }
 
   cachedContent = merged;
