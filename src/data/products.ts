@@ -1234,6 +1234,12 @@ export const products: ProductItem[] = [
     },
     category: "straws",
     imageUrl: "/images/products/straw-kagizli.jpg",
+    sizeImages: {
+      "100-lü": "/images/products/straw-kagizli.jpg",
+      "Qara (500-lü)": "/images/products/straw-kagizli-qara.jpg",
+      "Qırmızı (500-lü)": "/images/products/straw-kagizli-qirmizi.jpg",
+      "Rəngli (500-lü)": "/images/products/straw-kagizli.jpg",
+    },
     illustration: "cocktail-paper-cup",
     accentTone: "white",
     customLogo: false,
@@ -1319,7 +1325,12 @@ export const products: ProductItem[] = [
       },
     },
     category: "straws",
-    imageUrl: "/images/products/straws-artistic-white.jpg",
+    imageUrl: "/images/products/straw-koruklu-qara.jpg",
+    sizeImages: {
+      "Qara (100-lü)": "/images/products/straw-koruklu-qara.jpg",
+      "Rəngli SUN RYSE (100-lü)": "/images/products/straws-artistic-white.jpg",
+      "Qara SUN RYSE (70-li)": "/images/products/straw-koruklu-sunryse-qara.jpg",
+    },
     illustration: "cocktail-pet-cup",
     accentTone: "kraft",
     customLogo: false,
@@ -1336,15 +1347,76 @@ export const products: ProductItem[] = [
       ru: "Трубочки гофрированные (Черные / SUN RYSE)",
     },
     description: {
-      az: "Əyilən körüklü pipetlər: Qara 100-lü (qutuda 100 paket), Rəngli SUN RYSE 100-lü (qutuda 150 paket) və Qara SUN RYSE 70-li (qutuda 150 paket).",
-      en: "Flexible corrugated-neck straws: Black 100-pack (100/box), Color SUN RYSE 100-pack (150/box), Black SUN RYSE 70-pack (150/box).",
-      ru: "Гибкие трубочки с гофрой: черные 100 шт. (100 уп./кор.), цветные SUN RYSE 100 шт. (150 уп./кор.) и черные SUN RYSE 70 шт. (150 уп./кор.).",
+      az: "Diametr: 5.8 mm • Uzunluq: 230 mm. Körüklü (əyilə bilən), qida ilə təmas üçün uyğun qara pipetlər (100 ədəd/paket, qutuda 100 paket).",
+      en: "Diameter: 5.8 mm • Length: 230 mm. Flexible bendy black straws suitable for food contact (100 pcs/pack, 100 packs/box).",
+      ru: "Диаметр: 5.8 мм • Длина: 230 мм. Гофрированные (гнущиеся) черные трубочки, безопасные для контакта с едой (100 шт./уп., 100 уп./кор.).",
+    },
+    sizeDescriptions: {
+      "Qara SUN RYSE (70-li)": {
+        az: "Diametr: 5.8 mm • Uzunluq: 230 mm. Körüklü (bükülən) dizaynlı, qida ilə təmas üçün uyğun SUN RYSE qara pipetlər (70 ədəd/paket, qutuda 150 paket).",
+        en: "Diameter: 5.8 mm • Length: 230 mm. Flexible bendy design SUN RYSE black straws suitable for food contact (70 pcs/pack, 150 packs/box).",
+        ru: "Диаметр: 5.8 мм • Длина: 230 мм. Гофрированные (гнущиеся) черные трубочки SUN RYSE, безопасные для контакта с едой (70 шт./уп., 150 уп./кор.).",
+      },
     },
     sizes: ["Qara (100-lü)", "Rəngli SUN RYSE (100-lü)", "Qara SUN RYSE (70-li)"],
     materialInfo: {
-      az: "Elastik körüklü qida PP plastiki",
-      en: "Flexible food-grade PP plastic",
-      ru: "Гибкий пищевой ПП пластик",
+      az: "Ø 5.8 mm × 230 mm • Körüklü (əyilə bilən)",
+      en: "Ø 5.8 mm × 230 mm • Flexible bendy",
+      ru: "Ø 5.8 мм × 230 мм • Гофрированный (гнущийся)",
+    },
+    specs: [
+      {
+        label: { az: "Diametr", ru: "Диаметр", en: "Diameter" },
+        value: { az: "5.8 mm", ru: "5.8 мм", en: "5.8 mm" },
+      },
+      {
+        label: { az: "Uzunluq", ru: "Длина", en: "Length" },
+        value: { az: "230 mm", ru: "230 мм", en: "230 mm" },
+      },
+      {
+        label: { az: "Quruluş", ru: "Конструкция", en: "Design" },
+        value: {
+          az: "Körüklü (əyilə bilən)",
+          ru: "Гофрированный (гнущийся)",
+          en: "Flexible bendy",
+        },
+      },
+      {
+        label: { az: "Qida təhlükəsizliyi", ru: "Пищевая безопасность", en: "Food Safety" },
+        value: {
+          az: "Qida ilə təmas üçün uyğundur",
+          ru: "Подходит для контакта с пищей",
+          en: "Suitable for food contact",
+        },
+      },
+    ],
+    sizeSpecs: {
+      "Qara SUN RYSE (70-li)": [
+        {
+          label: { az: "Diametr", ru: "Диаметр", en: "Diameter" },
+          value: { az: "5.8 mm", ru: "5.8 мм", en: "5.8 mm" },
+        },
+        {
+          label: { az: "Uzunluq", ru: "Длина", en: "Length" },
+          value: { az: "230 mm", ru: "230 мм", en: "230 mm" },
+        },
+        {
+          label: { az: "Dizayn", ru: "Дизайн", en: "Design" },
+          value: {
+            az: "Körüklü (bükülən) dizayn",
+            ru: "Гофрированный (гнущийся) дизайн",
+            en: "Flexible bendy design",
+          },
+        },
+        {
+          label: { az: "Qida təhlükəsizliyi", ru: "Пищевая безопасность", en: "Food Safety" },
+          value: {
+            az: "Qida ilə təmas üçün uyğundur",
+            ru: "Подходит для контакта с пищей",
+            en: "Suitable for food contact",
+          },
+        },
+      ],
     },
   },
   {
