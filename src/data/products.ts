@@ -868,7 +868,7 @@ export const products: ProductItem[] = [
       "Qara (100-lü)": "/images/products/straw-artistic-qara.jpg",
       "Rəngli (100-lü)": "/images/products/straw-artistic-rengli.jpg",
       "Şəffaf (100-lü)": "/images/products/straw-artistic-seffaf.jpg",
-      "Rəngli Eko (70-li)": "/images/products/straws-artistic-white.jpg",
+      "Rəngli Eko (70-li)": "/images/products/straw-artistic-eko.jpg",
     },
     illustration: "cocktail-pet-cup",
     accentTone: "navy",
@@ -897,9 +897,9 @@ export const products: ProductItem[] = [
         ru: "Диаметр: 6 мм • Длина: 260 мм. Легко сгибаемая эластичная часть, экологичные и перерабатываемые прозрачные трубочки (100 шт./уп., 100 уп./кор.).",
       },
       "Rəngli Eko (70-li)": {
-        az: "Ekoloji təmiz rəngli artistik pipetlər — Eko seriya (70 ədəd/paket, qutuda 150 paket).",
-        en: "Eco-friendly assorted color artistic straws — Eco series (70 pcs/pack, 150 packs/box).",
-        ru: "Экологичные цветные трубочки Артистик — серия Эко (70 шт./уп., 150 уп./кор.).",
+        az: "Eko-dost (bioparçalanan), təkrar emal oluna bilən material. Qida ilə təmas üçün uyğundur, müxtəlif rəng və naxışlarda (70 ədəd/paket, qutuda 150 paket).",
+        en: "Eco-friendly (biodegradable) and recyclable material. Suitable for food contact, in assorted colors and patterns (70 pcs/pack, 150 packs/box).",
+        ru: "Экологичный (биоразлагаемый) и перерабатываемый материал. Подходит для контакта с едой, разные цвета и узоры (70 шт./уп., 150 уп./кор.).",
       },
     },
     sizes: ["Qara (100-lü)", "Rəngli (100-lü)", "Şəffaf (100-lü)", "Rəngli Eko (70-li)"],
@@ -915,9 +915,9 @@ export const products: ProductItem[] = [
         ru: "Ø 6 мм × 260 мм • Перерабатываемый",
       },
       "Rəngli Eko (70-li)": {
-        az: "Eko material (70 ədəd/paket)",
-        en: "Eco material (70 pcs/pack)",
-        ru: "Эко-материал (70 шт./уп.)",
+        az: "Eko-dost • Bioparçalanan (70 ədəd/paket)",
+        en: "Eco-friendly • Biodegradable (70 pcs/pack)",
+        ru: "Эко-френдли • Биоразлагаемый (70 шт./уп.)",
       },
     },
     specs: [
@@ -973,6 +973,40 @@ export const products: ProductItem[] = [
           },
         },
       ],
+      "Rəngli Eko (70-li)": [
+        {
+          label: { az: "Ekoloji xüsusiyyət", ru: "Экологичность", en: "Eco Feature" },
+          value: {
+            az: "Eko-dost (bioparçalanan)",
+            ru: "Эко-френдли (биоразлагаемый)",
+            en: "Eco-friendly (biodegradable)",
+          },
+        },
+        {
+          label: { az: "Qida təhlükəsizliyi", ru: "Пищевая безопасность", en: "Food Safety" },
+          value: {
+            az: "Qida ilə təmas üçün uyğundur",
+            ru: "Подходит для контакта с пищей",
+            en: "Suitable for food contact",
+          },
+        },
+        {
+          label: { az: "Material", ru: "Материал", en: "Material" },
+          value: {
+            az: "Təkrar emal oluna bilən material",
+            ru: "Перерабатываемый материал",
+            en: "Recyclable material",
+          },
+        },
+        {
+          label: { az: "Dizayn", ru: "Дизайн", en: "Design" },
+          value: {
+            az: "Müxtəlif rəng və naxışlarda",
+            ru: "Разные цвета и узоры",
+            en: "Assorted colors & patterns",
+          },
+        },
+      ],
     },
   },
   {
@@ -1002,7 +1036,7 @@ export const products: ProductItem[] = [
       "Qarışıq rəngli": "/images/products/straw-mojito-mix.jpg",
       "Qara": "/images/products/straw-mojito-qara.jpg",
       "Rəngli": "/images/products/straws-artistic-white.jpg",
-      "Şəffaf": "/images/products/straws-artistic-white.jpg",
+      "Şəffaf": "/images/products/straw-mojito-seffaf.jpg",
     },
     illustration: "cocktail-pet-cup",
     accentTone: "kraft",
@@ -1120,6 +1154,11 @@ export const products: ProductItem[] = [
     },
     category: "straws",
     imageUrl: "/images/products/straws-artistic-white.jpg",
+    sizeImages: {
+      "Rəngli 10mm": "/images/products/straws-artistic-white.jpg",
+      "Qara 10mm": "/images/products/straw-jumbo-qara.jpg",
+      "Şəffaf 10mm": "/images/products/straws-artistic-white.jpg",
+    },
     illustration: "cocktail-pet-cup",
     accentTone: "navy",
     customLogo: false,
@@ -1136,16 +1175,34 @@ export const products: ProductItem[] = [
       ru: "Трубочки Джамбо Мохито 10 мм (100 шт.)",
     },
     description: {
-      az: "Smuzi, milkşeyk, bubble tea və qalın kokteyllər üçün geniş 10 mm Jumbo pipetlər (100 ədəd/paket, qutuda 70 paket).",
-      en: "Wide-bore 10 mm jumbo straws for smoothies, milkshakes, and bubble tea (100 pcs/pack, 70 packs/box).",
-      ru: "Широкие трубочки 10 мм Джамбо для смузи, милкшейков и коктейлей (100 шт./уп., 70 уп./кор.).",
+      az: "Diametr: 10 mm (Jumbo) • Uzunluq: 240 mm (24 sm). Smuzi, milkşeyk, bubble tea və qalın kokteyllər üçün geniş pipetlər (100 ədəd/paket, qutuda 70 paket).",
+      en: "Diameter: 10 mm (Jumbo) • Length: 240 mm (24 cm). Wide-bore jumbo straws for smoothies, milkshakes, and bubble tea (100 pcs/pack, 70 packs/box).",
+      ru: "Диаметр: 10 мм (Джамбо) • Длина: 240 мм (24 см). Широкие трубочки для смузи, милкшейков и бабл-ти (100 шт./уп., 70 уп./кор.).",
     },
     sizes: ["Rəngli 10mm", "Qara 10mm", "Şəffaf 10mm"],
     materialInfo: {
-      az: "Geniş diametr 10 mm qida plastiki",
-      en: "Wide 10 mm food-grade plastic",
-      ru: "Широкий диаметр 10 мм пищевой пластик",
+      az: "Ø 10 mm (Jumbo) × 240 mm (24 sm)",
+      en: "Ø 10 mm (Jumbo) × 240 mm (24 cm)",
+      ru: "Ø 10 мм (Джамбо) × 240 мм (24 см)",
     },
+    specs: [
+      {
+        label: { az: "Diametr", ru: "Диаметр", en: "Diameter" },
+        value: { az: "10 mm (Jumbo)", ru: "10 мм (Джамбо)", en: "10 mm (Jumbo)" },
+      },
+      {
+        label: { az: "Uzunluq", ru: "Длина", en: "Length" },
+        value: { az: "240 mm (24 sm)", ru: "240 мм (24 см)", en: "240 mm (24 cm)" },
+      },
+      {
+        label: { az: "Təyinat", ru: "Назначение", en: "Best For" },
+        value: {
+          az: "Bubble tea, smuzi və milkşeyk",
+          ru: "Бабл-ти, смузи и милкшейки",
+          en: "Bubble tea, smoothies & milkshakes",
+        },
+      },
+    ],
   },
   {
     id: "straw-paper-wrapped",
@@ -1176,7 +1233,7 @@ export const products: ProductItem[] = [
       },
     },
     category: "straws",
-    imageUrl: "/images/products/straws-wrapped-white.jpg",
+    imageUrl: "/images/products/straw-kagizli.jpg",
     illustration: "cocktail-paper-cup",
     accentTone: "white",
     customLogo: false,
@@ -1193,16 +1250,42 @@ export const products: ProductItem[] = [
       ru: "Трубочки в бумажной упаковке (100 / 500 шт.)",
     },
     description: {
-      az: "Hər biri fərdi kağız qablaşdırmada gigiyenik pipetlər: 100-lü (qutuda 100 paket) və 500-lü qara, qırmızı, rəngli (qutuda 20 paket).",
-      en: "Hygienic individually paper-wrapped straws in 100-pack (100/box) and 500-pack black, red, assorted (20/box).",
-      ru: "Гигиеничные трубочки в индивидуальной бумажной обёртке: 100 шт. (100 уп./кор.) и 500 шт. черные, красные, цветные (20 уп./кор.).",
+      az: "Diametr: 6 mm • Uzunluq: 240 mm. Ekoloji təmiz kağız qablaşdırmada, qida ilə təmas üçün uyğun gigiyenik pipetlər: 100-lü (qutuda 100 paket) və 500-lü qara, qırmızı, rəngli (qutuda 20 paket).",
+      en: "Diameter: 6 mm • Length: 240 mm. Food-contact safe straws in eco-friendly individual paper wrapping: 100-pack (100/box) and 500-pack black, red, assorted (20/box).",
+      ru: "Диаметр: 6 мм • Длина: 240 мм. Безопасные для контакта с едой трубочки в экологичной бумажной упаковке: 100 шт. (100 уп./кор.) и 500 шт. (20 уп./кор.).",
     },
     sizes: ["100-lü", "Qara (500-lü)", "Qırmızı (500-lü)", "Rəngli (500-lü)"],
     materialInfo: {
-      az: "Fərdi kağız üzlük + qida pipeti",
-      en: "Individual paper sleeve + food-grade straw",
-      ru: "Индивидуальная бумажная обёртка + пищевая трубочка",
+      az: "Ø 6 mm × 240 mm • Kağız qablaşdırma",
+      en: "Ø 6 mm × 240 mm • Paper wrapped",
+      ru: "Ø 6 мм × 240 мм • Бумажная обёртка",
     },
+    specs: [
+      {
+        label: { az: "Diametr", ru: "Диаметр", en: "Diameter" },
+        value: { az: "6 mm", ru: "6 мм", en: "6 mm" },
+      },
+      {
+        label: { az: "Uzunluq", ru: "Длина", en: "Length" },
+        value: { az: "240 mm", ru: "240 мм", en: "240 mm" },
+      },
+      {
+        label: { az: "Qablaşdırma", ru: "Упаковка", en: "Packaging" },
+        value: {
+          az: "Ekoloji təmiz kağız qablaşdırma",
+          ru: "Экологичная бумажная упаковка",
+          en: "Eco-friendly paper wrapping",
+        },
+      },
+      {
+        label: { az: "Qida təhlükəsizliyi", ru: "Пищевая безопасность", en: "Food Safety" },
+        value: {
+          az: "Qida ilə təmas üçün uyğundur",
+          ru: "Подходит для контакта с пищей",
+          en: "Suitable for food contact",
+        },
+      },
+    ],
   },
   {
     id: "straw-corrugated-bendy",
