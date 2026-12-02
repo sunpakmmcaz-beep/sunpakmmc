@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAuthenticated } from "@/lib/auth";
 import { getSupabaseAdminClient, SUPABASE_MEDIA_BUCKET } from "@/lib/supabase";
+import { products as initialProducts } from "@/data/products";
 import fs from "fs";
 import path from "path";
 
@@ -18,6 +19,13 @@ export async function GET() {
   }
 
   const assets: MediaAssetItem[] = [];
+  const seenUrls = new Set<string>();
+
+  const pushAsset = (asset: MediaAssetItem) => {
+    if (!asset.url || seenUrls.has(asset.url)) return;
+    seenUrls.add(asset.url);
+    assets.push(asset);
+  };
 
   // 1. List uploaded images from Supabase Storage bucket (media/uploads)
   const supabase = getSupabaseAdminClient();
@@ -34,7 +42,7 @@ export async function GET() {
           const { data: pub } = supabase.storage
             .from(SUPABASE_MEDIA_BUCKET)
             .getPublicUrl(storagePath);
-          assets.push({
+          pushAsset({
             url: pub.publicUrl,
             name: f.name,
             source: "supabase",
@@ -47,7 +55,29 @@ export async function GET() {
     }
   }
 
-  // 2. List bundled static product images in public/images/products
+  // 2. Collect all bundled static product images (guaranteed available on Vercel serverless)
+  for (const prod of initialProducts) {
+    if (prod.imageUrl) {
+      pushAsset({
+        url: prod.imageUrl,
+        name: prod.imageUrl.split("/").pop() || prod.imageUrl,
+        source: "local",
+      });
+    }
+    if (prod.sizeImages) {
+      for (const imgUrl of Object.values(prod.sizeImages)) {
+        if (imgUrl) {
+          pushAsset({
+            url: imgUrl,
+            name: imgUrl.split("/").pop() || imgUrl,
+            source: "local",
+          });
+        }
+      }
+    }
+  }
+
+  // 3. Also scan public/images/products on disk if available
   try {
     const productsDir = path.join(process.cwd(), "public", "images", "products");
     if (fs.existsSync(productsDir)) {
@@ -56,7 +86,7 @@ export async function GET() {
         .filter((f) => /\.(jpg|jpeg|png|webp|svg|avif|gif)$/i.test(f))
         .sort();
       for (const f of files) {
-        assets.push({
+        pushAsset({
           url: `/images/products/${f}`,
           name: f,
           source: "local",

@@ -50,12 +50,14 @@ export function ProductsTab({
   const [isCreatingNew, setIsCreatingNew] = useState(false);
   const [uploadingTarget, setUploadingTarget] = useState<string | null>(null);
 
-  // Gallery picker target: "main" | `size:${index}` | null
+  // Gallery picker target: "main" | sizeName | null
   const [galleryTarget, setGalleryTarget] = useState<string | null>(null);
   const [galleryAssets, setGalleryAssets] = useState<MediaPickerAsset[]>([]);
+  const [loadingGallery, setLoadingGallery] = useState(false);
 
   useEffect(() => {
-    if (galleryTarget && galleryAssets.length === 0) {
+    if (galleryTarget) {
+      setLoadingGallery(true);
       fetch("/api/admin/upload")
         .then((res) => (res.ok ? res.json() : null))
         .then((data) => {
@@ -63,9 +65,10 @@ export function ProductsTab({
             setGalleryAssets(data.assets);
           }
         })
-        .catch(() => {});
+        .catch(() => {})
+        .finally(() => setLoadingGallery(false));
     }
-  }, [galleryTarget, galleryAssets.length]);
+  }, [galleryTarget]);
 
   const filteredProducts = products.filter((p) => {
     const matchesCategory =
@@ -641,12 +644,23 @@ export function ProductsTab({
                 />
               </div>
 
-              {/* Main Image URL, Upload & Gallery Picker */}
+              {/* Main Image URL, Preview, Upload & Gallery Picker */}
               <div className="space-y-2">
                 <label className="block text-xs font-bold text-[#2B3A4E]">
                   Əsas Şəkil URL / Yüklə / Qalereyadan Seç
                 </label>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="w-14 h-14 rounded-xl border border-[#EAE2D5] bg-white p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-2xs">
+                    {editingProduct.imageUrl ? (
+                      <img
+                        src={editingProduct.imageUrl}
+                        alt={editingProduct.title[editLang] || "Preview"}
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <ImageIcon className="w-5 h-5 text-slate-300" />
+                    )}
+                  </div>
                   <input
                     type="text"
                     value={editingProduct.imageUrl || ""}
@@ -920,8 +934,19 @@ export function ProductsTab({
                           </div>
                         </div>
 
-                        {/* Per-size image row */}
+                        {/* Per-size image row with live preview */}
                         <div className="flex flex-wrap items-center gap-2">
+                          <div className="w-10 h-10 rounded-lg border border-[#EAE2D5] bg-white p-0.5 flex items-center justify-center shrink-0 overflow-hidden">
+                            {sizeImg || editingProduct.imageUrl ? (
+                              <img
+                                src={sizeImg || editingProduct.imageUrl}
+                                alt={sizeName}
+                                className="w-full h-full object-contain"
+                              />
+                            ) : (
+                              <ImageIcon className="w-4 h-4 text-slate-300" />
+                            )}
+                          </div>
                           <input
                             type="text"
                             value={sizeImg}
@@ -1010,42 +1035,54 @@ export function ProductsTab({
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="p-5 overflow-y-auto grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
-              {galleryAssets.map((asset) => {
-                const currentUrl =
-                  galleryTarget === "main"
-                    ? editingProduct?.imageUrl
-                    : editingProduct?.sizeImages?.[galleryTarget];
-                const isSelected = currentUrl === asset.url;
-                return (
-                  <button
-                    key={asset.url}
-                    type="button"
-                    onClick={() => applyGalleryUrl(asset.url)}
-                    className={`relative rounded-xl border-2 p-2 bg-white flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
-                      isSelected
-                        ? "border-[#1FA65D] ring-2 ring-[#1FA65D]/30"
-                        : "border-[#EAE2D5] hover:border-[#E5A83B]"
-                    }`}
-                  >
-                    <div className="w-full aspect-square overflow-hidden flex items-center justify-center">
-                      <img
-                        src={asset.url}
-                        alt={asset.name}
-                        className="w-full h-full object-contain"
-                      />
-                    </div>
-                    <span className="text-[10px] font-bold text-[#2B3A4E] truncate w-full text-center">
-                      {asset.name}
-                    </span>
-                    {isSelected && (
-                      <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#1FA65D] text-white flex items-center justify-center">
-                        <Check className="w-3 h-3" />
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+            <div className="p-5 overflow-y-auto">
+              {loadingGallery && galleryAssets.length === 0 ? (
+                <div className="py-12 text-center text-xs font-bold text-slate-400">
+                  Şəkillər yüklənir...
+                </div>
+              ) : galleryAssets.length === 0 ? (
+                <div className="py-12 text-center text-xs font-bold text-slate-400">
+                  Qalereyada şəkil tapılmadı. «Fayl yüklə» düyməsi ilə yeni şəkil əlavə edə bilərsiniz.
+                </div>
+              ) : (
+                <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-3">
+                  {galleryAssets.map((asset) => {
+                    const currentUrl =
+                      galleryTarget === "main"
+                        ? editingProduct?.imageUrl
+                        : editingProduct?.sizeImages?.[galleryTarget];
+                    const isSelected = currentUrl === asset.url;
+                    return (
+                      <button
+                        key={asset.url}
+                        type="button"
+                        onClick={() => applyGalleryUrl(asset.url)}
+                        className={`relative rounded-xl border-2 p-2 bg-white flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
+                          isSelected
+                            ? "border-[#1FA65D] ring-2 ring-[#1FA65D]/30"
+                            : "border-[#EAE2D5] hover:border-[#E5A83B]"
+                        }`}
+                      >
+                        <div className="w-full aspect-square overflow-hidden flex items-center justify-center">
+                          <img
+                            src={asset.url}
+                            alt={asset.name}
+                            className="w-full h-full object-contain"
+                          />
+                        </div>
+                        <span className="text-[10px] font-bold text-[#2B3A4E] truncate w-full text-center">
+                          {asset.name}
+                        </span>
+                        {isSelected && (
+                          <span className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-[#1FA65D] text-white flex items-center justify-center">
+                            <Check className="w-3 h-3" />
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
           </div>
         </div>
