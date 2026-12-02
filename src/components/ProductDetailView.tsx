@@ -106,6 +106,40 @@ export function ProductDetailView({
     logoInquiryMessage
   )}`;
 
+  const directActionButtons = (
+    <div className="space-y-3">
+      <a
+        href={whatsappUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="w-full inline-flex items-center justify-center gap-3 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-extrabold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-[0.99]"
+      >
+        <WhatsAppIcon className="w-6 h-6 fill-current" />
+        <span>
+          {t.productDetail.orderWhatsapp} ({selectedSize})
+        </span>
+      </a>
+
+      {/* Direct Phone Call Buttons */}
+      <div className="flex flex-col gap-2 pt-1">
+        <a
+          href={`tel:${cleanPrimaryPhone}`}
+          className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-black text-base sm:text-base py-3.5 sm:py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
+        >
+          <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
+          <span>{primaryPhone}</span>
+        </a>
+        <a
+          href={`tel:${cleanSecondaryPhone}`}
+          className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-black text-base sm:text-base py-3.5 sm:py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
+        >
+          <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
+          <span>{secondaryPhone}</span>
+        </a>
+      </div>
+    </div>
+  );
+
   return (
     <div className="py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
@@ -258,6 +292,13 @@ export function ProductDetailView({
                     </div>
                   </div>
                 </div>
+              </ScrollReveal>
+            </div>
+
+            {/* Desktop Only: WhatsApp & Phone Direct Action Buttons (Moved Left) */}
+            <div className="hidden lg:block">
+              <ScrollReveal delay={180} direction="up" distance={20}>
+                {directActionButtons}
               </ScrollReveal>
             </div>
           </div>
@@ -481,40 +522,12 @@ export function ProductDetailView({
               </div>
             </ScrollReveal>
 
-            {/* Direct Action Buttons */}
-            <ScrollReveal delay={280} direction="up" distance={25}>
-              <div className="space-y-3">
-                <a
-                  href={whatsappUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full inline-flex items-center justify-center gap-3 bg-[#1FA65D] hover:bg-[#178C4D] text-white font-extrabold text-base sm:text-lg py-4 px-6 rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-[0.99]"
-                >
-                  <WhatsAppIcon className="w-6 h-6 fill-current" />
-                  <span>
-                    {t.productDetail.orderWhatsapp} ({selectedSize})
-                  </span>
-                </a>
-
-                {/* Direct Phone Call Buttons */}
-                <div className="flex flex-col gap-2 pt-1">
-                  <a
-                    href={`tel:${cleanPrimaryPhone}`}
-                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-black text-base sm:text-base py-3.5 sm:py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
-                  >
-                    <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
-                    <span>{primaryPhone}</span>
-                  </a>
-                  <a
-                    href={`tel:${cleanSecondaryPhone}`}
-                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#FAF8F5] hover:bg-[#FAF3E3] border-2 border-[#EAE2D5] hover:border-[#E5A83B] text-[#2B3A4E] hover:text-[#C88D25] font-black text-base sm:text-base py-3.5 sm:py-3.5 px-4 rounded-xl shadow-xs transition-all active:scale-[0.99]"
-                  >
-                    <Phone className="w-5 h-5 text-[#C88D25] shrink-0" />
-                    <span>{secondaryPhone}</span>
-                  </a>
-                </div>
-              </div>
-            </ScrollReveal>
+            {/* Mobile Only: Direct Action Buttons */}
+            <div className="block lg:hidden">
+              <ScrollReveal delay={280} direction="up" distance={25}>
+                {directActionButtons}
+              </ScrollReveal>
+            </div>
 
             {/* Mobile Only: 4 Trust Highlights in 1 Single Row (Icons Only) */}
             <div className="block lg:hidden pt-1">
