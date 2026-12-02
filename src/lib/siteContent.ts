@@ -160,6 +160,9 @@ function mergeWithDefault(saved: Partial<SiteContent>): SiteContent {
         Array.isArray(saved.about?.features) && saved.about.features.length > 0
           ? saved.about.features
           : defaultSiteContent.about.features,
+      videos: Array.isArray(saved.about?.videos)
+        ? saved.about.videos
+        : defaultSiteContent.about.videos || [],
     },
     footer: {
       ...defaultSiteContent.footer,

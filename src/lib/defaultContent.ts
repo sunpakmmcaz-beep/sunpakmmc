@@ -61,6 +61,13 @@ export interface BrandingSettings {
   steps: BrandingStep[];
 }
 
+export interface VideoItem {
+  id: string;
+  url: string;
+  title: Record<Language, string>;
+  duration?: string;
+}
+
 export interface AboutSettings {
   badge: Record<Language, string>;
   title: Record<Language, string>;
@@ -69,6 +76,7 @@ export interface AboutSettings {
     title: Record<Language, string>;
     desc: Record<Language, string>;
   }>;
+  videos?: VideoItem[];
 }
 
 export interface FooterSettings {
@@ -376,6 +384,7 @@ export const defaultSiteContent: SiteContent = {
         },
       },
     ],
+    videos: [],
   },
   footer: {
     companyTagline: {
