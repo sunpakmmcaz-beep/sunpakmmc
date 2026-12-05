@@ -44,7 +44,7 @@ const SURFACE_PALETTES = [
 
 export function CategoryCardsSection() {
   const { language } = useLanguage();
-  const { categories, products } = useSiteData();
+  const { categories } = useSiteData();
 
   const totalCats = categories.length;
 
@@ -106,13 +106,6 @@ export function CategoryCardsSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-[14px] sm:gap-[18px]">
           {categories.map((cat, idx) => {
             const catTitle = getLocalizedValue(cat.name, language);
-            const liveCount = products.filter((p) => p.category === cat.id).length;
-            const countText =
-              language === "az"
-                ? `${liveCount} məhsul`
-                : language === "ru"
-                ? `${liveCount} товаров`
-                : `${liveCount} items`;
             const coverSrc = cat.imageUrl || "/images/products/hero-coffee-white.jpg";
             const subs = cat.subcategories || [];
             const Icon = CAT_ICON_MAP[cat.iconName] || LayoutGrid;
@@ -133,28 +126,17 @@ export function CategoryCardsSection() {
               >
                 {/* Left Typography Column */}
                 <div className="relative z-10 flex flex-col justify-between h-full min-w-0 flex-1 space-y-3">
-                  <div className="space-y-2">
-                    {/* Icon + Live Count */}
-                    <div className="flex items-center gap-2">
-                      <span
-                        className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 ${
-                          isHeroDark
-                            ? "bg-white/10 text-[#E5A83B] border border-white/15"
-                            : "bg-white text-[#C88D25] border border-[#EAE2D5] shadow-2xs"
-                        }`}
-                      >
-                        <Icon className="w-4 h-4" />
-                      </span>
-                      <span
-                        className={`text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                          isHeroDark
-                            ? "bg-[#E5A83B]/20 text-[#E5A83B]"
-                            : "bg-white/85 text-[#5A6E82] border border-[#EAE2D5]/80"
-                        }`}
-                      >
-                        {countText}
-                      </span>
-                    </div>
+                  <div className="space-y-2.5">
+                    {/* Icon */}
+                    <span
+                      className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105 ${
+                        isHeroDark
+                          ? "bg-white/10 text-[#E5A83B] border border-white/15"
+                          : "bg-white text-[#C88D25] border border-[#EAE2D5] shadow-2xs"
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </span>
 
                     {/* Category Title */}
                     <h3
