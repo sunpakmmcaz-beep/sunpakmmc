@@ -74,6 +74,30 @@ export function Header() {
   const mobileSearchRef = useRef<HTMLDivElement>(null);
   const langMenuRef = useRef<HTMLDivElement>(null);
   const catMenuRef = useRef<HTMLDivElement>(null);
+  const catCloseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openCategoriesMenu = () => {
+    if (catCloseTimerRef.current) {
+      clearTimeout(catCloseTimerRef.current);
+      catCloseTimerRef.current = null;
+    }
+    setCategoriesOpen(true);
+  };
+
+  const scheduleCloseCategoriesMenu = () => {
+    if (catCloseTimerRef.current) {
+      clearTimeout(catCloseTimerRef.current);
+    }
+    catCloseTimerRef.current = setTimeout(() => {
+      setCategoriesOpen(false);
+    }, 150);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (catCloseTimerRef.current) clearTimeout(catCloseTimerRef.current);
+    };
+  }, []);
 
   const whatsappNum = content.contacts?.whatsappNumber || "994507951787";
 
@@ -445,10 +469,16 @@ export function Header() {
       <div className="border-t border-[#EAE2D5] bg-[#FAF8F5] hidden lg:block">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           <div className="flex items-center gap-6">
-            {/* Red "Bütün kateqoriyalar" Dropdown Button */}
-            <div ref={catMenuRef} className="relative">
+            {/* Red "Bütün kateqoriyalar" Dropdown Button (opens on hover & click) */}
+            <div
+              ref={catMenuRef}
+              onMouseEnter={openCategoriesMenu}
+              onMouseLeave={scheduleCloseCategoriesMenu}
+              className="relative"
+            >
               <button
-                onClick={() => setCategoriesOpen(!categoriesOpen)}
+                type="button"
+                onClick={() => setCategoriesOpen((prev) => !prev)}
                 className="bg-[#C93B2B] hover:bg-[#B32F20] text-white font-bold text-sm px-5 py-3 flex items-center gap-3 transition-colors rounded-t-sm shadow-xs cursor-pointer"
               >
                 <LayoutGrid className="w-4 h-4" />
