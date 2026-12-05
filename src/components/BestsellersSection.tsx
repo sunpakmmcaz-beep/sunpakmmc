@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
 import { useSiteData } from "@/context/SiteDataContext";
@@ -10,6 +11,7 @@ import { ProductItem, getProductCode, getProductPrice, getProductUnitLabel, form
 import { Heart, ShoppingCart, ChevronLeft, ChevronRight, Check, Sparkles } from "lucide-react";
 
 export function BestsellersSection() {
+  const router = useRouter();
   const { language } = useLanguage();
   const { addItem, isWishlisted, toggleWishlist } = useCart();
   const { products } = useSiteData();
@@ -116,7 +118,12 @@ export function BestsellersSection() {
             return (
               <div
                 key={item.id}
-                className="w-[260px] sm:w-[280px] shrink-0 snap-start bg-white rounded-[21px] border border-[#EAE2D5] hover:border-[#C88D25]/60 hover:shadow-lg transition-all duration-300 p-[21px] flex flex-col justify-between group"
+                onClick={(e) => {
+                  const target = e.target as HTMLElement | null;
+                  if (target?.closest("button, a, input, [data-no-card-nav='true']")) return;
+                  router.push(`/products/${item.id}`);
+                }}
+                className="w-[260px] sm:w-[280px] shrink-0 snap-start bg-white rounded-[21px] border border-[#EAE2D5] hover:border-[#C88D25]/60 hover:shadow-lg transition-all duration-300 p-[21px] flex flex-col justify-between group cursor-pointer"
               >
                 <div>
                   {/* Top Bar: SKU code badge & Wishlist Heart */}
@@ -187,7 +194,11 @@ export function BestsellersSection() {
                     </div>
 
                     {/* Quantity Stepper */}
-                    <div className="flex items-center border border-[#D5DCE4] rounded-lg bg-[#FAF8F5] overflow-hidden">
+                    <div
+                      data-no-card-nav="true"
+                      onClick={(e) => e.stopPropagation()}
+                      className="flex items-center border border-[#D5DCE4] rounded-lg bg-[#FAF8F5] overflow-hidden cursor-default"
+                    >
                       <button
                         onClick={() => handleQtyChange(item.id, -1)}
                         className="w-7 h-7 flex items-center justify-center text-xs font-bold text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"

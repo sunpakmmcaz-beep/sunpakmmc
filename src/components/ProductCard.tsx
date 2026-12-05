@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ProductItem,
   getProductCode,
@@ -23,6 +24,7 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
+  const router = useRouter();
   const { language, t } = useLanguage();
   const { addItem, isWishlisted, toggleWishlist } = useCart();
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0]);
@@ -72,8 +74,19 @@ export function ProductCard({ product }: ProductCardProps) {
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
+  const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement | null;
+    if (target?.closest("button, a, input, [data-no-card-nav='true']")) return;
+    const selection = typeof window !== "undefined" ? window.getSelection()?.toString() : "";
+    if (selection) return;
+    router.push(`/products/${product.id}`);
+  };
+
   return (
-    <div className="group bg-white rounded-[21px] border border-[#EAE2D5] hover:border-[#1E2B3A] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden relative">
+    <div
+      onClick={handleCardClick}
+      className="group bg-white rounded-[21px] border border-[#EAE2D5] hover:border-[#1E2B3A] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden relative cursor-pointer"
+    >
       {/* Product Photography Container - Clickable Link */}
       <div className="relative h-56 sm:h-60 w-full overflow-hidden bg-white border-b border-[#EAE2D5] shrink-0">
         {/* Top Badges & Wishlist Overlay */}
@@ -195,7 +208,11 @@ export function ProductCard({ product }: ProductCardProps) {
             </div>
 
             {/* Stepper */}
-            <div className="flex items-center border border-[#D5DCE4] rounded-lg bg-[#FAF8F5] overflow-hidden">
+            <div
+              data-no-card-nav="true"
+              onClick={(e) => e.stopPropagation()}
+              className="flex items-center border border-[#D5DCE4] rounded-lg bg-[#FAF8F5] overflow-hidden cursor-default"
+            >
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
