@@ -10,7 +10,7 @@ import {
   getProductUnitLabel,
   formatPriceAZN,
 } from "@/data/products";
-import { Calculator, Check, Info, ChevronDown, Sparkles } from "lucide-react";
+import { Calculator, Check, ChevronDown, Sparkles } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
@@ -511,12 +511,6 @@ export function PriceCalculator() {
                   <div className="text-3xl sm:text-4xl font-black text-white tracking-tight mt-0.5">
                     ~ {totalPriceFormatted} {titles.azn}
                   </div>
-                </div>
-
-                {/* Disclaimer note */}
-                <div className="flex items-start gap-2.5 text-sm sm:text-xs text-slate-200 leading-relaxed bg-white/5 p-3.5 sm:p-3 rounded-xl border border-white/10">
-                  <Info className="w-4.5 h-4.5 sm:w-4 sm:h-4 shrink-0 text-[#E5A83B] mt-0.5" />
-                  <span>{titles.note}</span>
                 </div>
               </div>
 
