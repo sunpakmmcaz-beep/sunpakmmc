@@ -39,6 +39,7 @@ export function ProductCatalog() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState<number>(24);
 
   const categoryTabs = useMemo(
     () => [getAllCategoryEntry(), ...categories],
@@ -124,6 +125,7 @@ export function ProductCatalog() {
                     onClick={() => {
                       setSelectedCategory(cat.id);
                       setSelectedSubcategory("all");
+                      setVisibleCount(24);
                     }}
                     className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border select-none ${
                       isSelected
@@ -158,7 +160,10 @@ export function ProductCatalog() {
               <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto pt-1">
                 <button
                   type="button"
-                  onClick={() => setSelectedSubcategory("all")}
+                  onClick={() => {
+                    setSelectedSubcategory("all");
+                    setVisibleCount(24);
+                  }}
                   className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
                     selectedSubcategory === "all"
                       ? "bg-[#C88D25] text-white border-[#C88D25]"
@@ -176,7 +181,10 @@ export function ProductCatalog() {
                     <button
                       key={sub.id}
                       type="button"
-                      onClick={() => setSelectedSubcategory(sub.id)}
+                      onClick={() => {
+                        setSelectedSubcategory(sub.id);
+                        setVisibleCount(24);
+                      }}
                       className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                         isSubActive
                           ? "bg-[#C88D25] text-white border-[#C88D25]"
@@ -204,7 +212,10 @@ export function ProductCatalog() {
                 <input
                   type="text"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setVisibleCount(24);
+                  }}
                   placeholder={t.catalog.searchPlaceholder}
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-sm text-[#2B3A4E] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#E5A83B] focus:bg-white transition-all"
                 />
@@ -218,7 +229,7 @@ export function ProductCatalog() {
 
         {/* Product Grid (Fibonacci gap) */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-[21px] lg:gap-[34px] items-stretch">
-          {filteredProducts.map((product, idx) => (
+          {filteredProducts.slice(0, visibleCount).map((product, idx) => (
             <ScrollReveal
               key={product.id}
               delay={(idx % 4) * 75}
@@ -230,6 +241,34 @@ export function ProductCatalog() {
             </ScrollReveal>
           ))}
         </div>
+
+        {/* Pagination / Load More */}
+        {filteredProducts.length > visibleCount && (
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 24)}
+              className="px-6 py-3 rounded-xl bg-[#2B3A4E] hover:bg-[#1E2B3A] text-[#E5A83B] font-extrabold text-sm shadow-md transition-all cursor-pointer active:scale-[0.98]"
+            >
+              {language === "az"
+                ? `Daha çox göstər (+${Math.min(24, filteredProducts.length - visibleCount)} / qalıb ${filteredProducts.length - visibleCount})`
+                : language === "ru"
+                ? `Показать ещё (+${Math.min(24, filteredProducts.length - visibleCount)} / осталось ${filteredProducts.length - visibleCount})`
+                : `Show More (+${Math.min(24, filteredProducts.length - visibleCount)} / ${filteredProducts.length - visibleCount} left)`}
+            </button>
+            <button
+              type="button"
+              onClick={() => setVisibleCount(filteredProducts.length)}
+              className="px-5 py-3 rounded-xl bg-[#FAF8F5] hover:bg-[#FAF3E3] border border-[#EAE2D5] text-[#2B3A4E] font-bold text-sm transition-all cursor-pointer"
+            >
+              {language === "az"
+                ? `Hamısını göstər (${filteredProducts.length})`
+                : language === "ru"
+                ? `Показать все (${filteredProducts.length})`
+                : `Show All (${filteredProducts.length})`}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

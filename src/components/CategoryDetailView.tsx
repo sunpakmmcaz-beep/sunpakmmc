@@ -46,8 +46,10 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
   const { products, categories, content } = useSiteData();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSubcategory, setSelectedSubcategory] = useState<string>("all");
+  const [visibleCount, setVisibleCount] = useState<number>(24);
 
   useEffect(() => {
+    setVisibleCount(24);
     if (typeof window === "undefined") return;
     const sub = new URLSearchParams(window.location.search).get("sub") || "all";
     setSelectedSubcategory(sub);
@@ -340,10 +342,39 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
 
         {/* Product Cards Grid (Fibonacci gap: gap-[13px] sm:gap-[21px]) */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-[13px] sm:gap-[21px]">
-            {filteredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
+          <div className="space-y-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-[13px] sm:gap-[21px]">
+              {filteredProducts.slice(0, visibleCount).map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+
+            {filteredProducts.length > visibleCount && (
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 24)}
+                  className="px-6 py-3 rounded-xl bg-[#2B3A4E] hover:bg-[#1E2B3A] text-[#E5A83B] font-extrabold text-sm shadow-md transition-all cursor-pointer active:scale-[0.98]"
+                >
+                  {language === "az"
+                    ? `Daha çox göstər (+${Math.min(24, filteredProducts.length - visibleCount)} / qalıb ${filteredProducts.length - visibleCount})`
+                    : language === "ru"
+                    ? `Показать ещё (+${Math.min(24, filteredProducts.length - visibleCount)} / осталось ${filteredProducts.length - visibleCount})`
+                    : `Show More (+${Math.min(24, filteredProducts.length - visibleCount)} / ${filteredProducts.length - visibleCount} left)`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(filteredProducts.length)}
+                  className="px-5 py-3 rounded-xl bg-white hover:bg-[#FAF3E3] border border-[#EAE2D5] text-[#2B3A4E] font-bold text-sm transition-all cursor-pointer"
+                >
+                  {language === "az"
+                    ? `Hamısını göstər (${filteredProducts.length})`
+                    : language === "ru"
+                    ? `Показать все (${filteredProducts.length})`
+                    : `Show All (${filteredProducts.length})`}
+                </button>
+              </div>
+            )}
           </div>
         ) : (
           /* Empty state */

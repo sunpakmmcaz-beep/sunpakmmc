@@ -36,6 +36,7 @@ export function PriceCalculator() {
     currentProduct?.priceIncludesLogo ? 1 : 0
   );
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [calcSearch, setCalcSearch] = useState("");
   const dropdownRef = useRef<HTMLDivElement | null>(null);
 
   // Close dropdown when clicking outside
@@ -282,8 +283,31 @@ export function PriceCalculator() {
 
                 {/* Dropdown list of all real products */}
                 {isDropdownOpen && (
-                  <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-white border-2 border-[#E5A83B] rounded-2xl shadow-2xl p-2 space-y-1 max-h-[320px] overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-150">
-                    {products.map((prod) => {
+                  <div className="absolute left-0 right-0 top-full mt-2 z-50 bg-white border-2 border-[#E5A83B] rounded-2xl shadow-2xl p-2 space-y-1.5 max-h-[340px] flex flex-col animate-in fade-in slide-in-from-top-2 duration-150">
+                    <input
+                      type="text"
+                      value={calcSearch}
+                      onChange={(e) => setCalcSearch(e.target.value)}
+                      placeholder={
+                        language === "az"
+                          ? "Məhsul adı və ya kod ilə axtar..."
+                          : language === "ru"
+                          ? "Поиск по названию или коду..."
+                          : "Search product or code..."
+                      }
+                      className="w-full px-3 py-2 rounded-xl bg-[#FAF8F5] border border-[#EAE2D5] text-xs font-bold text-[#2B3A4E] outline-none focus:border-[#E5A83B] shrink-0"
+                    />
+                    <div className="overflow-y-auto space-y-1 flex-1 pr-0.5">
+                    {products
+                      .filter((prod) => {
+                        const q = calcSearch.toLowerCase().trim();
+                        if (!q) return true;
+                        return (
+                          (prod.title[language] || prod.title.az).toLowerCase().includes(q) ||
+                          prod.code.toLowerCase().includes(q)
+                        );
+                      })
+                      .map((prod) => {
                       const isSelected = prod.id === currentProduct.id;
                       const prodTitle = prod.title[language] || prod.title.az;
                       return (
@@ -326,6 +350,7 @@ export function PriceCalculator() {
                         </button>
                       );
                     })}
+                    </div>
                   </div>
                 )}
 
