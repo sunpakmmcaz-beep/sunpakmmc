@@ -28,26 +28,68 @@ const manrope = Manrope({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.sunpakmmc.com"),
   title:
-    "SUNPAK MMC — Karton Qutu Fabriki | Qablaşdırma və Loqolu Stəkan İstehsalı",
+    "SUNPAK MMC — Pipet, Karton Qutu Fabriki | Kağız Stəkan və HoReCa Qablaşdırma",
   description:
-    "Bakıda kağız stəkanlar, pizza və burger qutuları, kraft çantalar və plastik qablaşdırma istehsalı. Birbaşa istehsalçıdan topdan və pərakəndə satış.",
-  alternates: {
-    canonical: "/",
+    "2015-ci ildən fəaliyyət göstərən SUNPAK MMC: Bakıda pipet, karton qutu, pizza və burger qutuları, kağız stəkan, kraft çanta, pambıqlı çubuq və loqolu qablaşdırma istehsalı. Бумажные стаканы, коробки для пиццы и трубочки оптом в Баку.",
+  keywords: [
+    "SUNPAK MMC",
+    "karton qutu fabriki",
+    "pipet istehsalı Bakı",
+    "kağız stəkanlar",
+    "pizza qutusu",
+    "burger qutusu",
+    "kraft çanta",
+    "loqolu stəkan çapı",
+    "dönər kağızı",
+    "HoReCa qablaşdırma Azərbaycan",
+    "qida streçi",
+    "бумажные стаканы Баку",
+    "коробки для пиццы Баку",
+    "трубочки для напитков оптом",
+    "крафт пакеты Азербайджан",
+    "упаковка с логотипом Баку",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+    yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION || undefined,
   },
   openGraph: {
     title:
       "SUNPAK MMC — Karton Qutu Fabriki | Qablaşdırma və Loqolu Stəkan İstehsalı",
     description:
-      "Bakıda kağız stəkanlar, pizza və burger qutuları, kraft çantalar və plastik qablaşdırma istehsalı. Birbaşa istehsalçıdan topdan və pərakəndə satış.",
+      "Bakıda kağız stəkanlar, pizza və burger qutuları, kraft çantalar, pipetlər və plastik qablaşdırma istehsalı. Birbaşa istehsalçıdan topdan və pərakəndə satış.",
     url: "https://www.sunpakmmc.com",
     siteName: "SUNPAK MMC",
+    locale: "az_AZ",
+    alternateLocale: ["ru_RU", "en_US"],
     type: "website",
     images: [
       {
         url: "/images/hero-banner-assortment.jpg",
-        alt: "SUNPAK MMC — Karton Qutu Fabriki",
+        width: 1200,
+        height: 630,
+        alt: "SUNPAK MMC — Karton Qutu və Qablaşdırma Fabriki",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "SUNPAK MMC — Karton Qutu Fabriki | Kağız Stəkan və Qablaşdırma İstehsalı",
+    description:
+      "Bakıda pipet, karton qutu, kağız stəkan, kraft çanta və loqolu qablaşdırma istehsalı.",
+    images: ["/images/hero-banner-assortment.jpg"],
   },
 };
 

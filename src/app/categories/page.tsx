@@ -6,7 +6,15 @@ import { CategoryDetailView } from "@/components/CategoryDetailView";
 
 export const metadata: Metadata = {
   title: "Məhsul Kateqoriyaları — SUNPAK MMC Karton Qutu və Qablaşdırma Fabriki",
-  description: "SUNPAK MMC bütün qablaşdırma kateqoriyaları: kağız stəkanlar, karton qutular, kraft paketlər və aksessuarlar.",
+  description: "SUNPAK MMC bütün qablaşdırma kateqoriyaları: kağız stəkanlar, karton qutular, kraft paketlər, pipetlər və HoReCa aksessuarları.",
+  alternates: {
+    canonical: "/categories",
+  },
+  openGraph: {
+    title: "Məhsul Kateqoriyaları — SUNPAK MMC",
+    description: "Kağız stəkanlar, pizza qutuları, kraft paketlər və pipetlərin kataloqu.",
+    url: "https://www.sunpakmmc.com/categories",
+  },
 };
 
 export default function CategoriesIndexPage() {

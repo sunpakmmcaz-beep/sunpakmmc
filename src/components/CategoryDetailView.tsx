@@ -51,8 +51,11 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
   useEffect(() => {
     setVisibleCount(24);
     if (typeof window === "undefined") return;
-    const sub = new URLSearchParams(window.location.search).get("sub") || "all";
+    const params = new URLSearchParams(window.location.search);
+    const sub = params.get("sub") || "all";
+    const q = params.get("q") || "";
     setSelectedSubcategory(sub);
+    if (q) setSearchQuery(q);
   }, [categorySlug]);
 
   const allCategoriesTabs = useMemo(

@@ -26,21 +26,83 @@ export async function generateMetadata({
   const content = await getSiteContent();
   const cat = resolveCategory(category, content.categories);
 
+  const catTitle = cat.name?.az || cat.id;
+  const catDesc =
+    cat.description?.az ||
+    `${catTitle} — Bakıda birbaşa istehsalçı SUNPAK MMC anbarından topdan və pərakəndə satış.`;
+
   return {
-    title: `${cat.name.az || cat.id} — SUNPAK MMC Karton Qutu və Qablaşdırma Fabriki`,
-    description: cat.description?.az || "",
+    title: `${catTitle} — SUNPAK MMC Karton Qutu və Qablaşdırma Fabriki`,
+    description: catDesc,
+    keywords: [
+      catTitle,
+      cat.name?.ru || "",
+      cat.name?.en || "",
+      "SUNPAK MMC",
+      "Bakı qablaşdırma",
+      "topdan satış",
+    ].filter(Boolean),
+    alternates: {
+      canonical: `/categories/${category}`,
+    },
     openGraph: {
-      title: `${cat.name.az || cat.id} — SUNPAK MMC`,
-      description: cat.description?.az || "",
+      title: `${catTitle} — SUNPAK MMC`,
+      description: catDesc,
+      url: `https://www.sunpakmmc.com/categories/${category}`,
+      type: "website",
     },
   };
 }
 
 export default async function CategoryPage({ params }: PageProps) {
   const { category } = await params;
+  const content = await getSiteContent();
+  const cat = resolveCategory(category, content.categories);
+  const catTitle = cat.name?.az || cat.id;
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: `${catTitle} — SUNPAK MMC`,
+        description: cat.description?.az || "",
+        url: `https://www.sunpakmmc.com/categories/${category}`,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Ana səhifə",
+            item: "https://www.sunpakmmc.com",
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Kateqoriyalar",
+            item: "https://www.sunpakmmc.com/categories",
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: catTitle,
+            item: `https://www.sunpakmmc.com/categories/${category}`,
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF8F5]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       <Header />
       <main className="flex-1">
         <CategoryDetailView categorySlug={category} />

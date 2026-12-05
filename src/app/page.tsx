@@ -1,4 +1,5 @@
 import React from "react";
+import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { BestsellersSection } from "@/components/BestsellersSection";
@@ -12,9 +13,83 @@ import { ContactsSection } from "@/components/ContactsSection";
 import { MapSection } from "@/components/MapSection";
 import { Footer } from "@/components/Footer";
 
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
 export default function HomePage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Organization", "LocalBusiness"],
+        "@id": "https://www.sunpakmmc.com/#organization",
+        name: "SUNPAK MMC",
+        url: "https://www.sunpakmmc.com",
+        logo: "https://www.sunpakmmc.com/sunpak-logo.png",
+        image: "https://www.sunpakmmc.com/images/hero-banner-assortment.jpg",
+        foundingDate: "2015",
+        description:
+          "2015-ci ildən fəaliyyət göstərən Qafqaz regionunda ilk və tək pipet istehsalı müəssisəsi, karton qutu, kağız stəkan, kraft çanta və HoReCa qablaşdırma fabriki.",
+        telephone: ["+994507951787", "+994553951787"],
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: "Bakı",
+          addressCountry: "AZ",
+        },
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: 40.4154985,
+          longitude: 49.8489925,
+        },
+        openingHoursSpecification: [
+          {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+            ],
+            opens: "09:00",
+            closes: "19:00",
+          },
+        ],
+        areaServed: {
+          "@type": "Country",
+          name: "Azerbaijan",
+        },
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.sunpakmmc.com/#website",
+        url: "https://www.sunpakmmc.com",
+        name: "SUNPAK MMC",
+        inLanguage: ["az", "ru", "en"],
+        publisher: {
+          "@id": "https://www.sunpakmmc.com/#organization",
+        },
+        potentialAction: {
+          "@type": "SearchAction",
+          target: "https://www.sunpakmmc.com/categories/all?q={search_term_string}",
+          "query-input": "required name=search_term_string",
+        },
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen w-full min-w-0 overflow-x-clip flex flex-col bg-[#FAF8F5]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* 3-Tier E-commerce Navbar */}
       <Header />
 
