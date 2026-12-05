@@ -182,6 +182,27 @@ textarea:-webkit-autofill:focus {
   scrollbar-width: none !important; /* Firefox */
 }
 
+/* Seamless single-line partner logo marquee */
+@keyframes partnersMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.partners-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: partnersMarquee 26s linear infinite;
+  will-change: transform;
+}
+
+.partners-marquee:hover .partners-marquee-track {
+  animation-play-state: paused;
+}
+
 
 
 

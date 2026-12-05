@@ -11,14 +11,14 @@ function PartnerLogo({ src, name }: { src?: string; name: string }) {
   if (!src || failed) return null;
 
   return (
-    <div className="h-16 sm:h-20 w-full rounded-xl bg-white border border-[#F0EAE1] p-2.5 flex items-center justify-center mb-3 overflow-hidden shadow-2xs">
+    <div className="h-14 sm:h-16 w-[135px] sm:w-[160px] flex items-center justify-center mb-2">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt={name}
-        loading="lazy"
+        loading="eager"
         onError={() => setFailed(true)}
-        className="max-h-full max-w-full object-contain transition-transform duration-200 group-hover:scale-105"
+        className="max-h-full max-w-full object-contain rounded-lg transition-transform duration-300 group-hover:scale-105"
       />
     </div>
   );
@@ -62,27 +62,46 @@ export function PartnersSection() {
           {titleText}
         </h2>
 
-        {/* Brand Badges Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5">
-          {items.map((partner, idx) => {
-            const tagText = getLocalizedValue(partner.tag, language);
-            return (
+        {/* Seamless Single-Line Auto-Scrolling Marquee */}
+        <div className="relative partners-marquee overflow-hidden py-2">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-20 bg-gradient-to-r from-white to-transparent z-10"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-20 bg-gradient-to-l from-white to-transparent z-10"
+          />
+
+          <div className="partners-marquee-track">
+            {[0, 1].map((dupIdx) => (
               <div
-                key={partner.id || idx}
-                className="bg-[#FAF8F5] hover:bg-white border border-[#EAE2D5] hover:border-[#1E2B3A] rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-between text-center transition-all duration-200 hover:shadow-md group"
+                key={dupIdx}
+                aria-hidden={dupIdx === 1}
+                className="flex shrink-0 items-center gap-10 sm:gap-14 pr-10 sm:pr-14"
               >
-                <PartnerLogo src={partner.logoUrl} name={partner.name} />
-                <span className="text-sm font-extrabold text-[#1E2B3A] group-hover:text-[#C93B2B] transition-colors leading-snug">
-                  {partner.name}
-                </span>
-                {tagText && (
-                  <span className="text-[10px] text-[#8A9BA8] font-medium mt-1">
-                    {tagText}
-                  </span>
-                )}
+                {items.map((partner, idx) => {
+                  const tagText = getLocalizedValue(partner.tag, language);
+                  return (
+                    <div
+                      key={`${dupIdx}-${partner.id || idx}`}
+                      className="flex flex-col items-center justify-center text-center shrink-0 group select-none"
+                    >
+                      <PartnerLogo src={partner.logoUrl} name={partner.name} />
+                      <span className="text-xs sm:text-sm font-bold text-[#1E2B3A] group-hover:text-[#C93B2B] transition-colors whitespace-nowrap leading-snug">
+                        {partner.name}
+                      </span>
+                      {tagText && (
+                        <span className="text-[10px] text-[#8A9BA8] font-medium whitespace-nowrap mt-0.5">
+                          {tagText}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
