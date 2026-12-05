@@ -13,6 +13,8 @@ import {
   getProductMaterial,
   getProductSpecs,
   formatPriceAZN,
+  hasProductPrice,
+  getPriceOnRequestLabel,
 } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSiteData } from "@/context/SiteDataContext";
@@ -121,7 +123,7 @@ export function ProductDetailView({
     setTimeout(() => setIsAdded(false), 1500);
   };
 
-  const whatsappMessage = `${t.catalog.whatsappOrderPrefix}\n• Kod: #${activeCode}\n• ${title}\n• ${t.productDetail.selectedSizePrefix}: ${selectedSize}\n• Qiymət: ${formatPriceAZN(activePrice)}${product.priceIncludesLogo ? ` (${logoPriceNote})` : ""}`;
+  const whatsappMessage = `${t.catalog.whatsappOrderPrefix}\n• Kod: #${activeCode}\n• ${title}\n• ${t.productDetail.selectedSizePrefix}: ${selectedSize}${hasProductPrice(activePrice) ? `\n• Qiymət: ${formatPriceAZN(activePrice)}${product.priceIncludesLogo ? ` (${logoPriceNote})` : ""}` : ""}`;
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     whatsappMessage
   )}`;
@@ -400,14 +402,20 @@ export function ProductDetailView({
               <div className="bg-white p-5 sm:p-6 rounded-2xl border-2 border-[#EAE2D5] shadow-xs space-y-4">
                 <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#F0EAE1]">
                   <div className="space-y-2 min-w-0">
-                    <div className="flex items-baseline gap-2 flex-wrap">
-                      <span className="text-3xl font-black text-[#1E2B3A] tracking-tight">
-                        {formatPriceAZN(activePrice)}
-                      </span>
-                      <span className="text-xs font-bold text-[#8A9BA8]">
-                        / {unitText}
-                      </span>
-                    </div>
+                    {hasProductPrice(activePrice) ? (
+                      <div className="flex items-baseline gap-2 flex-wrap">
+                        <span className="text-3xl font-black text-[#1E2B3A] tracking-tight">
+                          {formatPriceAZN(activePrice)}
+                        </span>
+                        <span className="text-xs font-bold text-[#8A9BA8]">
+                          / {unitText}
+                        </span>
+                      </div>
+                    ) : (
+                      <div className="text-lg sm:text-xl font-extrabold text-[#C88D25]">
+                        {getPriceOnRequestLabel(language)}
+                      </div>
+                    )}
                     {product.priceIncludesLogo && (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40">
                         <Sparkles className="w-3.5 h-3.5 text-[#E5A83B]" />
@@ -464,63 +472,79 @@ export function ProductDetailView({
                   })}
                 </div>
 
-                {/* Quantity Stepper + Add to Cart */}
-                <div className="pt-3 border-t border-[#F0EAE1] flex items-center gap-2.5 sm:gap-3">
-                  <div className="flex items-center border-2 border-[#EAE2D5] rounded-xl bg-[#FAF8F5] overflow-hidden shrink-0">
+                {/* Quantity Stepper + Add to Cart or WhatsApp Quote */}
+                {hasProductPrice(activePrice) ? (
+                  <div className="pt-3 border-t border-[#F0EAE1] flex items-center gap-2.5 sm:gap-3">
+                    <div className="flex items-center border-2 border-[#EAE2D5] rounded-xl bg-[#FAF8F5] overflow-hidden shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                        aria-label="Azalt"
+                        className="w-10 h-11 flex items-center justify-center text-base font-black text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+                      >
+                        -
+                      </button>
+                      <input
+                        type="number"
+                        min={1}
+                        value={quantity}
+                        onChange={(e) => {
+                          const val = parseInt(e.target.value, 10);
+                          setQuantity(Number.isNaN(val) || val < 1 ? 1 : val);
+                        }}
+                        className="w-12 sm:w-14 h-11 text-center text-sm font-black text-[#1E2B3A] bg-transparent focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setQuantity((q) => q + 1)}
+                        aria-label="Artır"
+                        className="w-10 h-11 flex items-center justify-center text-base font-black text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+                      >
+                        +
+                      </button>
+                    </div>
+
                     <button
                       type="button"
-                      onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                      aria-label="Azalt"
-                      className="w-10 h-11 flex items-center justify-center text-base font-black text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+                      onClick={handleAddToCart}
+                      className={`flex-1 min-w-0 h-12 px-4 sm:px-5 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-[0.99] ${
+                        isAdded
+                          ? "bg-[#1FA65D] text-white"
+                          : "bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white"
+                      }`}
                     >
-                      -
-                    </button>
-                    <input
-                      type="number"
-                      min={1}
-                      value={quantity}
-                      onChange={(e) => {
-                        const val = parseInt(e.target.value, 10);
-                        setQuantity(Number.isNaN(val) || val < 1 ? 1 : val);
-                      }}
-                      className="w-12 sm:w-14 h-11 text-center text-sm font-black text-[#1E2B3A] bg-transparent focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => setQuantity((q) => q + 1)}
-                      aria-label="Artır"
-                      className="w-10 h-11 flex items-center justify-center text-base font-black text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
-                    >
-                      +
+                      {isAdded ? (
+                        <>
+                          <Check className="w-5 h-5" />
+                          <span>
+                            {language === "az" ? "Səbətə əlavə edildi!" : language === "ru" ? "Добавлено в корзину!" : "Added to Cart!"}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <ShoppingCart className="w-5 h-5 text-[#E5A83B]" />
+                          <span>
+                            {language === "az" ? "Səbətə at" : language === "ru" ? "Добавить в корзину" : "Add to Cart"}
+                          </span>
+                        </>
+                      )}
                     </button>
                   </div>
-
-                  <button
-                    type="button"
-                    onClick={handleAddToCart}
-                    className={`flex-1 min-w-0 h-12 px-4 sm:px-5 rounded-xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md active:scale-[0.99] ${
-                      isAdded
-                        ? "bg-[#1FA65D] text-white"
-                        : "bg-[#1E2B3A] hover:bg-[#2B3A4E] text-white"
-                    }`}
-                  >
-                    {isAdded ? (
-                      <>
-                        <Check className="w-5 h-5" />
-                        <span>
-                          {language === "az" ? "Səbətə əlavə edildi!" : language === "ru" ? "Добавлено в корзину!" : "Added to Cart!"}
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <ShoppingCart className="w-5 h-5 text-[#E5A83B]" />
-                        <span>
-                          {language === "az" ? "Səbətə at" : language === "ru" ? "Добавить в корзину" : "Add to Cart"}
-                        </span>
-                      </>
-                    )}
-                  </button>
-                </div>
+                ) : (
+                  <div className="pt-3 border-t border-[#F0EAE1]">
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full h-12 px-5 rounded-xl font-extrabold text-sm sm:text-base bg-[#1FA65D] hover:bg-[#178C4D] text-white flex items-center justify-center gap-2 transition-all shadow-md"
+                    >
+                      <WhatsAppIcon className="w-5 h-5 fill-current" />
+                      <span>
+                        {language === "az" ? "WhatsApp ilə qiymət soruş" : language === "ru" ? "Уточнить цену в WhatsApp" : "Request Price on WhatsApp"}
+                      </span>
+                    </a>
+                  </div>
+                )}
               </div>
 
             {/* Specifications Card (Enlarged readable text on mobile, compact on desktop) */}

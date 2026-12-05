@@ -77,31 +77,33 @@ export function WishlistModal() {
                       {product.title.az}
                     </h5>
                     <div className="text-xs font-black text-[#E5A83B] mt-0.5">
-                      {product.price?.toFixed(3) || "0.065"} ₼ / ədəd
+                      {product.price > 0 ? `${product.price.toFixed(3)} ₼ / ədəd` : "Qiymət sorğu əsasında"}
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0">
-                  <button
-                    onClick={() => {
-                      addItem({
-                        productId: product.id,
-                        code: product.code || "3738",
-                        title: product.title.az,
-                        price: product.price || 0.065,
-                        quantity: 500,
-                        imageUrl: product.imageUrl,
-                        size: product.sizes[0] || "Standart",
-                        customLogo: product.customLogo,
-                      });
-                      toggleWishlist(product.id);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#2B3A4E] hover:bg-[#1E2B3A] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
-                  >
-                    <ShoppingBag className="w-3.5 h-3.5 text-[#E5A83B]" />
-                    <span>Səbətə at</span>
-                  </button>
+                  {product.price > 0 && (
+                    <button
+                      onClick={() => {
+                        addItem({
+                          productId: product.id,
+                          code: product.code || "3738",
+                          title: product.title.az,
+                          price: product.price,
+                          quantity: 500,
+                          imageUrl: product.imageUrl,
+                          size: product.sizes[0] || "Standart",
+                          customLogo: product.customLogo,
+                        });
+                        toggleWishlist(product.id);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#2B3A4E] hover:bg-[#1E2B3A] text-white text-xs font-bold transition-all cursor-pointer shadow-xs"
+                    >
+                      <ShoppingBag className="w-3.5 h-3.5 text-[#E5A83B]" />
+                      <span>Səbətə at</span>
+                    </button>
+                  )}
 
                   <button
                     onClick={() => toggleWishlist(product.id)}

@@ -115,6 +115,18 @@ export function getProductSpecs(
   return product.specs || [];
 }
 
+export function hasProductPrice(price: number | undefined | null): boolean {
+  return typeof price === "number" && Number.isFinite(price) && price > 0;
+}
+
+export function getPriceOnRequestLabel(language: Language): string {
+  return language === "az"
+    ? "Qiymət sorğu əsasında"
+    : language === "ru"
+    ? "Цена по запросу"
+    : "Price on request";
+}
+
 export function formatPriceAZN(price: number): string {
   const roundedTwo = Math.round(price * 100) / 100;
   if (Math.abs(price - roundedTwo) < 0.0001) {
@@ -9475,6 +9487,857 @@ export const products: ProductItem[] = [
       "az": "Mikroqofro və bristol karton",
       "ru": "Микрогофро и бристольский картон",
       "en": "Corrugated & bristol board"
+    }
+  },
+  {
+    "id": "yod-birdefelik-50-ed",
+    "code": "1240",
+    "price": 1.2,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "50 ədədlik paket",
+      "ru": "упаковка 50 шт.",
+      "en": "pack of 50 pcs"
+    },
+    "category": "horeca-accessories",
+    "subcategory": "horeca-hygiene",
+    "imageUrl": "https://cdn.clopos.com/sunpak/b2eaafaf-fe09-4801-a8be-bf64f21afd8c/original.jpg",
+    "illustration": "cocktail-pet-cup",
+    "accentTone": "white",
+    "customLogo": false,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Yod birdəfəlik 50 əd.",
+      "ru": "Йодные палочки одноразовые 50 шт.",
+      "en": "Disposable Iodine Swabs 50 pcs"
+    },
+    "description": {
+      "az": "Yod birdəfəlik 50 əd.. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış.",
+      "ru": "Йодные палочки одноразовые 50 шт.. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку.",
+      "en": "Disposable Iodine Swabs 50 pcs. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse."
+    },
+    "sizes": [
+      "50 ədəd"
+    ],
+    "materialInfo": {
+      "az": "HoReCa və tədbirlər üçün sertifikatlı material",
+      "ru": "Сертифицированный материал для HoReCa",
+      "en": "Certified HoReCa supply material"
+    }
+  },
+  {
+    "id": "qutu-plaka-1200-440",
+    "code": "1241",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cardboard-boxes",
+    "subcategory": "cake-dessert-boxes",
+    "imageUrl": "/images/products/mockup-box.jpg",
+    "illustration": "pizza-box",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Qutu plaka 1200*440",
+      "ru": "Картонная заготовка (плака) 1200*440",
+      "en": "Corrugated Sheet Board 1200*440"
+    },
+    "description": {
+      "az": "Qutu plaka 1200*440. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Картонная заготовка (плака) 1200*440. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Corrugated Sheet Board 1200*440. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "1200*440 mm"
+    ],
+    "materialInfo": {
+      "az": "Mikroqofro və bristol karton",
+      "ru": "Микрогофро и бристольский картон",
+      "en": "Corrugated & bristol board"
+    }
+  },
+  {
+    "id": "qutu-plaka-790-400",
+    "code": "1242",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cardboard-boxes",
+    "subcategory": "cake-dessert-boxes",
+    "imageUrl": "/images/products/mockup-box.jpg",
+    "illustration": "pizza-box",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Qutu plaka 790*400",
+      "ru": "Картонная заготовка (плака) 790*400",
+      "en": "Corrugated Sheet Board 790*400"
+    },
+    "description": {
+      "az": "Qutu plaka 790*400. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Картонная заготовка (плака) 790*400. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Corrugated Sheet Board 790*400. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "790*400 mm"
+    ],
+    "materialInfo": {
+      "az": "Mikroqofro və bristol karton",
+      "ru": "Микрогофро и бристольский картон",
+      "en": "Corrugated & bristol board"
+    }
+  },
+  {
+    "id": "qutu-plaka-670-660",
+    "code": "1243",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cardboard-boxes",
+    "subcategory": "cake-dessert-boxes",
+    "imageUrl": "/images/products/mockup-box.jpg",
+    "illustration": "pizza-box",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Qutu plaka 670*660",
+      "ru": "Картонная заготовка (плака) 670*660",
+      "en": "Corrugated Sheet Board 670*660"
+    },
+    "description": {
+      "az": "Qutu plaka 670*660. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Картонная заготовка (плака) 670*660. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Corrugated Sheet Board 670*660. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "670*660 mm"
+    ],
+    "materialInfo": {
+      "az": "Mikroqofro və bristol karton",
+      "ru": "Микрогофро и бристольский картон",
+      "en": "Corrugated & bristol board"
+    }
+  },
+  {
+    "id": "qutu-plaka-30-60-45",
+    "code": "1244",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cardboard-boxes",
+    "subcategory": "cake-dessert-boxes",
+    "imageUrl": "/images/products/mockup-box.jpg",
+    "illustration": "pizza-box",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Qutu plaka 30*60*45",
+      "ru": "Картонная заготовка 30*60*45",
+      "en": "Corrugated Box Board 30*60*45"
+    },
+    "description": {
+      "az": "Qutu plaka 30*60*45. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Картонная заготовка 30*60*45. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Corrugated Box Board 30*60*45. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "30*60*45 sm"
+    ],
+    "materialInfo": {
+      "az": "Mikroqofro və bristol karton",
+      "ru": "Микрогофро и бристольский картон",
+      "en": "Corrugated & bristol board"
+    }
+  },
+  {
+    "id": "qutu-plaka-30-65-50",
+    "code": "1245",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cardboard-boxes",
+    "subcategory": "cake-dessert-boxes",
+    "imageUrl": "/images/products/mockup-box.jpg",
+    "illustration": "pizza-box",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Qutu plaka 30*65*50",
+      "ru": "Картонная заготовка 30*65*50",
+      "en": "Corrugated Box Board 30*65*50"
+    },
+    "description": {
+      "az": "Qutu plaka 30*65*50. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Картонная заготовка 30*65*50. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Corrugated Box Board 30*65*50. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "30*65*50 sm"
+    ],
+    "materialInfo": {
+      "az": "Mikroqofro və bristol karton",
+      "ru": "Микрогофро и бристольский картон",
+      "en": "Corrugated & bristol board"
+    }
+  },
+  {
+    "id": "jelatin-paket-sunpak-40-45",
+    "code": "1246",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "kraft-bags",
+    "subcategory": "jelly-zipper",
+    "imageUrl": "/images/products/kraft-bag-flat-white.jpg",
+    "illustration": "kraft-bag-flat",
+    "accentTone": "white",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Jelatin paket Sunpak 40*45",
+      "ru": "Целлофановый пакет Sunpak 40*45",
+      "en": "Cellophane Pouch Sunpak 40*45"
+    },
+    "description": {
+      "az": "Jelatin paket Sunpak 40*45. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Целлофановый пакет Sunpak 40*45. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Cellophane Pouch Sunpak 40*45. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "40*45 sm"
+    ],
+    "materialInfo": {
+      "az": "Şəffaf qida polipropilen (OPP/PE)",
+      "ru": "Пищевой полипропилен (OPP/PE)",
+      "en": "Food-grade polypropylene (OPP/PE)"
+    }
+  },
+  {
+    "id": "qutu-660-510-310",
+    "code": "1247",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cardboard-boxes",
+    "subcategory": "cake-dessert-boxes",
+    "imageUrl": "/images/products/mockup-box.jpg",
+    "illustration": "pizza-box",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Qutu 660*510*310",
+      "ru": "Коробка 660*510*310",
+      "en": "Carton Box 660*510*310"
+    },
+    "description": {
+      "az": "Qutu 660*510*310. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Коробка 660*510*310. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Carton Box 660*510*310. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "660*510*310 mm"
+    ],
+    "materialInfo": {
+      "az": "Mikroqofro və bristol karton",
+      "ru": "Микрогофро и бристольский картон",
+      "en": "Corrugated & bristol board"
+    }
+  },
+  {
+    "id": "dr-milk-1440-435",
+    "code": "1248",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cardboard-boxes",
+    "subcategory": "cake-dessert-boxes",
+    "imageUrl": "/images/products/mockup-box.jpg",
+    "illustration": "pizza-box",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Dr.milk qutu 1440*435",
+      "ru": "Коробка Dr.milk 1440*435",
+      "en": "Dr.milk Carton 1440*435"
+    },
+    "description": {
+      "az": "Dr.milk qutu 1440*435. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Коробка Dr.milk 1440*435. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Dr.milk Carton 1440*435. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "1440*435 mm"
+    ],
+    "materialInfo": {
+      "az": "Mikroqofro və bristol karton",
+      "ru": "Микрогофро и бристольский картон",
+      "en": "Corrugated & bristol board"
+    }
+  },
+  {
+    "id": "qutu-45-35-35-elsan",
+    "code": "1249",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cardboard-boxes",
+    "subcategory": "cake-dessert-boxes",
+    "imageUrl": "/images/products/mockup-box.jpg",
+    "illustration": "pizza-box",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Qutu 45*35*35 Elsan",
+      "ru": "Коробка 45*35*35 Elsan",
+      "en": "Elsan Box 45*35*35"
+    },
+    "description": {
+      "az": "Qutu 45*35*35 Elsan. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Коробка 45*35*35 Elsan. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Elsan Box 45*35*35. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "45*35*35 sm"
+    ],
+    "materialInfo": {
+      "az": "Mikroqofro və bristol karton",
+      "ru": "Микрогофро и бристольский картон",
+      "en": "Corrugated & bristol board"
+    }
+  },
+  {
+    "id": "sar-basligi-rengli",
+    "code": "1250",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "horeca-accessories",
+    "subcategory": "balloon-lollipop",
+    "imageUrl": "https://cdn.clopos.com/sunpak/39a6569e-dd3a-4aaa-a668-ca248bc4bc7c/original.jpg",
+    "illustration": "cocktail-pet-cup",
+    "accentTone": "navy",
+    "customLogo": false,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Şar başlığı rəngli",
+      "ru": "Насадка для шаров цветная",
+      "en": "Colored Balloon Cup Holder"
+    },
+    "description": {
+      "az": "Şar başlığı rəngli. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış.",
+      "ru": "Насадка для шаров цветная. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку.",
+      "en": "Colored Balloon Cup Holder. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse."
+    },
+    "sizes": [
+      "Standart"
+    ],
+    "materialInfo": {
+      "az": "HoReCa və tədbirlər üçün sertifikatlı material",
+      "ru": "Сертифицированный материал для HoReCa",
+      "en": "Certified HoReCa supply material"
+    }
+  },
+  {
+    "id": "paket-kise",
+    "code": "1251",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "kraft-bags",
+    "subcategory": "bags",
+    "imageUrl": "/images/products/hero-bag-white.jpg",
+    "illustration": "kraft-bag-twisted",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Paket kisə",
+      "ru": "Пакет-сумка",
+      "en": "Carrier Bag Pouch"
+    },
+    "description": {
+      "az": "Paket kisə. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Пакет-сумка. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Carrier Bag Pouch. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "Standart"
+    ],
+    "materialInfo": {
+      "az": "Ekoloji təmiz kraft və ya qida kağızı",
+      "ru": "Экологичный крафт или пищевая бумага",
+      "en": "Eco-friendly kraft or food-grade paper"
+    }
+  },
+  {
+    "id": "doner-kagizi-sekilli-craft",
+    "code": "1252",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "kraft-bags",
+    "subcategory": "food-papers",
+    "imageUrl": "/images/products/doner-paper-white.jpg",
+    "illustration": "kraft-bag-flat",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Dönər kağızı şəkilli kraft",
+      "ru": "Крафт-бумага для донера с принтом",
+      "en": "Printed Kraft Doner Paper"
+    },
+    "description": {
+      "az": "Dönər kağızı şəkilli kraft. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Крафт-бумага для донера с принтом. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Printed Kraft Doner Paper. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "Standart"
+    ],
+    "materialInfo": {
+      "az": "Qida təhlükəsiz perqament və qablaşdırma kağızı",
+      "ru": "Пищевой пергамент и оберточная бумага",
+      "en": "Food-grade parchment & wrapping paper"
+    }
+  },
+  {
+    "id": "perqament-kagiz",
+    "code": "1253",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "kraft-bags",
+    "subcategory": "food-papers",
+    "imageUrl": "/images/products/pizza-parchment-white.jpg",
+    "illustration": "kraft-bag-flat",
+    "accentTone": "white",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Perqament kağız",
+      "ru": "Пергаментная бумага",
+      "en": "Parchment Baking Paper"
+    },
+    "description": {
+      "az": "Perqament kağız. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Пергаментная бумага. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Parchment Baking Paper. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "Standart"
+    ],
+    "materialInfo": {
+      "az": "Qida təhlükəsiz perqament və qablaşdırma kağızı",
+      "ru": "Пищевой пергамент и оберточная бумага",
+      "en": "Food-grade parchment & wrapping paper"
+    }
+  },
+  {
+    "id": "canta-22-18-10",
+    "code": "1254",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "kraft-bags",
+    "subcategory": "bags",
+    "imageUrl": "/images/products/hero-bag-white.jpg",
+    "illustration": "kraft-bag-twisted",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Çanta 22*18*10",
+      "ru": "Крафт-пакет 22*18*10",
+      "en": "Kraft Bag 22*18*10"
+    },
+    "description": {
+      "az": "Çanta 22*18*10. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Крафт-пакет 22*18*10. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Kraft Bag 22*18*10. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "22*18*10 sm"
+    ],
+    "materialInfo": {
+      "az": "Ekoloji təmiz kraft və ya qida kağızı",
+      "ru": "Экологичный крафт или пищевая бумага",
+      "en": "Eco-friendly kraft or food-grade paper"
+    }
+  },
+  {
+    "id": "canta-ag-23-18-10",
+    "code": "1255",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "kraft-bags",
+    "subcategory": "bags",
+    "imageUrl": "/images/products/kraft-bag-flat-white.jpg",
+    "illustration": "kraft-bag-twisted",
+    "accentTone": "white",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Çanta ağ 23*18*10",
+      "ru": "Белый пакет 23*18*10",
+      "en": "White Carry Bag 23*18*10"
+    },
+    "description": {
+      "az": "Çanta ağ 23*18*10. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Белый пакет 23*18*10. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "White Carry Bag 23*18*10. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "23*18*10 sm"
+    ],
+    "materialInfo": {
+      "az": "Ekoloji təmiz kraft və ya qida kağızı",
+      "ru": "Экологичный крафт или пищевая бумага",
+      "en": "Eco-friendly kraft or food-grade paper"
+    }
+  },
+  {
+    "id": "stekan-12-oz-ag-tek-qat",
+    "code": "1256",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "coffee-cups",
+    "subcategory": "paper-cups",
+    "imageUrl": "/images/products/blank-cup.jpg",
+    "illustration": "coffee-cup-logo",
+    "accentTone": "white",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Stəkan 12 oz ağ tək qat",
+      "ru": "Стакан 12 oz белый однослойный",
+      "en": "12 oz Single Wall White Cup"
+    },
+    "description": {
+      "az": "Stəkan 12 oz ağ tək qat. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Стакан 12 oz белый однослойный. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "12 oz Single Wall White Cup. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "12 oz (350 ml)"
+    ],
+    "materialInfo": {
+      "az": "100% qida sertifikatlı selüloz karton",
+      "ru": "100% пищевой целлюлозный картон",
+      "en": "100% food-grade cellulose paperboard"
+    }
+  },
+  {
+    "id": "kraft-canta-26-15-30",
+    "code": "1257",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "kraft-bags",
+    "subcategory": "bags",
+    "imageUrl": "/images/products/hero-bag-white.jpg",
+    "illustration": "kraft-bag-twisted",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Kraft çanta 26*15*30",
+      "ru": "Крафт-пакет 26*15*30",
+      "en": "Kraft Bag 26*15*30"
+    },
+    "description": {
+      "az": "Kraft çanta 26*15*30. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Крафт-пакет 26*15*30. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Kraft Bag 26*15*30. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "26*15*30 sm"
+    ],
+    "materialInfo": {
+      "az": "Ekoloji təmiz kraft və ya qida kağızı",
+      "ru": "Экологичный крафт или пищевая бумага",
+      "en": "Eco-friendly kraft or food-grade paper"
+    }
+  },
+  {
+    "id": "tendir-corek-kagizi-40-40",
+    "code": "1258",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "kraft-bags",
+    "subcategory": "food-papers",
+    "imageUrl": "/images/products/velginski-paper-white.jpg",
+    "illustration": "kraft-bag-flat",
+    "accentTone": "white",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Təndir çörək kağızı 40*40",
+      "ru": "Бумага для тандырного хлеба 40*40",
+      "en": "Tandoor Bread Paper 40*40"
+    },
+    "description": {
+      "az": "Təndir çörək kağızı 40*40. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Бумага для тандырного хлеба 40*40. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Tandoor Bread Paper 40*40. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "40*40 sm"
+    ],
+    "materialInfo": {
+      "az": "Qida təhlükəsiz perqament və qablaşdırma kağızı",
+      "ru": "Пищевой пергамент и оберточная бумага",
+      "en": "Food-grade parchment & wrapping paper"
+    }
+  },
+  {
+    "id": "qutu-1390-527-hoops",
+    "code": "1259",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cardboard-boxes",
+    "subcategory": "cake-dessert-boxes",
+    "imageUrl": "/images/products/mockup-box.jpg",
+    "illustration": "pizza-box",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Qutu 1390*527 Hoops",
+      "ru": "Коробка 1390*527 Hoops",
+      "en": "Hoops Carton 1390*527"
+    },
+    "description": {
+      "az": "Qutu 1390*527 Hoops. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Коробка 1390*527 Hoops. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Hoops Carton 1390*527. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "1390*527 mm"
+    ],
+    "materialInfo": {
+      "az": "Mikroqofro və bristol karton",
+      "ru": "Микрогофро и бристольский картон",
+      "en": "Corrugated & bristol board"
+    }
+  },
+  {
+    "id": "fuje-stekan-350-ml-boyuk",
+    "code": "1260",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cocktail-cups",
+    "subcategory": "fuje-cups",
+    "imageUrl": "/images/products/hero-pet-white.jpg",
+    "illustration": "cocktail-pet-cup",
+    "accentTone": "white",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Fuje stəkan 350 ml böyük",
+      "ru": "Бокал Фуже 350 мл большой",
+      "en": "Large Fuje Cup 350 ml"
+    },
+    "description": {
+      "az": "Fuje stəkan 350 ml böyük. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Бокал Фуже 350 мл большой. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Large Fuje Cup 350 ml. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "350 ml"
+    ],
+    "materialInfo": {
+      "az": "Şəffaf qida təhlükəsiz PET / termoplast",
+      "ru": "Прозрачный пищевой ПЭТ / термопласт",
+      "en": "Crystal-clear food-grade PET / thermoplast"
+    }
+  },
+  {
+    "id": "holder-canta-8-oz-ikili",
+    "code": "1261",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "coffee-cups",
+    "subcategory": "lids-holders",
+    "imageUrl": "/images/products/cup-holder-white.jpg",
+    "illustration": "cup-holder",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Holder çanta 8 oz ikili",
+      "ru": "Держатель-переноска на 2 стакана 8 oz",
+      "en": "2-Cup Carrier Bag Holder 8 oz"
+    },
+    "description": {
+      "az": "Holder çanta 8 oz ikili. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Держатель-переноска на 2 стакана 8 oz. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "2-Cup Carrier Bag Holder 8 oz. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "8 oz (2-li)"
+    ],
+    "materialInfo": {
+      "az": "Sıxlaşdırılmış qəliblənmiş karton (Holder)",
+      "ru": "Формованный прессованный картон (холдер)",
+      "en": "Molded pressed cardboard holder"
+    }
+  },
+  {
+    "id": "holder-canta-12-oz-ikili",
+    "code": "1262",
+    "price": 0,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "coffee-cups",
+    "subcategory": "lids-holders",
+    "imageUrl": "/images/products/cup-holder-white.jpg",
+    "illustration": "cup-holder",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Holder çanta 12 oz ikili",
+      "ru": "Держатель-переноска на 2 стакана 12 oz",
+      "en": "2-Cup Carrier Bag Holder 12 oz"
+    },
+    "description": {
+      "az": "Holder çanta 12 oz ikili. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Держатель-переноска на 2 стакана 12 oz. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "2-Cup Carrier Bag Holder 12 oz. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "12 oz (2-li)"
+    ],
+    "materialInfo": {
+      "az": "Sıxlaşdırılmış qəliblənmiş karton (Holder)",
+      "ru": "Формованный прессованный картон (холдер)",
+      "en": "Molded pressed cardboard holder"
     }
   }
 ];

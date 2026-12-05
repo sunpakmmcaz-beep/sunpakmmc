@@ -236,7 +236,9 @@ export function Header() {
                       </span>
                       <p className="text-xs font-bold text-[#1E2B3A] truncate">{item.title[language]}</p>
                     </div>
-                    <p className="text-[11px] text-[#C88D25] font-semibold">{item.price.toFixed(3)} ₼ / ədəd</p>
+                    {item.price > 0 && (
+                      <p className="text-[11px] text-[#C88D25] font-semibold">{item.price.toFixed(3)} ₼ / ədəd</p>
+                    )}
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#8A9BA8]" />
                 </a>
@@ -455,7 +457,9 @@ export function Header() {
                       </span>
                       <p className="text-xs font-bold text-[#1E2B3A] truncate">{item.title[language]}</p>
                     </div>
-                    <p className="text-[11px] text-[#C88D25] font-semibold">{item.price.toFixed(3)} ₼ / ədəd</p>
+                    {item.price > 0 && (
+                      <p className="text-[11px] text-[#C88D25] font-semibold">{item.price.toFixed(3)} ₼ / ədəd</p>
+                    )}
                   </div>
                   <ArrowRight className="w-3.5 h-3.5 text-[#8A9BA8]" />
                 </a>

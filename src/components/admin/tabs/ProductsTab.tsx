@@ -434,7 +434,7 @@ export function ProductsTab({
                     </div>
 
                     <span className="absolute top-2 right-2 px-2.5 py-0.5 rounded-md bg-[#FAF3E3] border border-[#E5A83B]/40 text-[#1E2B3A] text-xs font-black shadow-2xs">
-                      {formatPriceAZN(product.price)}
+                      {product.price > 0 ? formatPriceAZN(product.price) : "Sorğu ilə"}
                     </span>
                   </div>
 

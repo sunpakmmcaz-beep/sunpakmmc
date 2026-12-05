@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
 import { useSiteData } from "@/context/SiteDataContext";
-import { ProductItem, getProductCode, getProductPrice, getProductUnitLabel, formatPriceAZN } from "@/data/products";
+import { ProductItem, getProductCode, getProductPrice, getProductUnitLabel, formatPriceAZN, hasProductPrice, getPriceOnRequestLabel } from "@/data/products";
 import { Heart, ShoppingCart, ChevronLeft, ChevronRight, Check, Sparkles } from "lucide-react";
 
 export function BestsellersSection() {
@@ -179,80 +179,96 @@ export function BestsellersSection() {
 
                 {/* Bottom Controls: Price, Stepper, and Add To Cart */}
                 <div className="mt-4 pt-3 border-t border-[#F0EAE1] space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div>
-                      <div className="flex items-baseline gap-1.5 flex-wrap">
-                        <span className="text-lg font-black text-[#1E2B3A] tracking-tight">
-                          {formatPriceAZN(getProductPrice(item, item.sizes[0]))}
-                        </span>
-                        {item.priceIncludesLogo && (
-                          <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40">
-                            {language === "az" ? "loqo ilə" : language === "ru" ? "с лого" : "with logo"}
+                  {hasProductPrice(getProductPrice(item, item.sizes[0])) ? (
+                    <>
+                      <div className="flex items-center justify-between gap-2">
+                        <div>
+                          <div className="flex items-baseline gap-1.5 flex-wrap">
+                            <span className="text-lg font-black text-[#1E2B3A] tracking-tight">
+                              {formatPriceAZN(getProductPrice(item, item.sizes[0]))}
+                            </span>
+                            {item.priceIncludesLogo && (
+                              <span className="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[#FAF3E3] text-[#C88D25] border border-[#E5A83B]/40">
+                                {language === "az" ? "loqo ilə" : language === "ru" ? "с лого" : "with logo"}
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[10px] text-[#8A9BA8] font-medium">
+                            {getProductUnitLabel(item, item.sizes[0], language)}
+                          </div>
+                        </div>
+
+                        {/* Quantity Stepper */}
+                        <div
+                          data-no-card-nav="true"
+                          onClick={(e) => e.stopPropagation()}
+                          className="flex items-center border border-[#D5DCE4] rounded-lg bg-[#FAF8F5] overflow-hidden cursor-default"
+                        >
+                          <button
+                            onClick={() => handleQtyChange(item.id, -1)}
+                            className="w-7 h-7 flex items-center justify-center text-xs font-bold text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+                          >
+                            -
+                          </button>
+                          <span className="w-8 text-center text-xs font-bold text-[#1E2B3A] select-none">
+                            {currentQty}
                           </span>
+                          <button
+                            onClick={() => handleQtyChange(item.id, 1)}
+                            className="w-7 h-7 flex items-center justify-center text-xs font-bold text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+                          >
+                            +
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Add to Cart Button (Monopak Style: Səbətə at) */}
+                      <button
+                        onClick={() => handleAddToCart(item)}
+                        className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs ${
+                          isAdded
+                            ? "bg-[#1FA65D] text-white"
+                            : "bg-white hover:bg-[#1E2B3A] text-[#1E2B3A] hover:text-white border border-[#1E2B3A]"
+                        }`}
+                      >
+                        {isAdded ? (
+                          <>
+                            <Check className="w-4 h-4" />
+                            <span>
+                              {language === "az"
+                                ? "Əlavə edildi!"
+                                : language === "ru"
+                                ? "Добавлено!"
+                                : "Added!"}
+                            </span>
+                          </>
+                        ) : (
+                          <>
+                            <ShoppingCart className="w-4 h-4" />
+                            <span>
+                              {language === "az"
+                                ? "Səbətə at"
+                                : language === "ru"
+                                ? "В корзину"
+                                : "Add to cart"}
+                            </span>
+                          </>
                         )}
-                      </div>
-                      <div className="text-[10px] text-[#8A9BA8] font-medium">
-                        {getProductUnitLabel(item, item.sizes[0], language)}
-                      </div>
-                    </div>
-
-                    {/* Quantity Stepper */}
-                    <div
-                      data-no-card-nav="true"
-                      onClick={(e) => e.stopPropagation()}
-                      className="flex items-center border border-[#D5DCE4] rounded-lg bg-[#FAF8F5] overflow-hidden cursor-default"
-                    >
-                      <button
-                        onClick={() => handleQtyChange(item.id, -1)}
-                        className="w-7 h-7 flex items-center justify-center text-xs font-bold text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
-                      >
-                        -
                       </button>
-                      <span className="w-8 text-center text-xs font-bold text-[#1E2B3A] select-none">
-                        {currentQty}
-                      </span>
-                      <button
-                        onClick={() => handleQtyChange(item.id, 1)}
-                        className="w-7 h-7 flex items-center justify-center text-xs font-bold text-[#1E2B3A] hover:bg-[#EAE2D5] transition-colors cursor-pointer"
+                    </>
+                  ) : (
+                    <div className="space-y-2">
+                      <div className="text-xs font-bold text-[#C88D25]">
+                        {getPriceOnRequestLabel(language)}
+                      </div>
+                      <Link
+                        href={`/products/${item.id}`}
+                        className="w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 bg-[#FAF8F5] hover:bg-[#1E2B3A] text-[#1E2B3A] hover:text-white border border-[#EAE2D5] transition-all"
                       >
-                        +
-                      </button>
+                        <span>{language === "az" ? "Ətraflı bax" : language === "ru" ? "Подробнее" : "View details"}</span>
+                      </Link>
                     </div>
-                  </div>
-
-                  {/* Add to Cart Button (Monopak Style: Səbətə at) */}
-                  <button
-                    onClick={() => handleAddToCart(item)}
-                    className={`w-full py-2.5 px-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xs ${
-                      isAdded
-                        ? "bg-[#1FA65D] text-white"
-                        : "bg-white hover:bg-[#1E2B3A] text-[#1E2B3A] hover:text-white border border-[#1E2B3A]"
-                    }`}
-                  >
-                    {isAdded ? (
-                      <>
-                        <Check className="w-4 h-4" />
-                        <span>
-                          {language === "az"
-                            ? "Əlavə edildi!"
-                            : language === "ru"
-                            ? "Добавлено!"
-                            : "Added!"}
-                        </span>
-                      </>
-                    ) : (
-                      <>
-                        <ShoppingCart className="w-4 h-4" />
-                        <span>
-                          {language === "az"
-                            ? "Səbətə at"
-                            : language === "ru"
-                            ? "В корзину"
-                            : "Add to cart"}
-                        </span>
-                      </>
-                    )}
-                  </button>
+                  )}
                 </div>
               </div>
             );

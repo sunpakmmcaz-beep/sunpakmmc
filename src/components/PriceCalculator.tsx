@@ -300,6 +300,7 @@ export function PriceCalculator() {
                     <div className="overflow-y-auto space-y-1 flex-1 pr-0.5">
                     {products
                       .filter((prod) => {
+                        if (prod.price <= 0) return false;
                         const q = calcSearch.toLowerCase().trim();
                         if (!q) return true;
                         return (
