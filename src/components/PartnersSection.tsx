@@ -11,11 +11,12 @@ function PartnerLogo({ src, name }: { src?: string; name: string }) {
   if (!src || failed) return null;
 
   return (
-    <div className="h-11 sm:h-12 w-full flex items-center justify-center mb-1.5 px-1">
+    <div className="h-16 sm:h-20 w-full rounded-xl bg-white border border-[#F0EAE1] p-2.5 flex items-center justify-center mb-3 overflow-hidden shadow-2xs">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src}
         alt={name}
+        loading="lazy"
         onError={() => setFailed(true)}
         className="max-h-full max-w-full object-contain transition-transform duration-200 group-hover:scale-105"
       />
@@ -61,14 +62,14 @@ export function PartnersSection() {
           {titleText}
         </h2>
 
-        {/* Brand Badges Grid (Fibonacci gap) */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-[13px] sm:gap-[21px]">
+        {/* Brand Badges Grid */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5 sm:gap-5">
           {items.map((partner, idx) => {
             const tagText = getLocalizedValue(partner.tag, language);
             return (
               <div
                 key={partner.id || idx}
-                className="bg-[#FAF8F5] hover:bg-white border border-[#EAE2D5] hover:border-[#1E2B3A] rounded-xl p-3.5 flex flex-col items-center justify-center text-center transition-all duration-200 hover:shadow-xs group min-h-[85px]"
+                className="bg-[#FAF8F5] hover:bg-white border border-[#EAE2D5] hover:border-[#1E2B3A] rounded-2xl p-4 sm:p-5 flex flex-col items-center justify-between text-center transition-all duration-200 hover:shadow-md group"
               >
                 <PartnerLogo src={partner.logoUrl} name={partner.name} />
                 <span className="text-sm font-extrabold text-[#1E2B3A] group-hover:text-[#C93B2B] transition-colors leading-snug">
