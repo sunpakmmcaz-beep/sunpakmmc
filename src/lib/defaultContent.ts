@@ -404,16 +404,19 @@ export const defaultSiteContent: SiteContent = {
     },
     paragraphs: {
       az: [
-        "SUNPAK MMC olaraq restoran, kafe, qəhvəxana, çatdırılma xidmətləri və pərakəndə satış nöqtələri üçün ekoloji cəhətdən təmiz, yüksək keyfiyyətli kağız və karton qablaşdırma məhsulları istehsal edirik.",
-        "İstehsal xətlərimiz beynəlxalq standartlara cavab verən müasir avadanlıqlarla təchiz olunmuşdur. Bütün məhsullarımız qida təhlükəsizliyi sertifikatlarına malik ilkin xammaldan hazırlanır.",
+        "SUNPAK MMC şirkəti 2015-ci ildən Qafqaz regionunda fəaliyyətə başlamış ilk və tək pipet istehsalı müəssisəsidir. Şirkətin daxilində pipet istehsalı fabriki, karton qutu istehsalı fabriki, pambıqlı çubuq istehsal xətti, loqolu məhsul hazırlanması sahəsi və digər istehsalat sahələri mövcuddur.",
+        "Birbaşa olaraq xarici ölkələrdən qeyri-qida məhsullarının — streç, folqa, digər «take-away» məhsulları və bir çox təmizlik vasitələrinin idxalı da mövcuddur.",
+        "Əsasən otel, restoran, kafe və digər ictimai iaşə obyektlərinin qeyri-qida malları ilə təmin olunması üçün xidmət göstəririk. Bizimlə əməkdaşlıq etdiyiniz üçün sizə təşəkkür edirik!",
       ],
       en: [
-        "SUNPAK LLC is a leading packaging manufacturer supplying eco-friendly paper cups, boxes, and kraft bags to restaurants, coffee shops, bakeries, and retail brands across Azerbaijan.",
-        "Equipped with modern European-standard machinery, we guarantee certified food-grade materials, immaculate print fidelity, and competitive wholesale pricing directly from factory.",
+        "Founded in 2015, SUNPAK MMC is the first and only drinking straw manufacturing enterprise operating in the Caucasus region. Our facility encompasses a straw manufacturing factory, a cardboard box factory, a cotton swab production line, a custom logo printing workshop, and additional production units.",
+        "We also directly import non-food HoReCa supplies from abroad, including stretch film, aluminum foil, takeaway packaging items, and a wide range of cleaning products.",
+        "We primarily serve hotels, restaurants, cafes, and other catering establishments with reliable non-food supply solutions. Thank you for partnering with us!",
       ],
       ru: [
-        "SUNPAK MMC — современный производитель экологичной бумажной и картонной упаковки для ресторанов, кофеен, служб доставки и ритейла по всему Азербайджану.",
-        "Наши производственные линии оснащены современным оборудованием. Вся упаковка изготавливается из первичного сертифицированного сырья, безопасного для контакта с горячими и холодными продуктами.",
+        "Компания SUNPAK MMC, начавшая свою деятельность в 2015 году, является первым и единственным предприятием по производству трубочек (пипетов) в Кавказском регионе. В структуру компании входят фабрика по производству трубочек, фабрика по производству картонных коробок, линия по выпуску ватных палочек, участок изготовления брендированной продукции с логотипом и другие производственные цеха.",
+        "Мы также осуществляем прямой импорт непродовольственных товаров из зарубежных стран: стретч-пленки, фольги, другой продукции формата «take-away» и широкого ассортимента чистящих средств.",
+        "В основном мы обеспечиваем непродовольственными товарами отели, рестораны, кафе и другие объекты общественного питания. Благодарим вас за сотрудничество с нами!",
       ],
     },
     features: [
