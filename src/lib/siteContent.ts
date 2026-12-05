@@ -71,13 +71,15 @@ export async function getSiteContent(): Promise<SiteContent> {
 }
 
 export async function getPublicSiteContent(): Promise<Omit<SiteContent, "adminPassword">> {
-  const full = await getSiteContent();
+  const full = await fetchSiteContentFromOrigin();
+  cachedContent = full;
+  lastFetchTime = Date.now();
   const { adminPassword: _omit, ...safeContent } = full;
   return safeContent;
 }
 
 export async function saveSiteContent(newContent: Partial<SiteContent>): Promise<SiteContent> {
-  const current = await getSiteContent();
+  const current = await fetchSiteContentFromOrigin();
   const { adminPassword: _dropNew, ...safeNew } = newContent;
   const { adminPassword: _dropCurr, ...safeCurrent } = current;
   const merged: SiteContent = {
