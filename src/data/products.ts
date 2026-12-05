@@ -125,310 +125,6 @@ export function formatPriceAZN(price: number): string {
 
 export const products: ProductItem[] = [
   {
-    "id": "12oz-coffee-cup-logo",
-    "code": "3738",
-    "price": 0.2,
-    "sizePrices": {
-      "8 oz": 0.2,
-      "12 oz": 0.24,
-      "16 oz": 0.27
-    },
-    "priceIncludesLogo": true,
-    "category": "coffee-cups",
-    "subcategory": "paper-cups",
-    "imageUrl": "/images/products/hero-coffee-white.jpg",
-    "illustration": "coffee-cup-logo",
-    "accentTone": "kraft",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 500,
-    "featuredBadge": {
-      "az": "Loqo Daxil",
-      "en": "Logo Included",
-      "ru": "С логотипом"
-    },
-    "title": {
-      "az": "Kofe Stəkanı (8 / 12 / 16 oz) - Loqo ilə",
-      "en": "Coffee Cup (8 / 12 / 16 oz) - With Logo",
-      "ru": "Кофейный стакан (8 / 12 / 16 oz) - С логотипом"
-    },
-    "description": {
-      "az": "İsti içkilər üçün sızdırmaz yüksək sıxlıqlı kağız stəkan. Göstərilən qiymətə brendinizin loqotip çapı daxildir.",
-      "en": "Leak-proof high-density paper cup for hot beverages. Listed price includes custom printing of your brand logo.",
-      "ru": "Герметичный плотный бумажный стакан для горячих напитков. Указанная цена включает печать вашего логотипа."
-    },
-    "sizes": [
-      "8 oz",
-      "12 oz",
-      "16 oz"
-    ],
-    "materialInfo": {
-      "az": "100% Qida kağızı + PE örtük",
-      "en": "100% Food-grade paper + PE lining",
-      "ru": "100% Пищевой картон + PE ламинация"
-    }
-  },
-  {
-    "id": "french-fries-box",
-    "code": "3742",
-    "price": 0.18,
-    "sizePrices": {
-      "90 qr": 0.18,
-      "140 qr": 0.21
-    },
-    "priceIncludesLogo": true,
-    "category": "cardboard-boxes",
-    "subcategory": "burger-fries",
-    "imageUrl": "/images/products/french-fries-white.jpg",
-    "illustration": "fries-box",
-    "accentTone": "white",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 500,
-    "featuredBadge": {
-      "az": "Loqo Daxil",
-      "en": "Logo Included",
-      "ru": "С логотипом"
-    },
-    "title": {
-      "az": "Fri Box (90 qr / 140 qr) - Loqo ilə",
-      "en": "French Fries Box (90g / 140g) - With Logo",
-      "ru": "Коробка для картофеля фри (90 г / 140 г) - С логотипом"
-    },
-    "description": {
-      "az": "Rahat tutulan erqonomik dizaynlı kartof fri qutuları (90 qr və 140 qr). Göstərilən qiymətə fərdi loqo çapı daxildir.",
-      "en": "Ergonomic stand-up French fries boxes (90g and 140g). Listed price includes custom logo printing.",
-      "ru": "Удобные картонные коробочки для картофеля фри (90 г и 140 г). В стоимость включена печать логотипа."
-    },
-    "sizes": [
-      "90 qr",
-      "140 qr"
-    ],
-    "materialInfo": {
-      "az": "250-280 qr/m² xrom-erzats / kraft",
-      "en": "250-280 gsm food-safe paperboard",
-      "ru": "250-280 г/м² целлюлозный картон"
-    }
-  },
-  {
-    "id": "pide-box",
-    "code": "3749",
-    "price": 0.32,
-    "sizePrices": {
-      "Standart": 0.32
-    },
-    "priceIncludesLogo": true,
-    "category": "cardboard-boxes",
-    "subcategory": "pizza-pide",
-    "imageUrl": "/images/products/pide-box-white.jpg",
-    "illustration": "pizza-box",
-    "accentTone": "kraft",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 300,
-    "featuredBadge": {
-      "az": "Loqo Daxil",
-      "en": "Logo Included",
-      "ru": "С логотипом"
-    },
-    "title": {
-      "az": "Pide Qutusu - Loqo ilə",
-      "en": "Pide Box - With Logo",
-      "ru": "Коробка для пиде - С логотипом"
-    },
-    "description": {
-      "az": "İsti pide və lahmacun çatdırılması üçün möhkəm mikroqofro karton qutu. Göstərilən qiymətə fərdi loqo çapı daxildir.",
-      "en": "Sturdy corrugated cardboard box for hot pide and flatbread delivery. Listed price includes custom logo printing.",
-      "ru": "Прочная коробка из микрогофрокартона для доставки пиде и выпечки. В стоимость включена печать логотипа."
-    },
-    "sizes": [
-      "Standart"
-    ],
-    "materialInfo": {
-      "az": "3 qatlı mikroqofro karton",
-      "en": "3-ply corrugated cardboard",
-      "ru": "3-слойный микрогофрокартон"
-    }
-  },
-  {
-    "id": "kraft-bag-twisted",
-    "code": "3743",
-    "price": 0.35,
-    "sizePrices": {
-      "10 × 26 × 30 sm": 0.35,
-      "15 × 28 × 33 sm": 0.4,
-      "28 × 15 × 35 sm": 0.45
-    },
-    "priceIncludesLogo": true,
-    "category": "kraft-bags",
-    "subcategory": "bags",
-    "imageUrl": "/images/products/hero-bag-white.jpg",
-    "illustration": "kraft-bag-twisted",
-    "accentTone": "kraft",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 250,
-    "featuredBadge": {
-      "az": "Loqo Daxil",
-      "en": "Logo Included",
-      "ru": "С логотипом"
-    },
-    "title": {
-      "az": "Kraft Çanta - Loqo ilə",
-      "en": "Kraft Bag - With Logo",
-      "ru": "Крафт-пакет - С логотипом"
-    },
-    "description": {
-      "az": "Yüksək ağırlığa davamlı kraft çantalar (10×26×30, 15×28×33, 28×15×35 sm). Göstərilən qiymətə brendinizin loqotip çapı daxildir.",
-      "en": "Heavy-duty kraft paper bags with custom logo printing included.",
-      "ru": "Прочные крафт-пакеты (10×26×30, 15×28×33, 28×15×35 см). В стоимость включена печать логотипа."
-    },
-    "sizes": [
-      "10 × 26 × 30 sm",
-      "15 × 28 × 33 sm",
-      "28 × 15 × 35 sm"
-    ],
-    "materialInfo": {
-      "az": "90-120 qr/m² qəhvəyi və ya ağ kraft",
-      "en": "90-120 gsm brown or white kraft",
-      "ru": "90-120 г/м² бурый или белый крафт"
-    }
-  },
-  {
-    "id": "pet-dome-cocktail-cup",
-    "code": "3745",
-    "price": 0.21,
-    "sizePrices": {
-      "300 ml": 0.21,
-      "400 ml": 0.24,
-      "500 ml": 0.26
-    },
-    "priceIncludesLogo": true,
-    "category": "cocktail-cups",
-    "subcategory": "pet-cups",
-    "imageUrl": "/images/products/hero-pet-white.jpg",
-    "illustration": "cocktail-pet-cup",
-    "accentTone": "navy",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 500,
-    "featuredBadge": {
-      "az": "Loqo Daxil",
-      "en": "Logo Included",
-      "ru": "С логотипом"
-    },
-    "title": {
-      "az": "Kokteyl Stəkanı (300 / 400 / 500 ml) - Loqo ilə",
-      "en": "Cocktail Cup (300 / 400 / 500 ml) - With Logo",
-      "ru": "Коктейльный стакан (300 / 400 / 500 мл) - С логотипом"
-    },
-    "description": {
-      "az": "Limonad, smuzi, milkşeyk və soyuq kofe üçün şəffaf kokteyl stəkanları. Qiymətə loqo çapı daxildir.",
-      "en": "Crystal-clear cocktail and iced drink cups (300/400/500 ml). Price includes custom logo printing.",
-      "ru": "Прозрачные коктейльные стаканы (300/400/500 мл). В стоимость включена печать логотипа."
-    },
-    "sizes": [
-      "300 ml",
-      "400 ml",
-      "500 ml"
-    ],
-    "materialInfo": {
-      "az": "Qida üçün 100% təmiz PET plastik",
-      "en": "100% Virgin food-grade PET",
-      "ru": "100% Первичный пищевой ПЭТ"
-    }
-  },
-  {
-    "id": "doner-wrap-paper",
-    "code": "3750",
-    "price": 2.6,
-    "sizePrices": {
-      "1 kq": 2.6
-    },
-    "priceIncludesLogo": true,
-    "unitLabel": {
-      "az": "1 kq üçün",
-      "ru": "за 1 кг",
-      "en": "per 1 kg"
-    },
-    "category": "kraft-bags",
-    "subcategory": "food-papers",
-    "imageUrl": "/images/products/doner-paper-white.jpg",
-    "illustration": "kraft-bag-flat",
-    "accentTone": "kraft",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 10,
-    "featuredBadge": {
-      "az": "Loqo Daxil",
-      "en": "Logo Included",
-      "ru": "С логотипом"
-    },
-    "title": {
-      "az": "Dönər Kağızı (1 kq) - Loqo ilə",
-      "en": "Doner Wrapping Paper (1 kg) - With Logo",
-      "ru": "Бумага для донера (1 кг) - С логотипом"
-    },
-    "description": {
-      "az": "Yağa və nəmə davamlı qida dönər kağızı (1 kq). Göstərilən qiymətə brendinizin loqotip çapı daxildir.",
-      "en": "Grease- and moisture-resistant doner wrapping paper (1 kg) with custom logo printing included.",
-      "ru": "Жиро- и влагостойкая бумага для донера (1 кг) с печатью вашего логотипа."
-    },
-    "sizes": [
-      "1 kq"
-    ],
-    "materialInfo": {
-      "az": "Qida üçün yağadavamlı kağız",
-      "en": "Food-grade greaseproof paper",
-      "ru": "Пищевая жиростойкая бумага"
-    }
-  },
-  {
-    "id": "velginski-wrap-paper",
-    "code": "3751",
-    "price": 2.9,
-    "sizePrices": {
-      "1 kq": 2.9
-    },
-    "priceIncludesLogo": true,
-    "unitLabel": {
-      "az": "1 kq üçün",
-      "ru": "за 1 кг",
-      "en": "per 1 kg"
-    },
-    "category": "kraft-bags",
-    "subcategory": "food-papers",
-    "imageUrl": "/images/products/velginski-paper-white.jpg",
-    "illustration": "kraft-bag-flat",
-    "accentTone": "white",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 10,
-    "featuredBadge": {
-      "az": "Loqo Daxil",
-      "en": "Logo Included",
-      "ru": "С логотипом"
-    },
-    "title": {
-      "az": "Velginski Kağızı (1 kq) - Loqo ilə",
-      "en": "Velginski Wrapping Paper (1 kg) - With Logo",
-      "ru": "Бумага Вельгинский (1 кг) - С логотипом"
-    },
-    "description": {
-      "az": "Yüksək keyfiyyətli qida Velginski sarğı kağızı (1 kq). Göstərilən qiymətə fərdi loqo çapı daxildir.",
-      "en": "Premium food-grade Velginski wrapping paper (1 kg). Custom logo printing included.",
-      "ru": "Высококачественная оберточная бумага Вельгинский (1 кг). В стоимость включена печать логотипа."
-    },
-    "sizes": [
-      "1 kq"
-    ],
-    "materialInfo": {
-      "az": "Premium yağadavamlı qida kağızı",
-      "en": "Premium greaseproof paper",
-      "ru": "Премиум жиростойкая бумага"
-    }
-  },
-  {
     "id": "pipet-artistik-qara-100-ed",
     "code": "1001",
     "price": 1.15,
@@ -513,6 +209,48 @@ export const products: ProductItem[] = [
     }
   },
   {
+    "id": "pide-sade",
+    "code": "1024",
+    "price": 0.3,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cardboard-boxes",
+    "subcategory": "pizza-pide",
+    "imageUrl": "https://cdn.clopos.com/sunpak/e3f5f25c-bf2c-457b-afff-39ecf3a8b912/original.jpg",
+    "illustration": "pizza-box",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "featuredBadge": {
+      "az": "Anbarda",
+      "ru": "В наличии",
+      "en": "In Stock"
+    },
+    "title": {
+      "az": "Pide Sadə",
+      "ru": "Коробка для пиде стандарт",
+      "en": "Standard Pide Box Box"
+    },
+    "description": {
+      "az": "Pide Sadə. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Коробка для пиде стандарт. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Standard Pide Box Box. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "Standart"
+    ],
+    "materialInfo": {
+      "az": "3 qatlı mikroqofro qida kartonu",
+      "ru": "3-слойный микрогофрокартон",
+      "en": "3-ply food corrugated cardboard"
+    }
+  },
+  {
     "id": "pizza-italyan-30",
     "code": "1027",
     "price": 0.36,
@@ -552,6 +290,174 @@ export const products: ProductItem[] = [
       "az": "3 qatlı mikroqofro qida kartonu",
       "ru": "3-слойный микрогофрокартон",
       "en": "3-ply food corrugated cardboard"
+    }
+  },
+  {
+    "id": "stekan-karton-350-ml-12-oz-1000-ed",
+    "code": "1052",
+    "price": 52,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "1000 ədədlik qutu",
+      "ru": "коробка 1000 шт.",
+      "en": "box of 1000 pcs"
+    },
+    "category": "coffee-cups",
+    "subcategory": "paper-cups",
+    "imageUrl": "https://cdn.clopos.com/sunpak/a10b38e5-e13e-4a99-84dc-1dddc108f8a0/original.jpg",
+    "illustration": "coffee-cup-logo",
+    "accentTone": "white",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 1,
+    "featuredBadge": {
+      "az": "Anbarda",
+      "ru": "В наличии",
+      "en": "In Stock"
+    },
+    "title": {
+      "az": "Stəkan karton 350 ml 12 oz 1000 əd",
+      "ru": "Бумажный стакан 350 мл 12 oz 1000 шт.",
+      "en": "Paper Cup 350 ml 12 oz 1000 pcs"
+    },
+    "description": {
+      "az": "Stəkan karton 350 ml 12 oz 1000 əd. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Бумажный стакан 350 мл 12 oz 1000 шт.. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Paper Cup 350 ml 12 oz 1000 pcs. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "1000 ədəd"
+    ],
+    "materialInfo": {
+      "az": "100% qida kağızı + PE örtük",
+      "ru": "100% пищевой картон + PE",
+      "en": "100% food paperboard + PE"
+    }
+  },
+  {
+    "id": "stekan-fuje-seffaf-500-ml",
+    "code": "1078",
+    "price": 0.48,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "500 ədədlik paket",
+      "ru": "упаковка 500 шт.",
+      "en": "pack of 500 pcs"
+    },
+    "category": "cocktail-cups",
+    "subcategory": "fuje-cups",
+    "imageUrl": "https://cdn.clopos.com/sunpak/41ea362e-b807-452c-b5d7-cdb5165e1813/original.png",
+    "illustration": "cocktail-pet-cup",
+    "accentTone": "navy",
+    "customLogo": false,
+    "inStock": true,
+    "minOrder": 5,
+    "featuredBadge": {
+      "az": "Anbarda",
+      "ru": "В наличии",
+      "en": "In Stock"
+    },
+    "title": {
+      "az": "Stəkan fuje şəffaf 500 ml",
+      "ru": "Стакан Фуже (Фуже) прозрачн. 500 мл",
+      "en": "Fuje Tumbler Cup Clear 500 ml"
+    },
+    "description": {
+      "az": "Stəkan fuje şəffaf 500 ml. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış.",
+      "ru": "Стакан Фуже (Фуже) прозрачн. 500 мл. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку.",
+      "en": "Fuje Tumbler Cup Clear 500 ml. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse."
+    },
+    "sizes": [
+      "500 ədəd"
+    ],
+    "materialInfo": {
+      "az": "Qida plastik (Fuje seriyası)",
+      "ru": "Пищевой пластик (серия Fuje)",
+      "en": "Food-grade plastic (Fuje series)"
+    }
+  },
+  {
+    "id": "nagets-ve-fri-box",
+    "code": "1111",
+    "price": 0.48,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "cardboard-boxes",
+    "subcategory": "burger-fries",
+    "imageUrl": "https://cdn.clopos.com/sunpak/33f8732d-2a69-4e82-b51b-d2d15d09c865/original.png",
+    "illustration": "fries-box",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "featuredBadge": {
+      "az": "Anbarda",
+      "ru": "В наличии",
+      "en": "In Stock"
+    },
+    "title": {
+      "az": "Nagets Və Frı Box",
+      "ru": "Nagets Və Frı Box",
+      "en": "Nagets Və Frı Box"
+    },
+    "description": {
+      "az": "Nagets Və Frı Box. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Nagets Və Frı Box. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Nagets Və Frı Box. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "Standart"
+    ],
+    "materialInfo": {
+      "az": "Yağadavamlı qida kartonu",
+      "ru": "Жиростойкий пищевой картон",
+      "en": "Grease-resistant food cardboard"
+    }
+  },
+  {
+    "id": "canta-kraft-15-28-30",
+    "code": "1115",
+    "price": 0.25,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "kraft-bags",
+    "subcategory": "bags",
+    "imageUrl": "https://cdn.clopos.com/sunpak/b56b0e0a-869d-45a5-a76a-694f309fd763/original.png",
+    "illustration": "kraft-bag-twisted",
+    "accentTone": "kraft",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "featuredBadge": {
+      "az": "Anbarda",
+      "ru": "В наличии",
+      "en": "In Stock"
+    },
+    "title": {
+      "az": "Çanta kraft 15*28*30",
+      "ru": "Крафт-пакет с ручками 15*28*30",
+      "en": "Kraft Paper Bag 15*28*30"
+    },
+    "description": {
+      "az": "Çanta kraft 15*28*30. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Крафт-пакет с ручками 15*28*30. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Kraft Paper Bag 15*28*30. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "Standart"
+    ],
+    "materialInfo": {
+      "az": "90-120 qr/m² kraft qida kağızı",
+      "ru": "90-120 г/м² крафт-бумага",
+      "en": "90-120 gsm kraft paper"
     }
   },
   {
@@ -636,6 +542,80 @@ export const products: ProductItem[] = [
       "az": "Sızdırmaz qida plastik qapaq",
       "ru": "Герметичный пищевой пластик",
       "en": "Leak-proof food-grade plastic"
+    }
+  },
+  {
+    "id": "stekan-12-oz-double-kraft",
+    "code": "1156",
+    "price": 0.25,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "coffee-cups",
+    "subcategory": "paper-cups",
+    "imageUrl": "/images/products/hero-coffee-white.jpg",
+    "illustration": "coffee-cup-logo",
+    "accentTone": "white",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Stəkan 12 OZ Double Kraft",
+      "ru": "Стакан 12 OZ Double Kraft",
+      "en": "Cup 12 OZ Double Kraft"
+    },
+    "description": {
+      "az": "Stəkan 12 OZ Double Kraft. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Стакан 12 OZ Double Kraft. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Cup 12 OZ Double Kraft. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "Standart"
+    ],
+    "materialInfo": {
+      "az": "100% qida kağızı + PE örtük",
+      "ru": "100% пищевой картон + PE",
+      "en": "100% food paperboard + PE"
+    }
+  },
+  {
+    "id": "stekan-kofe-2-qat-8-oz-ag",
+    "code": "1189",
+    "price": 0.16,
+    "priceIncludesLogo": false,
+    "unitLabel": {
+      "az": "ədəd üçün",
+      "ru": "за штуку",
+      "en": "per piece"
+    },
+    "category": "coffee-cups",
+    "subcategory": "paper-cups",
+    "imageUrl": "/images/products/double-wall-white.jpg",
+    "illustration": "coffee-cup-logo",
+    "accentTone": "white",
+    "customLogo": true,
+    "inStock": true,
+    "minOrder": 100,
+    "title": {
+      "az": "Stəkan kofe 2 qat 8 oz ağ",
+      "ru": "Кофейный стакан двухслойный 8 oz бел.",
+      "en": "Coffee Paper Cup Double Wall 8 oz White"
+    },
+    "description": {
+      "az": "Stəkan kofe 2 qat 8 oz ağ. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Кофейный стакан двухслойный 8 oz бел.. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Coffee Paper Cup Double Wall 8 oz White. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+    },
+    "sizes": [
+      "Standart"
+    ],
+    "materialInfo": {
+      "az": "100% qida kağızı + PE örtük",
+      "ru": "100% пищевой картон + PE",
+      "en": "100% food paperboard + PE"
     }
   },
   {
@@ -1518,48 +1498,6 @@ export const products: ProductItem[] = [
       "az": "3 qatlı ekoloji qida kartonu",
       "ru": "3-слойный пищевой картон",
       "en": "3-ply eco food paper"
-    }
-  },
-  {
-    "id": "pide-sade",
-    "code": "1024",
-    "price": 0.3,
-    "priceIncludesLogo": false,
-    "unitLabel": {
-      "az": "ədəd üçün",
-      "ru": "за штуку",
-      "en": "per piece"
-    },
-    "category": "cardboard-boxes",
-    "subcategory": "pizza-pide",
-    "imageUrl": "https://cdn.clopos.com/sunpak/e3f5f25c-bf2c-457b-afff-39ecf3a8b912/original.jpg",
-    "illustration": "pizza-box",
-    "accentTone": "kraft",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 100,
-    "featuredBadge": {
-      "az": "Anbarda",
-      "ru": "В наличии",
-      "en": "In Stock"
-    },
-    "title": {
-      "az": "Pide Sadə",
-      "ru": "Коробка для пиде стандарт",
-      "en": "Standard Pide Box Box"
-    },
-    "description": {
-      "az": "Pide Sadə. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
-      "ru": "Коробка для пиде стандарт. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
-      "en": "Standard Pide Box Box. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
-    },
-    "sizes": [
-      "Standart"
-    ],
-    "materialInfo": {
-      "az": "3 qatlı mikroqofro qida kartonu",
-      "ru": "3-слойный микрогофрокартон",
-      "en": "3-ply food corrugated cardboard"
     }
   },
   {
@@ -2655,48 +2593,6 @@ export const products: ProductItem[] = [
     }
   },
   {
-    "id": "stekan-karton-350-ml-12-oz-1000-ed",
-    "code": "1052",
-    "price": 52,
-    "priceIncludesLogo": false,
-    "unitLabel": {
-      "az": "1000 ədədlik qutu",
-      "ru": "коробка 1000 шт.",
-      "en": "box of 1000 pcs"
-    },
-    "category": "coffee-cups",
-    "subcategory": "paper-cups",
-    "imageUrl": "https://cdn.clopos.com/sunpak/a10b38e5-e13e-4a99-84dc-1dddc108f8a0/original.jpg",
-    "illustration": "coffee-cup-logo",
-    "accentTone": "white",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 1,
-    "featuredBadge": {
-      "az": "Anbarda",
-      "ru": "В наличии",
-      "en": "In Stock"
-    },
-    "title": {
-      "az": "Stəkan karton 350 ml 12 oz 1000 əd",
-      "ru": "Бумажный стакан 350 мл 12 oz 1000 шт.",
-      "en": "Paper Cup 350 ml 12 oz 1000 pcs"
-    },
-    "description": {
-      "az": "Stəkan karton 350 ml 12 oz 1000 əd. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
-      "ru": "Бумажный стакан 350 мл 12 oz 1000 шт.. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
-      "en": "Paper Cup 350 ml 12 oz 1000 pcs. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
-    },
-    "sizes": [
-      "1000 ədəd"
-    ],
-    "materialInfo": {
-      "az": "100% qida kağızı + PE örtük",
-      "ru": "100% пищевой картон + PE",
-      "en": "100% food paperboard + PE"
-    }
-  },
-  {
     "id": "pambiqli-cubuq-1-x-24-100-ed",
     "code": "1053",
     "price": 0.45,
@@ -3714,48 +3610,6 @@ export const products: ProductItem[] = [
       "az": "Qənnadı qida plastik / stend",
       "ru": "Кондитерский пищевой пластик",
       "en": "Food-grade pastry display"
-    }
-  },
-  {
-    "id": "stekan-fuje-seffaf-500-ml",
-    "code": "1078",
-    "price": 0.48,
-    "priceIncludesLogo": false,
-    "unitLabel": {
-      "az": "500 ədədlik paket",
-      "ru": "упаковка 500 шт.",
-      "en": "pack of 500 pcs"
-    },
-    "category": "cocktail-cups",
-    "subcategory": "fuje-cups",
-    "imageUrl": "https://cdn.clopos.com/sunpak/41ea362e-b807-452c-b5d7-cdb5165e1813/original.png",
-    "illustration": "cocktail-pet-cup",
-    "accentTone": "navy",
-    "customLogo": false,
-    "inStock": true,
-    "minOrder": 5,
-    "featuredBadge": {
-      "az": "Anbarda",
-      "ru": "В наличии",
-      "en": "In Stock"
-    },
-    "title": {
-      "az": "Stəkan fuje şəffaf 500 ml",
-      "ru": "Стакан Фуже (Фуже) прозрачн. 500 мл",
-      "en": "Fuje Tumbler Cup Clear 500 ml"
-    },
-    "description": {
-      "az": "Stəkan fuje şəffaf 500 ml. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış.",
-      "ru": "Стакан Фуже (Фуже) прозрачн. 500 мл. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку.",
-      "en": "Fuje Tumbler Cup Clear 500 ml. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse."
-    },
-    "sizes": [
-      "500 ədəd"
-    ],
-    "materialInfo": {
-      "az": "Qida plastik (Fuje seriyası)",
-      "ru": "Пищевой пластик (серия Fuje)",
-      "en": "Food-grade plastic (Fuje series)"
     }
   },
   {
@@ -5053,48 +4907,6 @@ export const products: ProductItem[] = [
     }
   },
   {
-    "id": "nagets-ve-fri-box",
-    "code": "1111",
-    "price": 0.48,
-    "priceIncludesLogo": false,
-    "unitLabel": {
-      "az": "ədəd üçün",
-      "ru": "за штуку",
-      "en": "per piece"
-    },
-    "category": "cardboard-boxes",
-    "subcategory": "burger-fries",
-    "imageUrl": "https://cdn.clopos.com/sunpak/33f8732d-2a69-4e82-b51b-d2d15d09c865/original.png",
-    "illustration": "fries-box",
-    "accentTone": "kraft",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 100,
-    "featuredBadge": {
-      "az": "Anbarda",
-      "ru": "В наличии",
-      "en": "In Stock"
-    },
-    "title": {
-      "az": "Nagets Və Frı Box",
-      "ru": "Nagets Və Frı Box",
-      "en": "Nagets Və Frı Box"
-    },
-    "description": {
-      "az": "Nagets Və Frı Box. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
-      "ru": "Nagets Və Frı Box. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
-      "en": "Nagets Və Frı Box. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
-    },
-    "sizes": [
-      "Standart"
-    ],
-    "materialInfo": {
-      "az": "Yağadavamlı qida kartonu",
-      "ru": "Жиростойкий пищевой картон",
-      "en": "Grease-resistant food cardboard"
-    }
-  },
-  {
     "id": "cake-box-yandan-acilan",
     "code": "1112",
     "price": 0.55,
@@ -5221,48 +5033,6 @@ export const products: ProductItem[] = [
     }
   },
   {
-    "id": "canta-kraft-15-28-30",
-    "code": "1115",
-    "price": 0.25,
-    "priceIncludesLogo": false,
-    "unitLabel": {
-      "az": "ədəd üçün",
-      "ru": "за штуку",
-      "en": "per piece"
-    },
-    "category": "kraft-bags",
-    "subcategory": "bags",
-    "imageUrl": "https://cdn.clopos.com/sunpak/b56b0e0a-869d-45a5-a76a-694f309fd763/original.png",
-    "illustration": "kraft-bag-twisted",
-    "accentTone": "kraft",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 100,
-    "featuredBadge": {
-      "az": "Anbarda",
-      "ru": "В наличии",
-      "en": "In Stock"
-    },
-    "title": {
-      "az": "Çanta kraft 15*28*30",
-      "ru": "Крафт-пакет с ручками 15*28*30",
-      "en": "Kraft Paper Bag 15*28*30"
-    },
-    "description": {
-      "az": "Çanta kraft 15*28*30. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
-      "ru": "Крафт-пакет с ручками 15*28*30. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
-      "en": "Kraft Paper Bag 15*28*30. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
-    },
-    "sizes": [
-      "Standart"
-    ],
-    "materialInfo": {
-      "az": "90-120 qr/m² kraft qida kağızı",
-      "ru": "90-120 г/м² крафт-бумага",
-      "en": "90-120 gsm kraft paper"
-    }
-  },
-  {
     "id": "16-oz-qapaq-avro",
     "code": "1116",
     "price": 0.05,
@@ -5360,14 +5130,14 @@ export const products: ProductItem[] = [
     "inStock": true,
     "minOrder": 100,
     "title": {
-      "az": "Stəkan karton ıngılıs 10 oz",
-      "ru": "Бумажный стакан ıngılıs 10 oz",
-      "en": "Paper Cup ıngılıs 10 oz"
+      "az": "Stəkan karton ingilis 10 oz",
+      "ru": "Бумажный стакан английский 10 oz",
+      "en": "Paper Cup ingilis 10 oz"
     },
     "description": {
-      "az": "Stəkan karton ıngılıs 10 oz. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
-      "ru": "Бумажный стакан ıngılıs 10 oz. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
-      "en": "Paper Cup ıngılıs 10 oz. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
+      "az": "Stəkan karton ingilis 10 oz. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
+      "ru": "Бумажный стакан английский 10 oz. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
+      "en": "Paper Cup ingilis 10 oz. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
     },
     "sizes": [
       "Standart"
@@ -6674,43 +6444,6 @@ export const products: ProductItem[] = [
     }
   },
   {
-    "id": "stekan-12-oz-double-kraft",
-    "code": "1156",
-    "price": 0.25,
-    "priceIncludesLogo": false,
-    "unitLabel": {
-      "az": "ədəd üçün",
-      "ru": "за штуку",
-      "en": "per piece"
-    },
-    "category": "coffee-cups",
-    "subcategory": "paper-cups",
-    "imageUrl": "/images/products/hero-coffee-white.jpg",
-    "illustration": "coffee-cup-logo",
-    "accentTone": "white",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 100,
-    "title": {
-      "az": "Stəkan 12 OZ Double Kraft",
-      "ru": "Стакан 12 OZ Double Kraft",
-      "en": "Cup 12 OZ Double Kraft"
-    },
-    "description": {
-      "az": "Stəkan 12 OZ Double Kraft. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
-      "ru": "Стакан 12 OZ Double Kraft. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
-      "en": "Cup 12 OZ Double Kraft. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
-    },
-    "sizes": [
-      "Standart"
-    ],
-    "materialInfo": {
-      "az": "100% qida kağızı + PE örtük",
-      "ru": "100% пищевой картон + PE",
-      "en": "100% food paperboard + PE"
-    }
-  },
-  {
     "id": "stekan-kokteyl-qapaqli-300ml",
     "code": "1157",
     "price": 0.16,
@@ -7892,43 +7625,6 @@ export const products: ProductItem[] = [
       "az": "100% təbii hamarlanmış bambuk ağacı",
       "ru": "100% натуральный шлифованный бамбук",
       "en": "100% natural smooth bamboo"
-    }
-  },
-  {
-    "id": "stekan-kofe-2-qat-8-oz-ag",
-    "code": "1189",
-    "price": 0.16,
-    "priceIncludesLogo": false,
-    "unitLabel": {
-      "az": "ədəd üçün",
-      "ru": "за штуку",
-      "en": "per piece"
-    },
-    "category": "coffee-cups",
-    "subcategory": "paper-cups",
-    "imageUrl": "/images/products/double-wall-white.jpg",
-    "illustration": "coffee-cup-logo",
-    "accentTone": "white",
-    "customLogo": true,
-    "inStock": true,
-    "minOrder": 100,
-    "title": {
-      "az": "Stəkan kofe 2 qat 8 oz ağ",
-      "ru": "Кофейный стакан двухслойный 8 oz бел.",
-      "en": "Coffee Paper Cup Double Wall 8 oz White"
-    },
-    "description": {
-      "az": "Stəkan kofe 2 qat 8 oz ağ. SUNPAK MMC anbarından birbaşa topdan və pərakəndə satış, brendinizin loqotip çapı imkanı ilə.",
-      "ru": "Кофейный стакан двухслойный 8 oz бел.. Прямые оптовые и розничные поставки со склада SUNPAK MMC в Баку с возможностью нанесения логотипа.",
-      "en": "Coffee Paper Cup Double Wall 8 oz White. Direct wholesale and retail supply from SUNPAK MMC Baku warehouse with optional custom branding."
-    },
-    "sizes": [
-      "Standart"
-    ],
-    "materialInfo": {
-      "az": "100% qida kağızı + PE örtük",
-      "ru": "100% пищевой картон + PE",
-      "en": "100% food paperboard + PE"
     }
   },
   {

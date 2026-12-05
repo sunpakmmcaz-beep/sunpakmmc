@@ -19,7 +19,7 @@ export function PriceCalculator() {
   const { products, content } = useSiteData();
 
   const [selectedProductId, setSelectedProductId] = useState<string>(
-    products[0]?.id || "12oz-coffee-cup-logo"
+    products[0]?.id || "stekan-12-oz-double-kraft"
   );
   const currentProduct: ProductItem | undefined = useMemo(
     () => products.find((p) => p.id === selectedProductId) || products[0],

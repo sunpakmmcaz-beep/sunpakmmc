@@ -46,9 +46,9 @@ interface HeroBannerSlide {
 const HERO_SLIDES: HeroBannerSlide[] = [
   {
     id: "banner-assortment",
-    sku: "3738",
-    productId: "12oz-coffee-cup-logo",
-    price: 0.20,
+    sku: "1189",
+    productId: "stekan-kofe-2-qat-8-oz-ag",
+    price: 0.16,
     bannerImage: "/images/hero-banner-assortment.jpg",
     badge: {
       az: "İstehsalat və Topdan Satış • Bakı",
@@ -74,9 +74,9 @@ const HERO_SLIDES: HeroBannerSlide[] = [
   },
   {
     id: "banner-coffee",
-    sku: "3738",
-    productId: "12oz-coffee-cup-logo",
-    price: 0.20,
+    sku: "1156",
+    productId: "stekan-12-oz-double-kraft",
+    price: 0.25,
     bannerImage: "/images/hero-banner-coffee.jpg",
     badge: {
       az: "Qəhvəxanalar Üçün • Fərdi Loqo Çapı",
@@ -102,9 +102,9 @@ const HERO_SLIDES: HeroBannerSlide[] = [
   },
   {
     id: "banner-fastfood",
-    sku: "3749",
-    productId: "pide-box",
-    price: 0.32,
+    sku: "1027",
+    productId: "pizza-italyan-30",
+    price: 0.36,
     bannerImage: "/images/hero-banner-fastfood.jpg",
     badge: {
       az: "Restoran və Çatdırılma Qablaşdırması",
@@ -130,9 +130,9 @@ const HERO_SLIDES: HeroBannerSlide[] = [
   },
   {
     id: "banner-bags",
-    sku: "3743",
-    productId: "kraft-bag-twisted",
-    price: 0.35,
+    sku: "1115",
+    productId: "canta-kraft-15-28-30",
+    price: 0.25,
     bannerImage: "/images/hero-banner-bags.jpg",
     badge: {
       az: "100% Ekoloji Təmiz • Kraft Çantalar",
