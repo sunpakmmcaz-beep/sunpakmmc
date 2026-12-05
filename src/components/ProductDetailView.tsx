@@ -169,7 +169,6 @@ export function ProductDetailView({
     <div className="py-8 sm:py-12">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
         {/* Breadcrumb Navigation & Back Link */}
-        <ScrollReveal direction="up" distance={15}>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#EAE2D5]">
             <nav className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 font-medium">
               <Link
@@ -217,14 +216,12 @@ export function ProductDetailView({
               <span>{t.productDetail.backToCatalog}</span>
             </Link>
           </div>
-        </ScrollReveal>
 
         {/* Main Product Presentation (2 Columns on Desktop, Streamlined Flow on Mobile) */}
         <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8 lg:gap-14 items-start">
           
           {/* Left Column (Desktop) / Photo Container (Mobile) */}
           <div className="w-full lg:col-span-6 space-y-6">
-            <ScrollReveal direction="up" distance={25}>
               <div className="relative aspect-square sm:aspect-4/3 w-full rounded-3xl overflow-hidden bg-white border-2 border-[#EAE2D5] shadow-lg group">
                 {/* Badges Overlay */}
                 <div className="absolute top-4 left-4 right-4 z-10 flex items-center justify-between gap-2 pointer-events-none">
@@ -252,6 +249,7 @@ export function ProductDetailView({
                       alt={title}
                       fill
                       priority
+                      unoptimized={activeImage.startsWith("http")}
                       sizes="(max-width: 1024px) 100vw, 600px"
                       className="object-contain p-6 sm:p-7"
                       onError={() => setImageError(true)}
@@ -302,11 +300,9 @@ export function ProductDetailView({
                   })}
                 </div>
               )}
-            </ScrollReveal>
 
             {/* Desktop Only: Factory Trust & Guarantee Highlights (4 Full Cards) */}
             <div className="hidden lg:block pt-3">
-              <ScrollReveal delay={120} direction="up" distance={20}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="bg-white p-5 sm:p-5.5 rounded-2xl border-2 border-[#EAE2D5] shadow-xs hover:border-[#E5A83B] transition-all flex items-center gap-4">
                     <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#FAF3E3] border border-[#E5A83B]/30 text-[#C88D25] flex items-center justify-center shrink-0">
@@ -364,20 +360,16 @@ export function ProductDetailView({
                     </div>
                   </div>
                 </div>
-              </ScrollReveal>
             </div>
 
             {/* Desktop Only: WhatsApp & Phone Direct Action Buttons (Moved Left) */}
             <div className="hidden lg:block">
-              <ScrollReveal delay={180} direction="up" distance={20}>
-                {directActionButtons}
-              </ScrollReveal>
+              {directActionButtons}
             </div>
           </div>
 
           {/* Right Column (Desktop) / Lifted to Top on Mobile (Immediately Following Photo) */}
           <div className="lg:col-span-6 space-y-7">
-            <ScrollReveal delay={80} direction="up" distance={25}>
               <div className="flex flex-col gap-3.5 sm:gap-4">
                 {/* Yellow Category & Material Badges: 2nd on mobile, 1st on desktop */}
                 <div className="order-2 lg:order-1 flex flex-wrap items-center gap-2">
@@ -403,10 +395,8 @@ export function ProductDetailView({
                   {description}
                 </p>
               </div>
-            </ScrollReveal>
 
             {/* Interactive Size / Volume Selector & Price */}
-            <ScrollReveal delay={160} direction="up" distance={25}>
               <div className="bg-white p-5 sm:p-6 rounded-2xl border-2 border-[#EAE2D5] shadow-xs space-y-4">
                 <div className="flex items-start justify-between gap-3 pb-3 border-b border-[#F0EAE1]">
                   <div className="space-y-2 min-w-0">
@@ -532,10 +522,9 @@ export function ProductDetailView({
                   </button>
                 </div>
               </div>
-            </ScrollReveal>
 
             {/* Specifications Card (Enlarged readable text on mobile, compact on desktop) */}
-            <ScrollReveal delay={220} direction="up" distance={25}>
+            <ScrollReveal delay={80} direction="up" distance={16}>
               <div className="bg-white p-5 sm:p-6 rounded-2xl border border-[#EAE2D5] shadow-xs space-y-4">
                 <h3 className="text-base sm:text-sm font-black text-[#2B3A4E] uppercase tracking-wider border-b border-[#EAE2D5] pb-2.5">
                   {t.productDetail.specsTitle}

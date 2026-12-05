@@ -10,6 +10,8 @@ import { ProductItem } from "@/data/products";
 import { FaqItem } from "@/data/faqs";
 import { CategoryDefinition } from "@/data/categories";
 
+const SESSION_CACHE_KEY = "sunpak_site_content_v3";
+
 interface SiteDataContextType {
   content: SiteContent;
   products: ProductItem[];
@@ -35,6 +37,11 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
         const data = await res.json();
         if (data && data.contacts) {
           setContent(data);
+          try {
+            sessionStorage.setItem(SESSION_CACHE_KEY, JSON.stringify(data));
+          } catch {
+            // Ignore storage quota errors
+          }
         }
       }
     } catch (err) {
@@ -45,6 +52,17 @@ export function SiteDataProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
+    try {
+      const cached = sessionStorage.getItem(SESSION_CACHE_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed && parsed.contacts) {
+          setContent(parsed);
+        }
+      }
+    } catch {
+      // Ignore parse/storage errors
+    }
     fetchContent();
   }, []);
 

@@ -7,12 +7,17 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ProductDetailView } from "@/components/ProductDetailView";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+export const dynamicParams = true;
 
 interface PageProps {
   params: Promise<{
     id: string;
   }>;
+}
+
+export async function generateStaticParams() {
+  return fallbackProducts.map((p) => ({ id: p.id }));
 }
 
 async function getLiveProducts() {
@@ -67,7 +72,6 @@ export default async function ProductDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  // Find related products in the same category or fallback to other top products
   let related = liveProducts.filter(
     (p) => p.id !== product.id && p.category === product.category
   );

@@ -1,22 +1,19 @@
 import fs from "fs";
 import path from "path";
+import { unstable_cache, revalidateTag } from "next/cache";
 import { defaultSiteContent, SiteContent } from "./defaultContent";
 import { getSupabaseAdminClient } from "./supabase";
 
 const LOCAL_DATA_PATH = path.join(process.cwd(), "src", "data", "siteContent.json");
 const SITE_CONTENT_ROW_ID = "main";
+export const SITE_CONTENT_TAG = "site-content";
 
-// In-memory cache
+// In-memory cache (60s warm serverless TTL; invalidated immediately on save/reset)
 let cachedContent: SiteContent | null = null;
 let lastFetchTime = 0;
-const CACHE_TTL_MS = 1000; // 1 second cache for instant reactivity
+const CACHE_TTL_MS = 60_000;
 
-export async function getSiteContent(): Promise<SiteContent> {
-  const now = Date.now();
-  if (cachedContent && now - lastFetchTime < CACHE_TTL_MS) {
-    return cachedContent;
-  }
-
+async function fetchSiteContentFromOrigin(): Promise<SiteContent> {
   // 1. Try reading from Supabase Postgres (site_content table)
   const supabase = getSupabaseAdminClient();
   if (supabase) {
@@ -28,9 +25,7 @@ export async function getSiteContent(): Promise<SiteContent> {
         .maybeSingle();
 
       if (!error && data?.data && typeof data.data === "object") {
-        cachedContent = mergeWithDefault(data.data as Partial<SiteContent>);
-        lastFetchTime = now;
-        return cachedContent;
+        return mergeWithDefault(data.data as Partial<SiteContent>);
       }
       if (error) {
         console.warn("Supabase site_content read fallback:", error.message);
@@ -46,9 +41,7 @@ export async function getSiteContent(): Promise<SiteContent> {
       const raw = fs.readFileSync(LOCAL_DATA_PATH, "utf-8");
       if (raw && raw.trim().startsWith("{")) {
         const parsed = JSON.parse(raw);
-        cachedContent = mergeWithDefault(parsed);
-        lastFetchTime = now;
-        return cachedContent;
+        return mergeWithDefault(parsed);
       }
     }
   } catch (err) {
@@ -56,9 +49,25 @@ export async function getSiteContent(): Promise<SiteContent> {
   }
 
   // 3. Fallback to default
-  cachedContent = defaultSiteContent;
+  return defaultSiteContent;
+}
+
+const getCachedSiteContent = unstable_cache(
+  async () => fetchSiteContentFromOrigin(),
+  ["site-content-main"],
+  { revalidate: 300, tags: [SITE_CONTENT_TAG] }
+);
+
+export async function getSiteContent(): Promise<SiteContent> {
+  const now = Date.now();
+  if (cachedContent && now - lastFetchTime < CACHE_TTL_MS) {
+    return cachedContent;
+  }
+
+  const content = await getCachedSiteContent();
+  cachedContent = content;
   lastFetchTime = now;
-  return cachedContent;
+  return content;
 }
 
 export async function getPublicSiteContent(): Promise<Omit<SiteContent, "adminPassword">> {
@@ -108,6 +117,11 @@ export async function saveSiteContent(newContent: Partial<SiteContent>): Promise
 
   cachedContent = merged;
   lastFetchTime = Date.now();
+  try {
+    revalidateTag(SITE_CONTENT_TAG);
+  } catch {
+    // Ignore outside request context
+  }
   return merged;
 }
 
@@ -188,4 +202,3 @@ function mergeWithDefault(saved: Partial<SiteContent>): SiteContent {
     updatedAt: saved.updatedAt || new Date().toISOString(),
   };
 }
-

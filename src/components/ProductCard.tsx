@@ -84,6 +84,8 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <div
+      onMouseEnter={() => router.prefetch(`/products/${product.id}`)}
+      onTouchStart={() => router.prefetch(`/products/${product.id}`)}
       onClick={handleCardClick}
       className="group bg-white rounded-[21px] border border-[#EAE2D5] hover:border-[#1E2B3A] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col h-full overflow-hidden relative cursor-pointer"
     >
@@ -128,6 +130,7 @@ export function ProductCard({ product }: ProductCardProps) {
               src={activeImage}
               alt={title}
               fill
+              unoptimized={activeImage.startsWith("http")}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               className="object-contain p-4 group-hover:scale-106 transition-transform duration-500"
               onError={() => setImageError(true)}

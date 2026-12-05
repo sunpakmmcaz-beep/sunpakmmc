@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAuthenticated } from "@/lib/auth";
-import { getSiteContent, saveSiteContent, resetSiteContent } from "@/lib/siteContent";
-import { revalidatePath } from "next/cache";
+import { getSiteContent, saveSiteContent, resetSiteContent, SITE_CONTENT_TAG } from "@/lib/siteContent";
+import { revalidatePath, revalidateTag } from "next/cache";
 
 export async function GET() {
   const authed = await isAuthenticated();
@@ -24,12 +24,18 @@ export async function POST(request: Request) {
 
     if (body.action === "reset") {
       const reset = await resetSiteContent();
+      revalidateTag(SITE_CONTENT_TAG);
       revalidatePath("/", "layout");
+      revalidatePath("/categories/[category]", "page");
+      revalidatePath("/products/[id]", "page");
       return NextResponse.json({ success: true, content: reset });
     }
 
     const updated = await saveSiteContent(body);
+    revalidateTag(SITE_CONTENT_TAG);
     revalidatePath("/", "layout");
+    revalidatePath("/categories/[category]", "page");
+    revalidatePath("/products/[id]", "page");
     return NextResponse.json({ success: true, content: updated });
   } catch (err) {
     const message =

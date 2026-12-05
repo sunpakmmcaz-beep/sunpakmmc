@@ -3,15 +3,20 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CategoryDetailView } from "@/components/CategoryDetailView";
-import { resolveCategory } from "@/data/categories";
+import { CATEGORIES_CATALOG, resolveCategory } from "@/data/categories";
 import { getSiteContent } from "@/lib/siteContent";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
+export const dynamicParams = true;
 
 interface PageProps {
   params: Promise<{
     category: string;
   }>;
+}
+
+export async function generateStaticParams() {
+  return CATEGORIES_CATALOG.map((c) => ({ category: c.id }));
 }
 
 export async function generateMetadata({

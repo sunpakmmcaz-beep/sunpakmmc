@@ -16,9 +16,9 @@ export function ScrollReveal({
   children,
   className = "",
   delay = 0,
-  duration = 750,
+  duration = 320,
   direction = "up",
-  distance = 28,
+  distance = 16,
   once = true,
 }: ScrollRevealProps) {
   const [isVisible, setIsVisible] = useState(false);
@@ -56,8 +56,8 @@ export function ScrollReveal({
         });
       },
       {
-        threshold: 0.1,
-        rootMargin: "0px 0px -50px 0px",
+        threshold: 0.01,
+        rootMargin: "0px 0px 100px 0px",
       }
     );
 

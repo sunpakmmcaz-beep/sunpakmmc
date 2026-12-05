@@ -118,6 +118,8 @@ export function BestsellersSection() {
             return (
               <div
                 key={item.id}
+                onMouseEnter={() => router.prefetch(`/products/${item.id}`)}
+                onTouchStart={() => router.prefetch(`/products/${item.id}`)}
                 onClick={(e) => {
                   const target = e.target as HTMLElement | null;
                   if (target?.closest("button, a, input, [data-no-card-nav='true']")) return;
@@ -156,6 +158,7 @@ export function BestsellersSection() {
                       src={item.imageUrl}
                       alt={item.title[language]}
                       fill
+                      unoptimized={item.imageUrl.startsWith("http")}
                       sizes="260px"
                       className="object-contain p-2 group-hover:scale-106 transition-transform duration-300"
                     />
