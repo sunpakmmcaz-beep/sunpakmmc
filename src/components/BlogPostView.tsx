@@ -75,14 +75,14 @@ export function BlogPostView({ post }: BlogPostViewProps) {
         </Link>
 
         <div className="bg-white rounded-3xl border-2 border-[#EAE2D5] shadow-sm overflow-hidden">
-          <div className="relative w-full h-64 sm:h-80 bg-[#FAF8F5] border-b border-[#EAE2D5]">
+          <div className="relative w-full h-64 sm:h-96 bg-[#FAF8F5] border-b border-[#EAE2D5]">
             <Image
-              src={post.imageUrl || "/images/products/hero-coffee-white.jpg"}
+              src={post.imageUrl || "/images/blog/coffee-cup-branding.jpg"}
               alt={title}
               fill
               priority
               sizes="(max-width: 768px) 100vw, 800px"
-              className="object-contain p-6"
+              className="object-cover"
             />
           </div>
 

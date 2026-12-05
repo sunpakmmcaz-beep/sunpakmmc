@@ -85,11 +85,11 @@ export function BlogArchiveView({ posts }: BlogArchiveViewProps) {
                       className="block relative w-full h-52 bg-[#FAF8F5] overflow-hidden"
                     >
                       <Image
-                        src={post.imageUrl || "/images/products/hero-coffee-white.jpg"}
+                        src={post.imageUrl || "/images/blog/coffee-cup-branding.jpg"}
                         alt={title}
                         fill
                         sizes="(max-width: 768px) 100vw, 400px"
-                        className="object-contain p-4 group-hover:scale-105 transition-transform duration-300"
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <span className="absolute top-3 left-3 bg-[#1E2B3A]/90 text-[#E5A83B] text-[11px] font-bold px-2.5 py-1 rounded-md">
                         {post.category}

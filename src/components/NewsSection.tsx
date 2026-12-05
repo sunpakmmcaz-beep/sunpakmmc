@@ -56,11 +56,11 @@ export function NewsSection() {
                   {/* Photo */}
                   <Link href={`/blog/${item.slug}`} className="block relative w-full h-48 bg-[#FAF8F5] overflow-hidden">
                     <Image
-                      src={item.imageUrl || "/images/products/hero-coffee-white.jpg"}
+                      src={item.imageUrl || "/images/blog/coffee-cup-branding.jpg"}
                       alt={title}
                       fill
                       sizes="(max-width: 768px) 100vw, 380px"
-                      className="object-contain p-4 group-hover:scale-106 transition-transform duration-300"
+                      className="object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute top-3 left-3 bg-[#1E2B3A]/85 backdrop-blur-xs text-white text-[11px] font-semibold px-2.5 py-1 rounded-md flex items-center gap-1.5">
                       <Calendar className="w-3 h-3 text-[#E5A83B]" />
