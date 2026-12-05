@@ -155,22 +155,22 @@ export function ProductCatalog() {
               })}
             </div>
 
-            {/* Subcategories Pill Bar (when selected category has subcategories) */}
+            {/* Refined Executive Underlined Subcategories Bar */}
             {selectedCategory !== "all" && activeSubcategories.length > 0 && (
-              <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto pt-1">
+              <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 max-w-4xl mx-auto border-b border-[#EAE2D5] pb-1 pt-1">
                 <button
                   type="button"
                   onClick={() => {
                     setSelectedSubcategory("all");
                     setVisibleCount(24);
                   }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                  className={`pb-2 text-xs sm:text-[13px] transition-all cursor-pointer border-b-2 -mb-[5px] ${
                     selectedSubcategory === "all"
-                      ? "bg-[#C88D25] text-white border-[#C88D25]"
-                      : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:border-[#C88D25]"
+                      ? "border-[#C93B2B] text-[#1E2B3A] font-extrabold"
+                      : "border-transparent text-[#5A6E82] hover:text-[#1E2B3A] font-semibold"
                   }`}
                 >
-                  {language === "az" ? "Hamısı" : language === "ru" ? "Все" : "All"}
+                  {language === "az" ? "Hamısı" : language === "ru" ? "Все разделы" : "All"}
                 </button>
                 {activeSubcategories.map((sub) => {
                   const isSubActive = selectedSubcategory === sub.id;
@@ -185,19 +185,19 @@ export function ProductCatalog() {
                         setSelectedSubcategory(sub.id);
                         setVisibleCount(24);
                       }}
-                      className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                      className={`pb-2 text-xs sm:text-[13px] transition-all cursor-pointer inline-flex items-center gap-1.5 border-b-2 -mb-[5px] ${
                         isSubActive
-                          ? "bg-[#C88D25] text-white border-[#C88D25]"
-                          : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:border-[#C88D25]"
+                          ? "border-[#C93B2B] text-[#1E2B3A] font-extrabold"
+                          : "border-transparent text-[#5A6E82] hover:text-[#1E2B3A] font-semibold"
                       }`}
                     >
                       <span>{getLocalizedValue(sub.name, language)}</span>
                       <span
-                        className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                          isSubActive ? "bg-white/25 text-white" : "bg-[#FAF8F5] text-[#5A6E82]"
+                        className={`text-[11px] tabular-nums ${
+                          isSubActive ? "text-[#C93B2B] font-extrabold" : "text-[#8A9BA8]"
                         }`}
                       >
-                        {subCount}
+                        ({subCount})
                       </span>
                     </button>
                   );

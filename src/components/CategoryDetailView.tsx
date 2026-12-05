@@ -247,21 +247,24 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
               </div>
 
               {activeSubcategories.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[#F0EAE1]">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#8A9BA8] mr-1">
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-3 border-t border-[#F0EAE1]">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#8A9BA8]">
                     {language === "az"
-                      ? "Alt kateqoriyalar:"
+                      ? "Alt bölmələr:"
                       : language === "ru"
-                      ? "Подкатегории:"
-                      : "Subcategories:"}
+                      ? "Подразделы:"
+                      : "Subsections:"}
                   </span>
                   <button
                     type="button"
-                    onClick={() => setSelectedSubcategory("all")}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer ${
+                    onClick={() => {
+                      setSelectedSubcategory("all");
+                      setVisibleCount(24);
+                    }}
+                    className={`pb-1 text-xs sm:text-[13px] border-b-2 transition-all cursor-pointer ${
                       selectedSubcategory === "all"
-                        ? "bg-[#C88D25] text-white border-[#C88D25]"
-                        : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:border-[#C88D25]"
+                        ? "border-[#C93B2B] text-[#1E2B3A] font-extrabold"
+                        : "border-transparent text-[#5A6E82] hover:text-[#1E2B3A] font-semibold"
                     }`}
                   >
                     {language === "az" ? "Hamısı" : language === "ru" ? "Все" : "All"}
@@ -277,20 +280,23 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
                       <button
                         key={sub.id}
                         type="button"
-                        onClick={() => setSelectedSubcategory(sub.id)}
-                        className={`px-3 py-1.5 rounded-lg text-xs font-bold border transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                        onClick={() => {
+                          setSelectedSubcategory(sub.id);
+                          setVisibleCount(24);
+                        }}
+                        className={`pb-1 text-xs sm:text-[13px] border-b-2 transition-all cursor-pointer inline-flex items-center gap-1.5 ${
                           isSubActive
-                            ? "bg-[#C88D25] text-white border-[#C88D25]"
-                            : "bg-white text-[#2B3A4E] border-[#EAE2D5] hover:border-[#C88D25]"
+                            ? "border-[#C93B2B] text-[#1E2B3A] font-extrabold"
+                            : "border-transparent text-[#5A6E82] hover:text-[#1E2B3A] font-semibold"
                         }`}
                       >
                         <span>{getLocalizedValue(sub.name, language)}</span>
                         <span
-                          className={`text-[10px] px-1.5 py-0.5 rounded-full ${
-                            isSubActive ? "bg-white/25 text-white" : "bg-[#FAF8F5] text-[#5A6E82]"
+                          className={`text-[11px] tabular-nums ${
+                            isSubActive ? "text-[#C93B2B] font-extrabold" : "text-[#8A9BA8]"
                           }`}
                         >
-                          {subCount}
+                          ({subCount})
                         </span>
                       </button>
                     );

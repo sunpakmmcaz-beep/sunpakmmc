@@ -13,6 +13,7 @@ import {
   Heart,
   ShoppingCart,
   ChevronDown,
+  ChevronRight,
   LayoutGrid,
   Sparkles,
   ArrowRight,
@@ -63,6 +64,7 @@ export function Header() {
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const [hoveredCatId, setHoveredCatId] = useState<string>("coffee-cups");
   const [searchQuery, setSearchQuery] = useState("");
   const [searchFocused, setSearchFocused] = useState(false);
   const [searchResults, setSearchResults] = useState<ProductItem[]>([]);
@@ -460,46 +462,119 @@ export function Header() {
                 <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${categoriesOpen ? "rotate-180" : ""}`} />
               </button>
 
-              {/* Category Dropdown Menu with Clean Minimalist Vector SVG Icons */}
-              {categoriesOpen && (
-                <div className="absolute top-full left-0 w-80 bg-white rounded-b-xl shadow-2xl border border-[#EAE2D5] border-t-0 py-2.5 z-50 max-h-[75vh] overflow-y-auto">
-                  {dynamicCategoriesMenu.map((cat) => {
-                    const Icon = HEADER_ICON_MAP[cat.iconName] || Package;
-                    const subs = cat.subcategories || [];
-                    return (
-                      <div key={cat.id}>
-                        <Link
-                          href={cat.id === "all" ? "/categories/all" : `/categories/${cat.id}`}
-                          onClick={() => setCategoriesOpen(false)}
-                          className="flex items-center gap-3.5 px-4 py-2.5 text-sm text-[#1E2B3A] hover:bg-[#FAF8F5] hover:text-[#C93B2B] font-semibold transition-colors group"
-                        >
-                          <div className="w-8 h-8 rounded-lg bg-[#FAF8F5] group-hover:bg-[#F3EFE8] text-[#1E2B3A] group-hover:text-[#C93B2B] flex items-center justify-center transition-colors shrink-0 border border-[#EAE2D5]/70">
-                            <Icon className="w-4 h-4 text-[#C88D25] group-hover:text-[#C93B2B] transition-colors" />
-                          </div>
-                          <span className="flex-1 truncate">
-                            {getLocalizedValue(cat.name, language)}
-                          </span>
-                        </Link>
+              {/* Category Dropdown Mega-Menu (Left categories rail + Right executive subcategories flyout) */}
+              {categoriesOpen && (() => {
+                const activeHoverCat =
+                  dynamicCategoriesMenu.find((c) => c.id === hoveredCatId) ||
+                  dynamicCategoriesMenu.find((c) => (c.subcategories?.length || 0) > 0) ||
+                  dynamicCategoriesMenu[0];
+                const activeHoverSubs = activeHoverCat?.subcategories || [];
 
-                        {subs.length > 0 && (
-                          <div className="pl-15 pr-4 pb-2 flex flex-wrap gap-1.5">
-                            {subs.map((sub) => (
-                              <Link
-                                key={sub.id}
-                                href={`/categories/${cat.id}?sub=${sub.id}`}
-                                onClick={() => setCategoriesOpen(false)}
-                                className="px-2 py-0.5 rounded-md bg-[#FAF8F5] hover:bg-[#FAF3E3] border border-[#EAE2D5] text-[11px] font-bold text-[#5A6E82] hover:text-[#C93B2B] transition-colors"
-                              >
-                                {getLocalizedValue(sub.name, language)}
-                              </Link>
-                            ))}
+                return (
+                  <div className="absolute top-full left-0 bg-white rounded-b-2xl shadow-2xl border border-[#EAE2D5] border-t-0 z-50 flex overflow-hidden">
+                    {/* Left Column: Primary Categories */}
+                    <div className="w-[330px] py-2 bg-white border-r border-[#F0EAE1]">
+                      {dynamicCategoriesMenu.map((cat) => {
+                        const Icon = HEADER_ICON_MAP[cat.iconName] || Package;
+                        const hasSubs = (cat.subcategories?.length || 0) > 0;
+                        const isHovered = activeHoverCat?.id === cat.id;
+
+                        return (
+                          <Link
+                            key={cat.id}
+                            href={cat.id === "all" ? "/categories/all" : `/categories/${cat.id}`}
+                            onMouseEnter={() => setHoveredCatId(cat.id)}
+                            onFocus={() => setHoveredCatId(cat.id)}
+                            onClick={() => setCategoriesOpen(false)}
+                            className={`flex items-center gap-3 px-4 py-2.5 text-[13px] font-bold transition-colors ${
+                              isHovered
+                                ? "bg-[#FAF8F5] text-[#C93B2B]"
+                                : "text-[#1E2B3A] hover:bg-[#FAF8F5] hover:text-[#C93B2B]"
+                            }`}
+                          >
+                            <div
+                              className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors border ${
+                                isHovered
+                                  ? "bg-white border-[#E5A83B]/50 text-[#C93B2B]"
+                                  : "bg-[#FAF8F5] border-[#EAE2D5]/70 text-[#C88D25]"
+                              }`}
+                            >
+                              <Icon className="w-3.5 h-3.5" />
+                            </div>
+                            <span className="flex-1 truncate">
+                              {getLocalizedValue(cat.name, language)}
+                            </span>
+                            {hasSubs && (
+                              <ChevronRight
+                                className={`w-3.5 h-3.5 shrink-0 transition-transform ${
+                                  isHovered ? "text-[#C93B2B] translate-x-0.5" : "text-[#8A9BA8]"
+                                }`}
+                              />
+                            )}
+                          </Link>
+                        );
+                      })}
+                    </div>
+
+                    {/* Right Column: Clean Executive Subcategories Panel */}
+                    {activeHoverCat && activeHoverSubs.length > 0 && (
+                      <div className="w-[290px] bg-[#FAF8F5]/70 p-4 flex flex-col justify-between">
+                        <div>
+                          <div className="pb-2.5 mb-2.5 border-b border-[#EAE2D5] flex items-center justify-between gap-2">
+                            <span className="text-[11px] font-black uppercase tracking-wider text-[#C88D25] truncate">
+                              {getLocalizedValue(activeHoverCat.name, language)}
+                            </span>
                           </div>
-                        )}
+
+                          <ul className="space-y-0.5">
+                            {activeHoverSubs.map((sub) => {
+                              const subCount = products.filter(
+                                (p) =>
+                                  p.category === activeHoverCat.id &&
+                                  p.subcategory === sub.id
+                              ).length;
+
+                              return (
+                                <li key={sub.id}>
+                                  <Link
+                                    href={`/categories/${activeHoverCat.id}?sub=${sub.id}`}
+                                    onClick={() => setCategoriesOpen(false)}
+                                    className="group/sub flex items-center justify-between gap-2 pl-3 pr-2 py-2 rounded-lg text-[13px] font-semibold text-[#2B3A4E] hover:text-[#C93B2B] hover:bg-white border-l-2 border-transparent hover:border-[#C93B2B] transition-all"
+                                  >
+                                    <span className="leading-snug">
+                                      {getLocalizedValue(sub.name, language)}
+                                    </span>
+                                    {subCount > 0 && (
+                                      <span className="text-[11px] font-bold text-[#8A9BA8] group-hover/sub:text-[#C93B2B] tabular-nums shrink-0">
+                                        {subCount}
+                                      </span>
+                                    )}
+                                  </Link>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </div>
+
+                        <Link
+                          href={`/categories/${activeHoverCat.id}`}
+                          onClick={() => setCategoriesOpen(false)}
+                          className="mt-4 pt-2.5 border-t border-[#EAE2D5] inline-flex items-center justify-between text-xs font-extrabold text-[#1E2B3A] hover:text-[#C93B2B] transition-colors"
+                        >
+                          <span>
+                            {language === "az"
+                              ? "Bütün bölməyə bax"
+                              : language === "ru"
+                              ? "Весь раздел"
+                              : "View all in section"}
+                          </span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
                       </div>
-                    );
-                  })}
-                </div>
-              )}
+                    )}
+                  </div>
+                );
+              })()}
             </div>
 
             {/* Main Nav Links */}
@@ -697,15 +772,18 @@ export function Header() {
                         </Link>
 
                         {subs.length > 0 && (
-                          <div className="pl-12 flex flex-wrap gap-1.5">
+                          <div className="ml-6 pl-4 border-l border-[#EAE2D5] space-y-0.5 py-1">
                             {subs.map((sub) => (
                               <Link
                                 key={sub.id}
                                 href={`/categories/${cat.id}?sub=${sub.id}`}
                                 onClick={() => setMobileMenuOpen(false)}
-                                className="px-2.5 py-1 rounded-lg bg-white border border-[#EAE2D5] text-[11px] font-bold text-[#5A6E82] hover:border-[#C93B2B] hover:text-[#C93B2B]"
+                                className="flex items-center gap-2 py-1.5 px-2 text-[12.5px] font-semibold text-[#5A6E82] hover:text-[#C93B2B] transition-colors"
                               >
-                                {getLocalizedValue(sub.name, language)}
+                                <span className="w-1 h-1 rounded-full bg-[#C88D25] shrink-0" />
+                                <span className="truncate">
+                                  {getLocalizedValue(sub.name, language)}
+                                </span>
                               </Link>
                             ))}
                           </div>

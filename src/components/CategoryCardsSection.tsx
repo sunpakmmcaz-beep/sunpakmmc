@@ -89,18 +89,11 @@ export function CategoryCardsSection() {
                   />
                 </div>
 
-                {/* Optional subcategory preview tags */}
+                {/* Optional refined typographic subcategory summary */}
                 {subs.length > 0 && (
-                  <div className="flex flex-wrap gap-1 mb-2">
-                    {subs.slice(0, 3).map((sub) => (
-                      <span
-                        key={sub.id}
-                        className="px-1.5 py-0.5 rounded bg-[#FAF8F5] border border-[#EAE2D5] text-[9px] font-bold text-[#5A6E82] truncate max-w-[110px]"
-                      >
-                        {getLocalizedValue(sub.name, language)}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="text-[11px] text-[#5A6E82] font-medium leading-snug line-clamp-2 mb-2">
+                    {subs.map((sub) => getLocalizedValue(sub.name, language)).join(" · ")}
+                  </p>
                 )}
 
                 {/* Button / Action Pill */}
