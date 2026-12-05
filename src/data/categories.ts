@@ -352,6 +352,14 @@ export const CATEGORIES_CATALOG: CategoryDefinition[] = [
           en: "Gloves, Wipes, Stirrers & Misc",
         },
       },
+      {
+        id: "horeca-spices",
+        name: {
+          az: "Ədviyyatlar (HoReCa)",
+          ru: "Специи (HoReCa)",
+          en: "Spices (HoReCa)",
+        },
+      },
     ],
   },
 ];
