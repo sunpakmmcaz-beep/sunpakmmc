@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/admin/", "/account", "/api/"],
       },
     ],
-    sitemap: "https://www.sunpakmmc.com/sitemap.xml",
-    host: "https://www.sunpakmmc.com",
+    sitemap: "https://sunpak.az/sitemap.xml",
+    host: "https://sunpak.az",
   };
 }

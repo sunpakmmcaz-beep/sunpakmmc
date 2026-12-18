@@ -47,7 +47,7 @@ export async function generateMetadata({
 
   const absoluteImageUrl = product.imageUrl.startsWith("http")
     ? product.imageUrl
-    : `https://www.sunpakmmc.com${product.imageUrl}`;
+    : `https://sunpak.az${product.imageUrl}`;
 
   return {
     title: `${product.title.az} — SUNPAK MMC Karton Qutu Fabriki`,
@@ -66,7 +66,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${product.title.az} — SUNPAK MMC`,
       description: product.description.az,
-      url: `https://www.sunpakmmc.com/products/${product.id}`,
+      url: `https://sunpak.az/products/${product.id}`,
       images: [
         {
           url: absoluteImageUrl,
@@ -102,7 +102,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
 
   const absoluteImageUrl = product.imageUrl.startsWith("http")
     ? product.imageUrl
-    : `https://www.sunpakmmc.com${product.imageUrl}`;
+    : `https://sunpak.az${product.imageUrl}`;
 
   const productJsonLd: Record<string, unknown> = {
     "@type": "Product",
@@ -121,7 +121,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   if (product.price > 0) {
     productJsonLd.offers = {
       "@type": "Offer",
-      url: `https://www.sunpakmmc.com/products/${product.id}`,
+      url: `https://sunpak.az/products/${product.id}`,
       priceCurrency: "AZN",
       price: product.price.toFixed(2),
       availability:
@@ -136,7 +136,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   } else {
     productJsonLd.offers = {
       "@type": "Offer",
-      url: `https://www.sunpakmmc.com/products/${product.id}`,
+      url: `https://sunpak.az/products/${product.id}`,
       priceCurrency: "AZN",
       availability: "https://schema.org/InStock",
       seller: {
@@ -157,19 +157,19 @@ export default async function ProductDetailPage({ params }: PageProps) {
             "@type": "ListItem",
             position: 1,
             name: "Ana səhifə",
-            item: "https://www.sunpakmmc.com",
+            item: "https://sunpak.az",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: product.category,
-            item: `https://www.sunpakmmc.com/categories/${product.category}`,
+            item: `https://sunpak.az/categories/${product.category}`,
           },
           {
             "@type": "ListItem",
             position: 3,
             name: product.title.az,
-            item: `https://www.sunpakmmc.com/products/${product.id}`,
+            item: `https://sunpak.az/products/${product.id}`,
           },
         ],
       },

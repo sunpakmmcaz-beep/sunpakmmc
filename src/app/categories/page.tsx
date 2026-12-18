@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Məhsul Kateqoriyaları — SUNPAK MMC",
     description: "Kağız stəkanlar, pizza qutuları, kraft paketlər və pipetlərin kataloqu.",
-    url: "https://www.sunpakmmc.com/categories",
+    url: "https://sunpak.az/categories",
   },
 };
 

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     title: "Bloq və Xəbərlər — SUNPAK MMC",
     description:
       "Qablaşdırma texnologiyaları, brendinq və biznes üçün faydalı məsləhətlər.",
-    url: "https://www.sunpakmmc.com/blog",
+    url: "https://sunpak.az/blog",
     type: "website",
   },
 };

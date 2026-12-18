@@ -22,7 +22,7 @@ export async function generateMetadata({
 
   const imageUrl = post.imageUrl.startsWith("http")
     ? post.imageUrl
-    : `https://www.sunpakmmc.com${post.imageUrl}`;
+    : `https://sunpak.az${post.imageUrl}`;
 
   return {
     title: `${post.title.az} — SUNPAK MMC Bloq`,
@@ -33,7 +33,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${post.title.az} — SUNPAK MMC`,
       description: post.excerpt.az,
-      url: `https://www.sunpakmmc.com/blog/${post.slug}`,
+      url: `https://sunpak.az/blog/${post.slug}`,
       type: "article",
       images: [
         {
@@ -61,7 +61,7 @@ export default async function BlogDetailPage({
 
   const imageUrl = post.imageUrl.startsWith("http")
     ? post.imageUrl
-    : `https://www.sunpakmmc.com${post.imageUrl}`;
+    : `https://sunpak.az${post.imageUrl}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -76,17 +76,17 @@ export default async function BlogDetailPage({
         author: {
           "@type": "Organization",
           name: "SUNPAK MMC",
-          url: "https://www.sunpakmmc.com",
+          url: "https://sunpak.az",
         },
         publisher: {
           "@type": "Organization",
           name: "SUNPAK MMC",
           logo: {
             "@type": "ImageObject",
-            url: "https://www.sunpakmmc.com/sunpak-logo.png",
+            url: "https://sunpak.az/sunpak-logo.png",
           },
         },
-        mainEntityOfPage: `https://www.sunpakmmc.com/blog/${post.slug}`,
+        mainEntityOfPage: `https://sunpak.az/blog/${post.slug}`,
       },
       {
         "@type": "BreadcrumbList",
@@ -95,19 +95,19 @@ export default async function BlogDetailPage({
             "@type": "ListItem",
             position: 1,
             name: "Ana səhifə",
-            item: "https://www.sunpakmmc.com",
+            item: "https://sunpak.az",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Bloq",
-            item: "https://www.sunpakmmc.com/blog",
+            item: "https://sunpak.az/blog",
           },
           {
             "@type": "ListItem",
             position: 3,
             name: post.title.az,
-            item: `https://www.sunpakmmc.com/blog/${post.slug}`,
+            item: `https://sunpak.az/blog/${post.slug}`,
           },
         ],
       },

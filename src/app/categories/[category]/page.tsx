@@ -48,7 +48,7 @@ export async function generateMetadata({
     openGraph: {
       title: `${catTitle} — SUNPAK MMC`,
       description: catDesc,
-      url: `https://www.sunpakmmc.com/categories/${category}`,
+      url: `https://sunpak.az/categories/${category}`,
       type: "website",
     },
   };
@@ -67,7 +67,7 @@ export default async function CategoryPage({ params }: PageProps) {
         "@type": "CollectionPage",
         name: `${catTitle} — SUNPAK MMC`,
         description: cat.description?.az || "",
-        url: `https://www.sunpakmmc.com/categories/${category}`,
+        url: `https://sunpak.az/categories/${category}`,
       },
       {
         "@type": "BreadcrumbList",
@@ -76,19 +76,19 @@ export default async function CategoryPage({ params }: PageProps) {
             "@type": "ListItem",
             position: 1,
             name: "Ana səhifə",
-            item: "https://www.sunpakmmc.com",
+            item: "https://sunpak.az",
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Kateqoriyalar",
-            item: "https://www.sunpakmmc.com/categories",
+            item: "https://sunpak.az/categories",
           },
           {
             "@type": "ListItem",
             position: 3,
             name: catTitle,
-            item: `https://www.sunpakmmc.com/categories/${category}`,
+            item: `https://sunpak.az/categories/${category}`,
           },
         ],
       },

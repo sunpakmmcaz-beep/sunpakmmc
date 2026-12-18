@@ -25,11 +25,11 @@ export default function HomePage() {
     "@graph": [
       {
         "@type": ["Organization", "LocalBusiness"],
-        "@id": "https://www.sunpakmmc.com/#organization",
+        "@id": "https://sunpak.az/#organization",
         name: "SUNPAK MMC",
-        url: "https://www.sunpakmmc.com",
-        logo: "https://www.sunpakmmc.com/sunpak-logo.png",
-        image: "https://www.sunpakmmc.com/images/hero-banner-assortment.jpg",
+        url: "https://sunpak.az",
+        logo: "https://sunpak.az/sunpak-logo.png",
+        image: "https://sunpak.az/images/hero-banner-assortment.jpg",
         foundingDate: "2015",
         description:
           "2015-ci ildən fəaliyyət göstərən Qafqaz regionunda ilk və tək pipet istehsalı müəssisəsi, karton qutu, kağız stəkan, kraft çanta və HoReCa qablaşdırma fabriki.",
@@ -66,16 +66,16 @@ export default function HomePage() {
       },
       {
         "@type": "WebSite",
-        "@id": "https://www.sunpakmmc.com/#website",
-        url: "https://www.sunpakmmc.com",
+        "@id": "https://sunpak.az/#website",
+        url: "https://sunpak.az",
         name: "SUNPAK MMC",
         inLanguage: ["az", "ru", "en"],
         publisher: {
-          "@id": "https://www.sunpakmmc.com/#organization",
+          "@id": "https://sunpak.az/#organization",
         },
         potentialAction: {
           "@type": "SearchAction",
-          target: "https://www.sunpakmmc.com/categories/all?q={search_term_string}",
+          target: "https://sunpak.az/categories/all?q={search_term_string}",
           "query-input": "required name=search_term_string",
         },
       },

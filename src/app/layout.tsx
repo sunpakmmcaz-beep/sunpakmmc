@@ -26,7 +26,7 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.sunpakmmc.com"),
+  metadataBase: new URL("https://sunpak.az"),
   title:
     "SUNPAK MMC — Pipet, Karton Qutu Fabriki | Kağız Stəkan və HoReCa Qablaşdırma",
   description:
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
       "SUNPAK MMC — Karton Qutu Fabriki | Qablaşdırma və Loqolu Stəkan İstehsalı",
     description:
       "Bakıda kağız stəkanlar, pizza və burger qutuları, kraft çantalar, pipetlər və plastik qablaşdırma istehsalı. Birbaşa istehsalçıdan topdan və pərakəndə satış.",
-    url: "https://www.sunpakmmc.com",
+    url: "https://sunpak.az",
     siteName: "SUNPAK MMC",
     locale: "az_AZ",
     alternateLocale: ["ru_RU", "en_US"],

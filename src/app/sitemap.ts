@@ -7,7 +7,7 @@ import { getPublishedBlogPosts } from "@/lib/blog";
 
 export const revalidate = 300;
 
-const BASE_URL = "https://www.sunpakmmc.com";
+const BASE_URL = "https://sunpak.az";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let products = fallbackProducts;
