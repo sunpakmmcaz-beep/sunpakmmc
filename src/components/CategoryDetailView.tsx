@@ -439,11 +439,11 @@ export function CategoryDetailView({ categorySlug }: CategoryDetailViewProps) {
             </button>
 
             <a
-              href="tel:+994507951787"
+              href={`tel:${(content.contacts?.phonePrimary || "+994507951787").replace(/\s+/g, "")}`}
               className="w-full sm:w-auto h-[50px] inline-flex items-center justify-center gap-[8px] bg-white/10 hover:bg-white/20 text-white font-bold text-[14px] px-[21px] rounded-[13px] transition-all cursor-pointer border border-white/20"
             >
               <Phone className="w-4 h-4 text-[#E5A83B]" />
-              <span>+994 50 795 17 87</span>
+              <span>{content.contacts?.phonePrimary || "+994 50 795 17 87"}</span>
             </a>
           </div>
         </div>

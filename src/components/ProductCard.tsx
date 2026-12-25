@@ -18,6 +18,7 @@ import {
 } from "@/data/products";
 import { useLanguage } from "@/context/LanguageContext";
 import { useCart } from "@/context/CartContext";
+import { useSiteData } from "@/context/SiteDataContext";
 import { Check, Sparkles, Layers, ArrowRight, Heart, ShoppingCart } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 
@@ -29,6 +30,8 @@ export function ProductCard({ product }: ProductCardProps) {
   const router = useRouter();
   const { language, t } = useLanguage();
   const { addItem, isWishlisted, toggleWishlist } = useCart();
+  const { content } = useSiteData();
+  const whatsappNumber = content.contacts?.whatsappNumber || "994507951787";
   const [selectedSize, setSelectedSize] = useState<string>(product.sizes[0]);
   const [quantity, setQuantity] = useState<number>(1);
   const [isAdded, setIsAdded] = useState<boolean>(false);
@@ -76,7 +79,7 @@ export function ProductCard({ product }: ProductCardProps) {
     const priceLine = showPrice ? `\n• Qiymət: ${formatPriceAZN(activePrice)}${logoNote}` : "";
     const qtyLine = showPrice ? `\n• Miqdar: ${quantity}` : "";
     const message = `${t.catalog.whatsappOrderPrefix}\n• Kod: #${activeCode}\n• Məhsul: ${title}\n• Ölçü: ${selectedSize}${priceLine}${qtyLine}`;
-    const url = `https://wa.me/994507951787?text=${encodeURIComponent(message)}`;
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   };
 

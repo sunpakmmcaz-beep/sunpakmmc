@@ -2,6 +2,7 @@
 
 import React from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { useSiteData } from "@/context/SiteDataContext";
 import {
   MousePointerClick,
   Upload,
@@ -19,6 +20,10 @@ import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export function BrandingSection() {
   const { t, language } = useLanguage();
+  const { content } = useSiteData();
+  const whatsappNumber = content.contacts?.whatsappNumber || "994507951787";
+  const phonePrimary = content.contacts?.phonePrimary || "+994 50 795 17 87";
+  const cleanPhone = phonePrimary.replace(/\s+/g, "");
 
   const ctaText = {
     az: {
@@ -42,7 +47,7 @@ export function BrandingSection() {
     btn: "WhatsApp ilə Loqo Göndər",
   };
 
-  const whatsappUrl = `https://wa.me/994507951787?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     "Salam SUNPAK MMC! Loqotip çapı sifarişi üçün məlumat almaq və loqomu göndərmək istəyirəm."
   )}`;
 
@@ -215,11 +220,11 @@ export function BrandingSection() {
                 <span>{ctaText.btn}</span>
               </a>
               <a
-                href="tel:+994507951787"
+                href={`tel:${cleanPhone}`}
                 className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-[#E5A83B] border border-[#E5A83B]/40 text-base font-extrabold px-5 py-4 rounded-xl transition-all"
               >
                 <Phone className="w-4.5 h-4.5 text-[#E5A83B]" />
-                <span>+994 50 795 17 87</span>
+                <span>{phonePrimary}</span>
               </a>
             </div>
           </div>

@@ -6,6 +6,44 @@ const SESSION_COOKIE_NAME = "sunpak_admin_session";
 const SESSION_SECRET = process.env.ADMIN_SECRET || "sunpak_secret_key_2026_packaging_az";
 const ADMIN_AUTH_KEY = "admin_auth";
 
+const rateLimitStore = new Map<string, { count: number; resetAt: number }>();
+
+export function checkRateLimit(
+  key: string,
+  maxAttempts: number = 5,
+  windowMs: number = 10 * 60 * 1000
+): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const entry = rateLimitStore.get(key);
+  if (!entry || now > entry.resetAt) {
+    return { allowed: true, retryAfterSec: 0 };
+  }
+  if (entry.count >= maxAttempts) {
+    return {
+      allowed: false,
+      retryAfterSec: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)),
+    };
+  }
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+export function recordRateLimitHit(
+  key: string,
+  windowMs: number = 10 * 60 * 1000
+): void {
+  const now = Date.now();
+  const entry = rateLimitStore.get(key);
+  if (!entry || now > entry.resetAt) {
+    rateLimitStore.set(key, { count: 1, resetAt: now + windowMs });
+  } else {
+    entry.count += 1;
+  }
+}
+
+export function clearRateLimit(key: string): void {
+  rateLimitStore.delete(key);
+}
+
 export function getDefaultAdminCredentials() {
   return {
     username: process.env.ADMIN_USERNAME || "admin",

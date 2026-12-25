@@ -70,10 +70,15 @@ export async function getSiteContent(): Promise<SiteContent> {
   return content;
 }
 
-export async function getPublicSiteContent(): Promise<Omit<SiteContent, "adminPassword">> {
+export async function getFreshSiteContent(): Promise<SiteContent> {
   const full = await fetchSiteContentFromOrigin();
   cachedContent = full;
   lastFetchTime = Date.now();
+  return full;
+}
+
+export async function getPublicSiteContent(): Promise<Omit<SiteContent, "adminPassword">> {
+  const full = await getFreshSiteContent();
   const { adminPassword: _omit, ...safeContent } = full;
   return safeContent;
 }

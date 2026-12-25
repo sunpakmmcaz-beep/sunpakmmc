@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAuthenticated } from "@/lib/auth";
-import { getSiteContent, saveSiteContent, resetSiteContent, SITE_CONTENT_TAG } from "@/lib/siteContent";
+import { getFreshSiteContent, saveSiteContent, resetSiteContent, SITE_CONTENT_TAG } from "@/lib/siteContent";
 import { revalidatePath, revalidateTag } from "next/cache";
 
 export async function GET() {
@@ -9,7 +9,7 @@ export async function GET() {
     return NextResponse.json({ error: "İcazə verilmədi (Unauthorized)" }, { status: 401 });
   }
 
-  const content = await getSiteContent();
+  const content = await getFreshSiteContent();
   return NextResponse.json(content);
 }
 

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { getSupabaseAdminClient } from "@/lib/supabase";
 import { isAuthenticated } from "@/lib/auth";
+import { getSiteContent } from "@/lib/siteContent";
+import { getProductPrice } from "@/data/products";
 
 export async function GET(request: Request) {
   const supabase = getSupabaseAdminClient();
@@ -79,9 +81,50 @@ export async function GET(request: Request) {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
+    const rawItems = Array.isArray(body.items) ? body.items : [];
+    if (rawItems.length === 0) {
+      return NextResponse.json(
+        { error: "Səbət boş ola bilməz" },
+        { status: 400 }
+      );
+    }
+
     const orderCode =
       String(body.orderCode || "").trim() ||
       `SPK-${Math.floor(10000 + Math.random() * 90000)}`;
+
+    // Recompute authoritative unit prices and total from live catalog
+    let catalogProducts: Awaited<ReturnType<typeof getSiteContent>>["products"] = [];
+    try {
+      const siteData = await getSiteContent();
+      catalogProducts = siteData.products || [];
+    } catch {
+      // fall back cleanly
+    }
+
+    const verifiedItems = rawItems.map((item: Record<string, unknown>) => {
+      const qty = Math.max(1, Math.floor(Number(item.quantity) || 1));
+      const prodId = String(item.productId || "");
+      const code = String(item.code || "");
+      const size = typeof item.size === "string" ? item.size : undefined;
+      const matched = catalogProducts.find(
+        (p) => (prodId && p.id === prodId) || (code && p.code === code)
+      );
+      const authoritativePrice = matched
+        ? Math.max(0, getProductPrice(matched, size))
+        : Math.max(0, Number(item.price) || 0);
+      return {
+        ...item,
+        quantity: qty,
+        price: authoritativePrice,
+      };
+    });
+
+    const computedTotal = Number(
+      verifiedItems
+        .reduce((sum: number, it: { price: number; quantity: number }) => sum + it.price * it.quantity, 0)
+        .toFixed(2)
+    );
 
     const supabase = getSupabaseAdminClient();
     if (!supabase) {
@@ -99,14 +142,14 @@ export async function POST(request: Request) {
     const row = {
       order_code: orderCode,
       user_id: userId,
-      customer_name: String(body.customerName || "Müştəri"),
-      customer_phone: String(body.customerPhone || "-"),
-      shipping_address: String(body.shippingAddress || "-"),
+      customer_name: String(body.customerName || "Müştəri").slice(0, 120),
+      customer_phone: String(body.customerPhone || "-").slice(0, 40),
+      shipping_address: String(body.shippingAddress || "-").slice(0, 300),
       delivery_method: String(body.deliveryMethod || "delivery"),
       payment_method: String(body.paymentMethod || "Nağd / Köçürmə (Qaimə-faktura)"),
-      notes: body.notes ? String(body.notes) : null,
-      items: Array.isArray(body.items) ? body.items : [],
-      total_amount: Number(body.totalAmount || 0),
+      notes: body.notes ? String(body.notes).slice(0, 500) : null,
+      items: verifiedItems,
+      total_amount: computedTotal,
       status: "Gözləmədə",
     };
 

@@ -1,18 +1,42 @@
 import { NextResponse } from "next/server";
-import { createSessionToken, SESSION_COOKIE_NAME, verifyAdminPassword } from "@/lib/auth";
+import {
+  checkRateLimit,
+  clearRateLimit,
+  createSessionToken,
+  recordRateLimitHit,
+  SESSION_COOKIE_NAME,
+  verifyAdminPassword,
+} from "@/lib/auth";
 
 export async function POST(request: Request) {
   try {
+    const ip =
+      request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      request.headers.get("x-real-ip") ||
+      "unknown";
+    const limitKey = `admin-login:${ip}`;
+    const limit = checkRateLimit(limitKey, 5, 10 * 60 * 1000);
+    if (!limit.allowed) {
+      return NextResponse.json(
+        {
+          error: `Çox sayda uğursuz cəhd. ${limit.retryAfterSec} saniyə sonra yenidən cəhd edin.`,
+        },
+        { status: 429 }
+      );
+    }
+
     const { username, password } = await request.json();
 
     const valid = await verifyAdminPassword(String(username || ""), String(password || ""));
     if (!valid) {
+      recordRateLimitHit(limitKey, 10 * 60 * 1000);
       return NextResponse.json(
         { error: "Yanlış istifadəçi adı və ya şifrə (Неверный логин или пароль)" },
         { status: 401 }
       );
     }
 
+    clearRateLimit(limitKey);
     const token = createSessionToken(String(username));
 
     const response = NextResponse.json({ success: true, username });
